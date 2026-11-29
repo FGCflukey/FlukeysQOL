@@ -148,6 +148,40 @@ local function baseModel(item)
     }
 end
 
+-- Blood + dirt, shown always so "Clean" is visible too. Both are 0..100:
+-- vanilla's garment panel (ISGarmentUI) divides getBloodlevel() and
+-- getDirtiness() by 100. Clothing has getBloodlevel (lowercase L, the
+-- 0..100 total); bags only have getBloodLevel. Weapons keep their own
+-- blood field (expected 0..1), so they pass bloodScale = 100. No dirt on
+-- weapons: getDirtiness is missing there, so that row is just skipped.
+-- Logs the raw blood/dirt values once per item type (to confirm the scale).
+local DEBUG_SOIL = true
+local loggedSoil = {}
+local function addSoilRows(item, rows, bloodScale)
+    local blood = num(call(item, "getBloodlevel")) or num(call(item, "getBloodLevel"))
+    local dirt = num(call(item, "getDirtiness"))
+    if DEBUG_SOIL then
+        local ft = call(item, "getFullType") or "?"
+        if not loggedSoil[ft] then
+            loggedSoil[ft] = true
+            print("[BetterTooltip] soil " .. tostring(ft) .. " rawBlood=" .. tostring(blood)
+                .. " scale=" .. tostring(bloodScale or 1) .. " dirt=" .. tostring(dirt))
+        end
+    end
+    if blood and bloodScale then blood = blood * bloodScale end
+    local function soil(key, fb, v)
+        if not v then return end
+        v = math.max(0, math.min(100, v))
+        if v < 0.5 then
+            table.insert(rows, row(T(key, fb), T("UI_BTT_Clean", "Clean"), C.good))
+        else
+            table.insert(rows, row(T(key, fb), fmt(v, 0) .. "%", v >= 50 and C.bad or C.warn))
+        end
+    end
+    soil("UI_BTT_Blood", "Bloodiness", blood)
+    soil("UI_BTT_Dirt", "Dirtiness", dirt)
+end
+
 ---------------------------------------------------------
 -- Weapons
 ---------------------------------------------------------
@@ -256,6 +290,10 @@ local function buildWeapon(item, player, model)
         end
     end
     addSection(model, section(ranged and T("UI_BTT_Sec_Firearm", "FIREARM") or T("UI_BTT_Sec_Combat", "COMBAT"), rows))
+
+    local state = {}
+    addSoilRows(item, state, 100)
+    addSection(model, section(T("UI_BTT_Sec_State", "STATE"), state))
 
     -- YOU: the player's skill for this weapon type
     local perk = weaponPerk(item)
@@ -420,36 +458,6 @@ local function speedMod(v)
     if not v or math.abs(v - 1) < 0.005 then return nil end
     local d = (v - 1) * 100
     return signed(d, 0) .. "%", (d >= 0) and C.good or C.bad
-end
-
--- Blood + dirt, shown always so "Clean" is visible too. Both are 0..100:
--- vanilla's garment panel (ISGarmentUI) divides getBloodlevel() and
--- getDirtiness() by 100. Clothing has getBloodlevel (lowercase L, the
--- 0..100 total); bags only have getBloodLevel.
--- Logs the raw blood/dirt values once per item type (to confirm the scale).
-local DEBUG_SOIL = true
-local loggedSoil = {}
-local function addSoilRows(item, rows)
-    local blood = num(call(item, "getBloodlevel")) or num(call(item, "getBloodLevel"))
-    local dirt = num(call(item, "getDirtiness"))
-    if DEBUG_SOIL then
-        local ft = call(item, "getFullType") or "?"
-        if not loggedSoil[ft] then
-            loggedSoil[ft] = true
-            print("[BetterTooltip] soil " .. tostring(ft) .. " blood=" .. tostring(blood) .. " dirt=" .. tostring(dirt))
-        end
-    end
-    local function soil(key, fb, v)
-        if not v then return end
-        v = math.max(0, math.min(100, v))
-        if v < 0.5 then
-            table.insert(rows, row(T(key, fb), T("UI_BTT_Clean", "Clean"), C.good))
-        else
-            table.insert(rows, row(T(key, fb), fmt(v, 0) .. "%", v >= 50 and C.bad or C.warn))
-        end
-    end
-    soil("UI_BTT_Blood", "Bloodiness", blood)
-    soil("UI_BTT_Dirt", "Dirtiness", dirt)
 end
 
 local function buildClothing(item, player, model)
