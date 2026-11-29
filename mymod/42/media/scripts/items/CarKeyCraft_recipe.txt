@@ -10,7 +10,7 @@ module Base
         inputs
         {
             item 1 [Base.SmallSheetMetal],
-            item 1 [Base.Multitool] mode:keep flags[MayDegradeVeryLight;NoBrokenItems],
+            item 1 [Base.Multitool;Base.SurvivorMultitool] mode:keep flags[MayDegradeVeryLight;NoBrokenItems],
         }
         outputs
         {

@@ -91,7 +91,11 @@ local RepairRules = {
         matches = { "Tire" },
         excludes = { "Pump", "Kit", "Piece" },
         required = {
-            tool = "Base.Screwdriver",
+            -- toolTag: any unbroken screwdriver-tagged tool counts (Screwdriver,
+            -- vanilla Multitool, Survivor Multitool, modded ones). "tool" is
+            -- then only the name shown in the tooltip.
+            tool = "Screwdriver (or Multitool)",
+            toolTag = "SCREWDRIVER",
             tool2 = "Base.TirePump",
             material = "Base.TirePiece",
             kit = "Base.TireRepairKit",
@@ -352,6 +356,11 @@ end
 -- leaving a torch at a negative charge that the refill recipe rejects.
 -- Returns: tool (or nil), anyPresent (true if one exists but lacks fuel).
 function CarPartRepair_Util.findTool(inv, rule)
+    local tag = rule.required.toolTag and ItemTag[rule.required.toolTag]
+    if tag then
+        local t = inv:getFirstTagEvalRecurse(tag, function(it) return not it:isBroken() end)
+        return t, t ~= nil
+    end
     local toolType = rule.required.tool
     if not rule.toolConsumesUses then
         local t = inv:getFirstTypeRecurse(toolType)

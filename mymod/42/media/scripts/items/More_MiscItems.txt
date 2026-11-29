@@ -535,12 +535,15 @@ module Base
         category        = Essentials,
         inputs
         {
+            /* Explicit lists instead of tags[canopener/pliers/sharpenable/screwdriver]:
+               a Multitool or Survivor Multitool carries all four tags, so the tag
+               version could eat an existing multitool as an ingredient. */
             item 1 [Base.Saw],
             item 1 [Base.Wire],
-            item 1 tags[base:canopener],
-            item 1 tags[base:pliers],
-            item 1 tags[base:sharpenable],
-            item 1 tags[base:screwdriver],
+            item 1 [Base.TinOpener;Base.TinOpener_Old;Base.P38;Base.SheetMetalSnips;Base.Handiknife],
+            item 1 [Base.Pliers;Base.MetalworkingPliers],
+            item 1 [Base.KitchenKnife;Base.KitchenKnifeForged;Base.HuntingKnife;Base.HuntingKnifeForged;Base.FightingKnife;Base.KnifePocket;Base.SwitchKnife;Base.KnifeButterfly;Base.KnifeFillet;Base.KnifeParing;Base.KnifeSushi;Base.SteakKnife;Base.SmallKnife;Base.LargeKnife;Base.LargeKnife_Scrap;Base.CrudeKnife;Base.LongCrudeKnife;Base.MacheteKnife;Base.RailroadSpikeKnife;Base.Handiknife],
+            item 1 [Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Handiknife],
             item 1 tags[base:wrench],
         }
         outputs

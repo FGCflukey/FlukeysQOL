@@ -7,7 +7,10 @@ end
 
 local function playerHasTools(player)
     local inv = player:getInventory()
-    return inv:containsTypeRecurse("Screwdriver") and
+    -- Any unbroken screwdriver-tagged tool: a Screwdriver, the vanilla
+    -- Multitool, the Survivor Multitool, or a modded one.
+    local screwdriver = inv:getFirstTagEvalRecurse(ItemTag.SCREWDRIVER, function(it) return not it:isBroken() end)
+    return screwdriver ~= nil and
            inv:containsTypeRecurse("Paperclip")
 end
 
