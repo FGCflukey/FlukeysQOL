@@ -749,10 +749,12 @@ local function buildGeneric(item, player, model)
         end
     end
 
-    -- Condition, only when it actually matters (damaged)
+    -- Condition: when damaged, or always for items tagged ShowCondition
+    -- (light bulbs, whetstones, tools...) -- same tag vanilla checks.
     if not model.bar then
         local cb = conditionBar(item)
-        if cb and cb.frac < 0.999 then model.bar = cb end
+        local always = ItemTag and ItemTag.SHOW_CONDITION and call(item, "hasTag", ItemTag.SHOW_CONDITION)
+        if cb and (always or cb.frac < 0.999) then model.bar = cb end
     end
 
     -- Medical
