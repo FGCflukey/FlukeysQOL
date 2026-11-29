@@ -18,9 +18,30 @@ local DEBUG = true
 local function dbg(msg) if DEBUG then print("[BladeRepair:Defs] " .. tostring(msg)) end end
 
 BladeRepair.Weapons = {
+    -- Ours. These no longer have an OnBreak handler, so they stay as a
+    -- broken (0%) item and can be restored from broken.
     ["Base.BastardSword"]   = true,
     ["Base.cfcombataxe"]    = true,
     ["Base.cflongreachaxe"] = true,
+
+    -- Vanilla Long Blades. Their vanilla break-down chain is left alone
+    -- (e.g. Katana -> Katana_Broken + shard -> blade/handle), so these are
+    -- restorable while intact, never from broken. The _Broken variants are
+    -- weapons in their own right and restore to their own (lower) max.
+    ["Base.Katana"]             = true,
+    ["Base.Katana_Broken"]      = true,
+    ["Base.Sword"]              = true,
+    ["Base.Sword_Broken"]       = true,
+    ["Base.ShortSword"]         = true,
+    ["Base.Machete"]            = true,
+    ["Base.MacheteForged"]      = true,
+    ["Base.Machete_Crude"]      = true,
+    ["Base.CrudeSword"]         = true,
+    ["Base.CrudeSword_Broken"]  = true,
+    ["Base.CrudeShortSword"]    = true,
+    ["Base.Sword_Scrap"]        = true,
+    ["Base.Sword_Scrap_Broken"] = true,
+    ["Base.ShortSword_Scrap"]   = true,
 }
 
 function BladeRepair.addWeapon(fullType)
