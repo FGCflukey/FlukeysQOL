@@ -49,31 +49,6 @@ module Base
         WeaponLength                = 0.6,
         WeaponSprite                = BastardSword,
         Sharpness                   = 1.0,
-        OnBreak                     = OnBreak.Sword_Scrap,
-    }
-
-    craftRecipe FixBastardSwordMetal
-    {
-        time                        = 180,
-        AllowBatchCraft             = false,
-        Tags                        = AnySurfaceCraft,
-        category                    = Repair,
-        timedAction                 = CraftWeapon1H,
-        xpAward                     = Maintenance:15,
-        SkillRequired               = Maintenance:3,
-        OnCreate                    = RecipeCodeOnCreate.genericEvenBetterFixing,
-        inputs
-        {
-            item 1 [Base.BastardSword] mode:keep flags[IsDamaged],
-            item 1 [Base.SteelPiece;Base.IronPiece] flags[Prop2],
-            item 2 [Base.BlowTorch] flags[Prop1],
-            item 1 [Base.WeldingRods],
-            item 1 tags[base:epoxy],
-            item 1 tags[base:weldingmask] mode:keep,
-        }
-        outputs
-        {
-        }
     }
 
 }
