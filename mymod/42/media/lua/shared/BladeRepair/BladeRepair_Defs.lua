@@ -23,6 +23,9 @@ BladeRepair.Weapons = {
     ["Base.BastardSword"]   = true,
     ["Base.cfcombataxe"]    = true,
     ["Base.cflongreachaxe"] = true,
+    -- Short Blade weapon with sharpness and no OnBreak, so it can also be
+    -- restored from broken.
+    ["Base.SurvivorMultitool"] = true,
 
     -- Vanilla Long Blades. Their vanilla break-down chain is left alone
     -- (e.g. Katana -> Katana_Broken + shard -> blade/handle), so these are
