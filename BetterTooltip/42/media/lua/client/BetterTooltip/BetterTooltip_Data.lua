@@ -5,7 +5,8 @@
 --     bar = { label, text, frac, color, textColor },
 --     sections = { { title, rows = {row...} | tiles = {tile...} | list = {entry...} } },
 --     more = {row...}   -- shown only while Shift is held
---     desc = str }
+--     desc = str,
+--     mod = str }       -- source mod name, modded items only
 --   row   = { label, value, color?, delta?, deltaColor? }
 --   tile  = { value, label }
 --   entry = { name, count }
@@ -123,6 +124,16 @@ local function categoryChip(item)
     return s
 end
 
+-- Same rule as vanilla's Java tooltip: modded items only, from
+-- isVanilla() / getModName(). Unknown (method missing) -> no line.
+local function modName(item)
+    if call(item, "isVanilla") ~= false then return nil end
+    local n = call(item, "getModName")
+    if type(n) ~= "string" or n == "" then n = call(item, "getModID") end
+    if type(n) ~= "string" or n == "" then return nil end
+    return n
+end
+
 local function baseModel(item)
     local w = num(call(item, "getActualWeight")) or num(call(item, "getWeight"))
     return {
@@ -133,6 +144,7 @@ local function baseModel(item)
         sections = {},
         more = {},
         desc = description(item),
+        mod = modName(item),
     }
 end
 

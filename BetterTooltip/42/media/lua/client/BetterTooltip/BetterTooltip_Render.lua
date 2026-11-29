@@ -277,6 +277,14 @@ local function walk(ui, model, L, w, draw, shift)
         end
     end
 
+    -- Source mod (modded items only, like vanilla)
+    if model.mod then
+        y = y + u(8)
+        local line = BT.T("UI_BTT_Mod", "Mod: %1", model.mod)
+        if draw then drawStr(ui, L.small, fit(L.small, line, cw), pad, y, C.hint) end
+        y = y + L.small.h
+    end
+
     if not shift and #model.more > 0 then
         y = y + u(8)
         if draw then drawStr(ui, L.small, BT.T("UI_BTT_HoldShift", "Hold Shift for more detail"), pad, y, C.hint) end
