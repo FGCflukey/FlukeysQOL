@@ -1,41 +1,56 @@
 if isClient() then return end
 
-local function noise(msg)
-    print("[CarKeyCraft] " .. tostring(msg))
-end
+local DEBUG = true
+local function dbg(msg) if DEBUG then print("[CarKeyCraft:Server] " .. tostring(msg)) end end
 
 local Commands = {}
 
+-- Which vehicle the player is cutting for, re-checked here (never trusts
+-- the client): in the driver's seat with the engine off, or standing next
+-- to it (cars, trailers, campers).
+local function resolveVehicle(player, args)
+    local seated = player:getVehicle()
+    if seated then
+        if not seated:isDriver(player) then return nil, "not the driver" end
+        if seated:isEngineStarted() or seated:isEngineRunning() then return nil, "engine running" end
+        return seated
+    end
+    local vehicle = getVehicleById(tonumber(args.vehicle) or -1)
+    if not vehicle then return nil, "vehicle not found" end
+    if not CarKeyCraft.isNear(player, vehicle) then return nil, "too far from vehicle" end
+    return vehicle
+end
+
 function Commands.cutKey(player, args)
-    local vehicle = player:getVehicle()
-    if not vehicle or not vehicle:isDriver(player) then
-        noise("cutKey rejected: not driving a vehicle for " .. tostring(player:getUsername()))
+    local who = tostring(player:getUsername())
+    local vehicle, why = resolveVehicle(player, args)
+    if not vehicle then
+        dbg("cutKey rejected for " .. who .. ": " .. why)
         return
     end
-    if vehicle:isEngineStarted() or vehicle:isEngineRunning() then
-        noise("cutKey rejected: engine running for " .. tostring(player:getUsername()))
+    if not CarKeyCraft.claimAllows(player, vehicle) then
+        dbg("cutKey rejected for " .. who .. ": vehicle " .. tostring(vehicle:getId()) .. " is claimed by someone else")
+        player:Say("Someone has claimed this vehicle.")
         return
     end
     if not CarKeyCraft.meetsCutSkill(player) then
-        noise("cutKey rejected: insufficient skill for " .. tostring(player:getUsername()))
+        dbg("cutKey rejected for " .. who .. ": insufficient skill")
         return
     end
 
     local blank = CarKeyCraft.getKeyBlank(player)
     if not blank then
-        noise("cutKey rejected: no key blank for " .. tostring(player:getUsername()))
+        dbg("cutKey rejected for " .. who .. ": no key blank")
         return
     end
-
-    local tool = CarKeyCraft.getCutTool(player)
-    if not tool then
-        noise("cutKey rejected: no cutting tool for " .. tostring(player:getUsername()))
+    if not CarKeyCraft.getCutTool(player) then
+        dbg("cutKey rejected for " .. who .. ": no cutting tool")
         return
     end
 
     local key = vehicle:createVehicleKey()
     if not key then
-        noise("cutKey rejected: createVehicleKey returned nil for " .. tostring(player:getUsername()))
+        dbg("cutKey rejected for " .. who .. ": createVehicleKey returned nil")
         player:Say("Couldn't make a key for this vehicle...")
         return
     end
@@ -55,7 +70,7 @@ function Commands.cutKey(player, args)
     sendAddItemToContainer(inv, key)
 
     player:getXp():AddXP(Perks.MetalWelding, 25)
-    noise("cut key blank into vehicle key for " .. tostring(player:getUsername()))
+    dbg("cut key for vehicle " .. tostring(vehicle:getId()) .. " (" .. tostring(vehicle:getScriptName()) .. ") for " .. who)
 end
 
 local function OnClientCommand(module, command, player, args)
