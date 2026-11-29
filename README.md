@@ -41,15 +41,21 @@ List of current things this mod does...
 - Added Remove Hotwire for Cars. Sit in the driver's seat of a hotwired car, engine off, and use the
   radial menu. Needs Electrical 2 and Mechanics 3 by default (both adjustable in sandbox options)
 - Added Car Key crafting. Got the skills use some metal and make your own car key. You can also cut
-  Small Sheet Metal into Key Blanks (snips + saw)
+  Small Sheet Metal into Key Blanks (snips + saw). Cut the key from the driver's seat (engine off) or
+  standing next to the vehicle with the radial menu -- so trailers and campers can get keys too. If
+  you use a vehicle-claim mod (Minidoracat Vehicle Manager), you can't cut a key for a vehicle someone
+  else has claimed
 - Added Crafting Engine Parts, recipes for mechanic, welding and blacksmithing req.
 - Added Engine Rebuilding - bring an engine's quality back up to 100 using Spare Engine Parts (5x the
   car's engine repair level) and a Wrench. Engine must be over 90% condition and you need the Mechanics
   level that car requires
-- Added repair kits (Tire, Suspension, Brake, Muffler, Body, Gas Tank, Battery) to restore a worn car
-  part's condition in place using a Blowtorch, Scrap Metal/Sheet Metal and the matching skill level --
-  works from a backpack, dolly, or even a nearby crate, not just your main inventory. Works on fully
-  broken (0%) parts too, and how far you can repair depends on your skill level
+- Added repair kits (Suspension, Brake, Muffler, Body, Gas Tank) to restore a worn car part's condition
+  in place using a Blowtorch, Scrap Metal/Sheet Metal and the matching skill level, plus a Tire kit
+  (screwdriver, tire pump, tire pieces) -- works from a backpack, dolly, or even a nearby crate, not
+  just your main inventory. Works on fully broken (0%) parts too, and how far you can repair depends on
+  your skill level. Also covers the W900 Semi-Truck's fuel and cistern tanks
+- Added Battery repair (Battery Repair Kit or Electronics Scrap) and car seat repair (Upholstery Kit)
+  through the normal Repair menu -- and a completely dead (0%) car battery can still be repaired
 - Added Dismantling of General Car Parts, serves as a fill-in for missing stuff or as a 2nd option
 - Added Repairing Broken Car Locks. Success is based on Mechanics level. But chance to fail exists.
 - Added Vehicle Recycling, from earlier 42 builds I did. (Vehicle Parts making currently disabled.)
@@ -68,8 +74,9 @@ List of current things this mod does...
 
 ### Locks & Security
 
-- Added Lock picking for Doors & Vehicle Doors using screwdriver & paperclip. Success based on Mechanics
-  level. Picking any one vehicle door also unlocks the trunk. You have to be standing at the door
+- Added Lock picking for Doors & Vehicle Doors using a screwdriver (or multitool) & paperclip. Success
+  based on Mechanics level. Picking any one vehicle door also unlocks the trunk. You have to be standing
+  at the door. Works from the right-click menu or the radial menu (V) at a house door or vehicle
 - Added Security Gate cutting, rewards scrap. Think Gun Store security fence blocking the door. Welding 2 Req.
 
 ### Crafting & Recipes
@@ -91,8 +98,12 @@ List of current things this mod does...
 ### Weapons
 
 - Added extra skill books for Axe, Blunt, Small Blunt, Small Blade, Spear,
-- Added Carbon Fibre Combat Axe and Long Reach Axe, includes repairs. Long Reach is weird, but works.
-- Added a Bastard Sword, includes repairs
+- Added Carbon Fibre Combat Axe and Long Reach Axe. Long Reach is weird, but works.
+- Added a Bastard Sword
+- Added Blade Repair - right-click a Bastard Sword, Carbon Fibre axe or any vanilla long blade (Katana,
+  Sword, Machete...) to Fully Restore it: condition and sharpness back to 100% and times-repaired reset.
+  Needs a Whetstone, 3 Scrap Metal, a Welding Torch and a Welder's Mask, plus level 8 in the weapon's
+  skill, Maintenance and Welding. My own weapons can even be restored from fully broken
 - Added Bulk Weapon Magazine Reloading/Unloading. Right click your stack!
 - Added Ammo Conversions - break down loose or boxed rounds of one caliber and reload them into another,
   covering all 9 vanilla calibers both ways
@@ -115,7 +126,8 @@ List of current things this mod does...
 - Added new version of PZ Bloodcure which utilizes the Zombie butchering. Multi-stage recipe. And Magazine.
 - Added Visual Learner trait, allows the player to get XP from books instead of the usual vanilla boost
 - Added universal clothing repair - mends any wearable clothing item, including modded ones, instead of
-  needing a per-mod "Repair Any Clothes" patch
+  needing a per-mod "Repair Any Clothes" patch. Thread, needle and fabric can come from the wardrobe or
+  crate in front of you -- your character grabs what's needed and puts the leftovers back
 - Added HomeHeat - a placeable, wall-mounted safehouse radiator with on/off and Cool/Normal/Hot presets,
   so you can keep a room warm without a constant fire or wood stove going
 - Added Stop The Drop - When you flee & fall down, you won't drop your hat/other items. Idc for mechanic.
@@ -145,6 +157,13 @@ List of current things this mod does...
 
 ## Standalone Mods (same repo, separate mods)
 
+- **Better Tooltip** - a cleaner, more informative item tooltip: one compact card with the item's key
+  stats, condition/freshness bars, blood and dirt, comparison against your equipped weapon, what mod an
+  item comes from, and Shift for extra detail. Scalable and toggleable from Mod Options. Items it doesn't
+  cover yet (furniture, radios, etc.) keep the normal vanilla tooltip. Client-side only
+- **Flip This Car** - flip a tipped-over or upside-down vehicle back onto its wheels. Stand next to it,
+  right-click or use the radial menu, and heave it over. Needs Strength 5 by default (sandbox option),
+  no tools. Syncs properly in multiplayer so everyone sees it land upright
 - **My Personal Bank Safe** - pry a decorative bank vault off the floor with a crowbar, carry it home and
   place it as your own lockable personal safe. Only you can open it
 - **Play Arcade Machines** - play vanilla arcade cabinets and pinball machines to reduce stress,
