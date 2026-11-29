@@ -398,6 +398,21 @@ local function cookingBar(item)
              frac = f, color = C.barGood }
 end
 
+-- How frozen the food is (0-100), same value as the inventory window's
+-- "Freezing" bar. Shown while it's changing: partly frozen, or fully
+-- frozen but sitting in heat (thawing in a stove before cooking starts).
+-- A fully frozen item in a freezer keeps the freshness bar instead.
+local function freezeBar(item)
+    local ft = num(call(item, "getFreezingTime"))
+    if not ft or ft <= 0 then return nil end
+    local heat = num(call(item, "getHeat")) or 1
+    if ft >= 100 and heat <= 1 then return nil end
+    local f = math.min(1, ft / 100)
+    local label = heat > 1 and T("UI_BTT_Thawing", "Thawing") or T("IGUI_invpanel_FreezingTime", "Freezing")
+    return { label = label, text = T("UI_BTT_PctFrozen", "%1% frozen", fmt(f * 100, 0)),
+             frac = f, color = C.barFluid }
+end
+
 -- Food stat changes are stored as fractions for some stats (hunger -0.2 = -20)
 local function scaled(v)
     v = num(v)
@@ -413,7 +428,7 @@ local function buildFood(item, player, model)
     if call(item, "isFrozen") then table.insert(model.chips, T("UI_BTT_Chip_Frozen", "Frozen")) end
     -- While it's on the heat, cooking progress is what matters, so it takes
     -- the single bar slot; freshness comes back once it's off the heat.
-    model.bar = cookingBar(item) or freshnessBar(item)
+    model.bar = cookingBar(item) or freezeBar(item) or freshnessBar(item)
 
     local rows = {}
     local hunger = scaled(num(call(item, "getHungerChange")) or num(call(item, "getHungChange")))
