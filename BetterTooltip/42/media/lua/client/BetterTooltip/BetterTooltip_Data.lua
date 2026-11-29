@@ -375,6 +375,29 @@ local function freshnessBar(item)
     return { label = T("UI_BTT_Freshness", "Freshness"), text = text, frac = frac, color = C.barWarn, textColor = C.warn }
 end
 
+-- Cooking progress, same rule and numbers as the inventory window's bar:
+-- only while the food is cookable, not frozen and actually hot (heat > 1.6).
+-- Fills green up to cooked, then red from cooked to burnt.
+local function cookingBar(item)
+    if not call(item, "isIsCookable") or call(item, "isFrozen") then return nil end
+    local heat = num(call(item, "getHeat"))
+    if not heat or heat <= 1.6 then return nil end
+    local ct, mtc, mtb = num(call(item, "getCookingTime")), num(call(item, "getMinutesToCook")), num(call(item, "getMinutesToBurn"))
+    if not ct or not mtc or mtc <= 0 then return nil end
+    if call(item, "isBurnt") or (mtb and ct > mtb) then
+        return { label = T("IGUI_invpanel_Burnt", "Burnt"), text = T("UI_BTT_Chip_Burnt", "Burnt"),
+                 frac = 1, color = C.barBad, textColor = C.bad }
+    end
+    if ct > mtc and mtb and mtb > mtc then
+        local f = math.min(1, (ct - mtc) / (mtb - mtc))
+        return { label = T("IGUI_invpanel_Burning", "Burning"), text = fmt(f * 100, 0) .. "%",
+                 frac = f, color = C.barBad, textColor = C.bad }
+    end
+    local f = math.min(1, ct / mtc)
+    return { label = T("IGUI_invpanel_Cooking", "Cooking"), text = fmt(f * 100, 0) .. "%",
+             frac = f, color = C.barGood }
+end
+
 -- Food stat changes are stored as fractions for some stats (hunger -0.2 = -20)
 local function scaled(v)
     v = num(v)
@@ -388,7 +411,9 @@ local function buildFood(item, player, model)
     if call(item, "isBurnt") then table.insert(model.chips, T("UI_BTT_Chip_Burnt", "Burnt"))
     elseif call(item, "isCooked") then table.insert(model.chips, T("UI_BTT_Chip_Cooked", "Cooked")) end
     if call(item, "isFrozen") then table.insert(model.chips, T("UI_BTT_Chip_Frozen", "Frozen")) end
-    model.bar = freshnessBar(item)
+    -- While it's on the heat, cooking progress is what matters, so it takes
+    -- the single bar slot; freshness comes back once it's off the heat.
+    model.bar = cookingBar(item) or freshnessBar(item)
 
     local rows = {}
     local hunger = scaled(num(call(item, "getHungerChange")) or num(call(item, "getHungChange")))
