@@ -422,6 +422,36 @@ local function speedMod(v)
     return signed(d, 0) .. "%", (d >= 0) and C.good or C.bad
 end
 
+-- Blood + dirt, shown always so "Clean" is visible too. Both are 0..100:
+-- vanilla's garment panel (ISGarmentUI) divides getBloodlevel() and
+-- getDirtiness() by 100. Clothing has getBloodlevel (lowercase L, the
+-- 0..100 total); bags only have getBloodLevel.
+-- Logs the raw blood/dirt values once per item type (to confirm the scale).
+local DEBUG_SOIL = true
+local loggedSoil = {}
+local function addSoilRows(item, rows)
+    local blood = num(call(item, "getBloodlevel")) or num(call(item, "getBloodLevel"))
+    local dirt = num(call(item, "getDirtiness"))
+    if DEBUG_SOIL then
+        local ft = call(item, "getFullType") or "?"
+        if not loggedSoil[ft] then
+            loggedSoil[ft] = true
+            print("[BetterTooltip] soil " .. tostring(ft) .. " blood=" .. tostring(blood) .. " dirt=" .. tostring(dirt))
+        end
+    end
+    local function soil(key, fb, v)
+        if not v then return end
+        v = math.max(0, math.min(100, v))
+        if v < 0.5 then
+            table.insert(rows, row(T(key, fb), T("UI_BTT_Clean", "Clean"), C.good))
+        else
+            table.insert(rows, row(T(key, fb), fmt(v, 0) .. "%", v >= 50 and C.bad or C.warn))
+        end
+    end
+    soil("UI_BTT_Blood", "Bloodiness", blood)
+    soil("UI_BTT_Dirt", "Dirtiness", dirt)
+end
+
 local function buildClothing(item, player, model)
     table.insert(model.chips, T("UI_BTT_Chip_Clothing", "Clothing"))
     local loc = call(item, "getBodyLocation")
@@ -464,8 +494,7 @@ local function buildClothing(item, player, model)
         v = pct(v)
         if v and v >= 1 then table.insert(state, row(T(key, fb), fmt(v, 0) .. "%", C.warn)) end
     end
-    level("UI_BTT_Blood", "Bloodiness", call(item, "getBloodLevel"))
-    level("UI_BTT_Dirt", "Dirtiness", call(item, "getDirtiness"))
+    addSoilRows(item, state)
     level("UI_BTT_Wetness", "Wetness", call(item, "getWetness"))
     addSection(model, section(T("UI_BTT_Sec_State", "STATE"), state))
     return model
@@ -497,6 +526,10 @@ local function buildContainer(item, player, model)
     local run, runC = speedMod(call(item, "getRunSpeedModifier"))
     if run then table.insert(stats, row(T("UI_BTT_RunSpeed", "Running speed"), run, runC)) end
     addSection(model, section(T("UI_BTT_Sec_Stats", "STATS"), stats))
+
+    local state = {}
+    addSoilRows(item, state)
+    addSection(model, section(T("UI_BTT_Sec_State", "STATE"), state))
 
     -- Contents, grouped by display name, biggest stacks first
     local items = inv and call(inv, "getItems")

@@ -107,6 +107,7 @@
     "UI_BTT_Blood": "Bloodiness",
     "UI_BTT_Dirt": "Dirtiness",
     "UI_BTT_Wetness": "Wetness",
+    "UI_BTT_Clean": "Clean",
 
     "UI_BTT_Capacity": "Capacity",
     "UI_BTT_WeightReduction": "Weight reduction",
