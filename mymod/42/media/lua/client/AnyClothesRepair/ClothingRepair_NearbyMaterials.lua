@@ -20,7 +20,7 @@ require "ISUI/ISGarmentUI"
 require "ISUI/ISInventoryPaneContextMenu"
 require "ISUI/ISCraftingUI"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[ClothingRepairNearby] " .. tostring(msg)) end end
 
 local FABRIC_TYPES = { "RippedSheets", "DenimStrips", "LeatherStrips" } -- same three vanilla offers
