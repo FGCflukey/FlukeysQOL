@@ -250,6 +250,8 @@ module Base
         Weight              = 1.0,
         Icon                = SandingBlock,
         Tooltip             = Tooltip_SandingBlock,
+        ConditionMax        = 10,
+        Tags                = base:showcondition,
         StaticModel         = SandingBlock,
         WorldStaticModel    = SandingBlock,
     }
