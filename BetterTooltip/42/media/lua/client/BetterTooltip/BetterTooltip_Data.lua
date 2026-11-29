@@ -718,7 +718,17 @@ end
 -- These keep the vanilla tooltip: it shows special info a plain card would drop.
 local VANILLA_ONLY = { "Radio", "Moveable", "AnimalInventoryItem", "AlarmClock", "AlarmClockClothing" }
 
+-- Moveables are mostly furniture, where vanilla's placement info (sprite
+-- preview, lamp/battery, tent packing) matters. These categories are plain
+-- items that just happen to be placeable (Broken Glass, tanned leathers),
+-- so they get the normal card.
+local MOVEABLE_AS_ITEM = { Junk = true, Material = true }
+
 local function keepVanilla(item)
+    if instanceof(item, "Moveable") then
+        local cat = call(item, "getDisplayCategory")
+        if cat and MOVEABLE_AS_ITEM[cat] then return false end
+    end
     for _, cls in ipairs(VANILLA_ONLY) do
         if instanceof(item, cls) then return true end
     end
