@@ -176,8 +176,6 @@ List of current things this mod does...
 - **Paint My W900** - repaint the W900 Semi-Truck and its trailers with vanilla paint cans and a paint brush,
   picking from every colour the W900 mod ships with. Truck uses 1 can, trailers 2, mixed colours need 1 can
   of each. Also removes rust. Needs the W900 Semi-Truck mod
-- **Personal Safe Uninstall** - lets you safely remove the Workshop "Personal Safe" mod from an existing
-  world without breaking it. Use it instead of Personal Safe, never together
 - **Trait Respec** - remove a trait you have and get its real point value back to spend on another
 - **Working Bandsaw** - use the vanilla Metal Bandsaw to cut logs into planks in bulk. Needs power
 
