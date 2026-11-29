@@ -292,6 +292,17 @@ local function buildWeapon(item, player, model)
     addSection(model, section(ranged and T("UI_BTT_Sec_Firearm", "FIREARM") or T("UI_BTT_Sec_Combat", "COMBAT"), rows))
 
     local state = {}
+    -- B42 split weapons (separate head + handle): like vanilla, the main
+    -- condition is the handle's, and the head gets its own line.
+    if call(item, "hasHeadCondition") then
+        if model.bar then model.bar.label = T("Tooltip_weapon_HandleCondition", "Handle Condition") end
+        local hc, hcMax = num(call(item, "getHeadCondition")), num(call(item, "getHeadConditionMax"))
+        if hc and hcMax and hcMax > 0 then
+            local frac = math.max(0, math.min(1, hc / hcMax))
+            table.insert(state, row(T("Tooltip_weapon_HeadCondition", "Head Condition"),
+                fmt(hc, 0) .. " / " .. fmt(hcMax, 0), frac < 0.3 and C.bad or frac < 0.6 and C.warn or nil))
+        end
+    end
     addSoilRows(item, state, 100)
     addSection(model, section(T("UI_BTT_Sec_State", "STATE"), state))
 
