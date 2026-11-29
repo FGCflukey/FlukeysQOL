@@ -1,6 +1,6 @@
 if isClient() then return end
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[CarKeyCraft:Server] " .. tostring(msg)) end end
 
 local Commands = {}
