@@ -777,11 +777,6 @@ function BT.Data.build(item, player)
     if keepVanilla(item) then return nil end
     local model = baseModel(item)
 
-    if instanceof(item, "HandWeapon") then return buildWeapon(item, player, model) end
-    if instanceof(item, "Food") then return buildFood(item, player, model) end
-    if instanceof(item, "Clothing") then return buildClothing(item, player, model) end
-    if instanceof(item, "InventoryContainer") then return buildContainer(item, player, model) end
-    if instanceof(item, "Literature") then return buildLiterature(item, player, model) end
     -- A placed item (floor, table, shelf) keeps its fluid on the world
     -- object, not the item -- same two-step lookup vanilla uses
     -- (ISInventoryPane / ISInventoryItem / ISFluidContainerMenu).
@@ -790,6 +785,17 @@ function BT.Data.build(item, player)
         local wi = call(item, "getWorldItem")
         fc = wi and call(wi, "getFluidContainer")
     end
+
+    if instanceof(item, "HandWeapon") then return buildWeapon(item, player, model) end
+    if instanceof(item, "Food") then return buildFood(item, player, model) end
+    -- Wearable drink holders (canteens on the belt) are Clothing with a
+    -- fluid container; what's in them matters more than their comfort stats.
+    if instanceof(item, "Clothing") then
+        if fc then return buildFluid(item, player, model, fc) end
+        return buildClothing(item, player, model)
+    end
+    if instanceof(item, "InventoryContainer") then return buildContainer(item, player, model) end
+    if instanceof(item, "Literature") then return buildLiterature(item, player, model) end
     if fc then return buildFluid(item, player, model, fc) end
 
     local maxAmmo = num(call(item, "getMaxAmmo"))
