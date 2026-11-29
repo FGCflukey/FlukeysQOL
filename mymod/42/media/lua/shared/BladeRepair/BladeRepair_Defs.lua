@@ -14,7 +14,7 @@
 
 BladeRepair = BladeRepair or {}
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[BladeRepair:Defs] " .. tostring(msg)) end end
 
 BladeRepair.Weapons = {

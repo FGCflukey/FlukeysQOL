@@ -6,7 +6,7 @@
 
 require "TimedActions/ISBaseTimedAction"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[BladeRepair:Client] " .. tostring(msg)) end end
 
 ---------------------------------------------------------

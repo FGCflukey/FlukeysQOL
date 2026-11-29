@@ -155,7 +155,7 @@ end
 -- blood field (expected 0..1), so they pass bloodScale = 100. No dirt on
 -- weapons: getDirtiness is missing there, so that row is just skipped.
 -- Logs the raw blood/dirt values once per item type (to confirm the scale).
-local DEBUG_SOIL = true
+local DEBUG_SOIL = false
 local loggedSoil = {}
 local function addSoilRows(item, rows, bloodScale)
     local blood = num(call(item, "getBloodlevel")) or num(call(item, "getBloodLevel"))
