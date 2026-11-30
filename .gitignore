@@ -1,0 +1,5 @@
+# Server config holds the RCON password -- never commit it, even by accident
+*.ini
+
+# Server manager logs (contain the server's public IP)
+pzmanagement/logs/
