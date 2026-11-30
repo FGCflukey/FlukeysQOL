@@ -1,4 +1,5 @@
 require "LockpickTimedAction"
+require "SecurityGate_Util"
 
 local DEBUG = false
 local function dbg(...) if DEBUG then print("[Lockpicking]", ...) end end
@@ -237,7 +238,7 @@ local function findLockedDoorInReach(player)
             local door = getDoorAtSquare(sq)
             if door and not (door.IsOpen and door:IsOpen()) then
                 local doors = getRelatedDoors(door)
-                if clusterLocked(doors) then
+                if clusterLocked(doors) and not SecurityGate.isDoorBlocked(doors) then
                     local reach = getDoorInReach(player, doors)
                     if reach then
                         local score = psq:DistToProper(reach:getSquare())
@@ -400,6 +401,8 @@ local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, 
 
     local doors = getRelatedDoors(door)
     if not clusterLocked(doors) then return end
+    -- A security gate still in front of the door: it has to be cut down first
+    if SecurityGate.isDoorBlocked(doors) then return end
     if not getDoorInReach(player, doors) then return end
     if not hasLockpickTools(player) then return end
 

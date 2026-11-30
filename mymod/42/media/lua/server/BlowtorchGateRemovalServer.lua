@@ -1,9 +1,10 @@
 -- Blowtorch Gate Removal - Server Authority
 
-local GateSprites = {
-    ["location_shop_mall_01_18"] = true,
-    ["location_shop_mall_01_19"] = true,
-}
+require "SecurityGate_Util"
+
+-- Gate sprite list lives in shared/SecurityGate_Util.lua (also used by
+-- Lockpicking to block "Pick Lock" while a gate covers the door).
+local GateSprites = SecurityGate.Sprites
 
 ---------------------------------------------------------
 -- Recursive inventory search

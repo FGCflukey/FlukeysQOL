@@ -31,6 +31,8 @@
 -- target square (no neighbor scan needed -- these helpers walk the
 -- real chain themselves), and call syncIsoObject on each one changed.
 
+require "SecurityGate_Util"
+
 local DEBUG = false
 local function dbg(msg) if DEBUG then print("[Lockpicking:Server] " .. tostring(msg)) end end
 
@@ -168,6 +170,12 @@ local function OnClientCommand(module, command, player, args)
     end
 
     local doors = getRelatedDoors(door)
+
+    -- Security gate still covering the door: must be cut down first
+    if SecurityGate.isDoorBlocked(doors) then
+        dbg("REJECT: security gate in front of the door")
+        return
+    end
 
     if not clusterLocked(doors) then
         dbg("Door cluster already unlocked, nothing to do")
