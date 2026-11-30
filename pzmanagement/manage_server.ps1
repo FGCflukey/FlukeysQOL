@@ -64,7 +64,7 @@ $ScheduledMessages = @(
     @{ Times = '01:00', '13:00'; Messages = @(" Tip! Gotta Trait You Don't Want? Press F7 For Traits Respec ") }
     @{ Times = '02:00', '14:00'; Messages = @(' Tip! The Higher Your Mechanics = Higher Chance To Pick Locks Successfully ') }
     @{ Times = '04:00', '16:00'; Messages = @(' Tip! Be Sure To Search Recipes, There May Be Better Choices & Return. ') }
-    @{ Times = '07:00', '19:00'; Messages = @(' Tip! Highly Advise Using BuildingCraft Via Right Click Than Default. ') }
+    @{ Times = '07:00', '19:00'; Messages = @(' Tip! Highly Advise Using Build Anything via Right Click or Icon. ') }
     @{ Times = '08:00', '20:00'; Messages = @(' Tip! If You Have A Pen Or Pencil, You Can Leave Marks On Your Map. ') }
     @{ Times = '10:00', '22:00'; Messages = @(' Tip! Update Your Journal Regularly! Keep It At Home In Case You Die! ') }
 )
