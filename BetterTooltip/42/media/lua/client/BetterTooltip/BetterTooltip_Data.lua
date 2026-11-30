@@ -141,6 +141,7 @@ local function baseModel(item)
         icon = call(item, "getTex") or call(item, "getTexture"),
         chips = {},
         weight = w and fmt(w, 2) or nil,
+        weightOne = w and fmt(w, 2) or nil, -- weight gets the stack total added at draw time
         sections = {},
         more = {},
         desc = description(item),
@@ -409,7 +410,8 @@ local function freezeBar(item)
     if ft >= 100 and heat <= 1 then return nil end
     local f = math.min(1, ft / 100)
     local label = heat > 1 and T("UI_BTT_Thawing", "Thawing") or T("IGUI_invpanel_FreezingTime", "Freezing")
-    return { label = label, text = T("UI_BTT_PctFrozen", "%1% frozen", fmt(f * 100, 0)),
+    -- "%" is appended here, not in the translation: getText mangles "%1%".
+    return { label = label, text = fmt(f * 100, 0) .. "% " .. T("UI_BTT_PctFrozen", "frozen"),
              frac = f, color = C.barFluid }
 end
 

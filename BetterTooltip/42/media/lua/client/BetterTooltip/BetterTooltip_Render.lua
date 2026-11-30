@@ -298,6 +298,11 @@ end
 local function neededWidth(model, L, shift)
     local u, pad = L.u, L.pad
     local need = pad + L.icon + L.gap + measure(L.title, model.title) + pad
+    if model.weight then
+        -- room for the weight (longer when it shows a stack total) plus one chip
+        local wW = measure(L.small, BT.T("UI_BTT_Weight", "Weight") .. " " .. model.weight)
+        need = math.max(need, pad + L.icon + L.gap + u(80) + wW + pad)
+    end
     local function rowsW(rows)
         for _, r in ipairs(rows) do
             local wv = measure(L.body, r.label) + u(24) + measure(L.body, r.value)
@@ -396,6 +401,18 @@ local function drawBetter(self)
     local shift = BT.shiftHeld()
     local model = getModel(item, player, shift)
     if not model then return false end
+
+    -- Hovering a stack: the inventory pane hands vanilla's tooltip the
+    -- stack's total weight (0 for a single item). Read fresh every frame,
+    -- since the stack can change size without the first item changing.
+    if model.weightOne then
+        local stack = self.tooltip and BT.num(BT.call(self.tooltip, "getWeightOfStack"))
+        if stack and stack > 0 then
+            model.weight = model.weightOne .. " (" .. BT.T("UI_BTT_StackTotal", "%1 total", BT.fmt(stack, 2)) .. ")"
+        else
+            model.weight = model.weightOne
+        end
+    end
 
     local L = metrics()
     local w = neededWidth(model, L, shift)
