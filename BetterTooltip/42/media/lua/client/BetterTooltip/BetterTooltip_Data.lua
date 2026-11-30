@@ -136,12 +136,18 @@ end
 
 local function baseModel(item)
     local w = num(call(item, "getActualWeight")) or num(call(item, "getWeight"))
+    local wText = w and fmt(w, 2) or nil
+    -- Worn/equipped weight when it differs (watches, bags...), like vanilla's "(0.03 equipped)"
+    local ew = w and num(call(item, "getEquippedWeight"))
+    if ew and math.abs(ew - w) >= 0.005 then
+        wText = wText .. " (" .. T("UI_BTT_EquippedWeight", "%1 worn", fmt(ew, 2)) .. ")"
+    end
     return {
         title = call(item, "getDisplayName") or call(item, "getName") or "?",
         icon = call(item, "getTex") or call(item, "getTexture"),
         chips = {},
-        weight = w and fmt(w, 2) or nil,
-        weightOne = w and fmt(w, 2) or nil, -- weight gets the stack total added at draw time
+        weight = wText,
+        weightOne = wText, -- weight gets the stack total added at draw time
         sections = {},
         more = {},
         desc = description(item),
@@ -796,6 +802,22 @@ local function buildVehiclePart(item, player, model, mechType)
     table.insert(model.chips, T("UI_BTT_Chip_VehiclePart", "Vehicle part"))
     model.bar = conditionBar(item)
     local rows = {}
+    -- Drainable parts (car batteries): charge is what you need to know, so it
+    -- takes the bar and condition moves to a row. Same 0..1 value vanilla's
+    -- vehicle code reads for battery charge.
+    if instanceof(item, "DrainableComboItem") then
+        local charge = num(call(item, "getCurrentUsesFloat"))
+        if charge then
+            charge = math.max(0, math.min(1, charge))
+            local cond, condMax = num(call(item, "getCondition")), num(call(item, "getConditionMax"))
+            if cond and condMax and condMax > 0 then
+                addRow(rows, T("UI_BTT_Condition", "Condition"), fmt(cond, 0) .. " / " .. fmt(condMax, 0),
+                       cond <= 0 and C.bad or nil)
+            end
+            model.bar = { label = T("UI_BTT_Charge", "Charge"), text = fmt(charge * 100, 0) .. "%",
+                          frac = charge, color = BT.barColor(charge) }
+        end
+    end
     local fits = getText("IGUI_VehicleType_" .. tostring(mechType))
     if fits and fits ~= "IGUI_VehicleType_" .. tostring(mechType) then
         addRow(rows, T("UI_BTT_Fits", "Fits"), fits)
@@ -809,24 +831,14 @@ end
 ---------------------------------------------------------
 -- Everything else ordinary: tools, materials, medical, batteries...
 ---------------------------------------------------------
--- These keep the vanilla tooltip: it shows special info a plain card would drop.
-local VANILLA_ONLY = { "Radio", "Moveable", "AnimalInventoryItem", "AlarmClock", "AlarmClockClothing" }
-
--- Moveables are mostly furniture, where vanilla's placement info (sprite
--- preview, lamp/battery, tent packing) matters. These categories are plain
--- items that just happen to be placeable (Broken Glass, tanned leathers),
--- so they get the normal card.
-local MOVEABLE_AS_ITEM = { Junk = true, Material = true }
+-- Still drawn by vanilla: live animals carried as items (their tooltip
+-- is a whole animal info panel).
+local VANILLA_ONLY = { "AnimalInventoryItem" }
 
 local function keepVanilla(item)
-    if instanceof(item, "Moveable") then
-        local cat = call(item, "getDisplayCategory")
-        if cat and MOVEABLE_AS_ITEM[cat] then return false end
-    end
     for _, cls in ipairs(VANILLA_ONLY) do
         if instanceof(item, cls) then return true end
     end
-    if call(item, "isRecordedMedia") then return true end
     return false
 end
 
@@ -872,6 +884,128 @@ local function buildGeneric(item, player, model)
 end
 
 ---------------------------------------------------------
+-- Clocks / watches: current time (what vanilla shows) plus the alarm.
+---------------------------------------------------------
+local function hhmm(h, m)
+    return string.format("%d:%02d", h, m)
+end
+
+local function addClockRows(item, rows)
+    local gt = getGameTime and getGameTime()
+    local tod = gt and num(call(gt, "getTimeOfDay"))
+    if tod then
+        local h = math.floor(tod)
+        addRow(rows, T("UI_BTT_CurrentTime", "Current time"), hhmm(h, math.floor((tod - h) * 60)))
+    end
+    if call(item, "isAlarmSet") then
+        local ah, am = num(call(item, "getHour")), num(call(item, "getMinute"))
+        if ah and am then addRow(rows, T("UI_BTT_Alarm", "Alarm"), hhmm(ah, am), C.warn) end
+    else
+        addRow(rows, T("UI_BTT_Alarm", "Alarm"), T("UI_BTT_Off", "Off"), C.hint)
+    end
+end
+
+-- Wristwatches are clothing (AlarmClockClothing); desk clocks are plain items.
+local function buildClock(item, player, model)
+    if instanceof(item, "Clothing") then
+        model = buildClothing(item, player, model)
+    else
+        model = buildGeneric(item, player, model)
+    end
+    local rows = {}
+    addClockRows(item, rows)
+    local s = section(T("UI_BTT_Sec_Clock", "CLOCK"), rows)
+    if s then table.insert(model.sections, 1, s) end
+    return model
+end
+
+---------------------------------------------------------
+-- Recorded media (VHS, CDs): title, type, and whether you've seen all of
+-- it -- same "listened to all" check vanilla's media list uses.
+---------------------------------------------------------
+local function buildMedia(item, player, model)
+    local md = call(item, "getMediaData")
+    local cat = md and call(md, "getCategory")
+    local chip = T("UI_BTT_Chip_Media", "Media")
+    if cat == "Home-VHS" then chip = T("UI_BTT_Chip_HomeVHS", "Home VHS")
+    elseif cat == "Retail-VHS" then chip = T("UI_BTT_Chip_RetailVHS", "Retail VHS")
+    elseif cat == "CDs" then chip = T("UI_BTT_Chip_CD", "CD") end
+    table.insert(model.chips, chip)
+
+    local rows = {}
+    if md then
+        local title = call(md, "hasTitle") and call(md, "getTranslatedTitle")
+        if title and title ~= "" then
+            local sub = call(md, "hasSubTitle") and call(md, "getTranslatedSubTitle")
+            if sub and sub ~= "" then title = title .. " " .. sub end
+            addRow(rows, T("UI_BTT_Title", "Title"), title)
+        end
+        local rm = getZomboidRadio and getZomboidRadio() and call(getZomboidRadio(), "getRecordedMedia")
+        if rm and player then
+            local ok, seen = pcall(function() return rm:hasListenedToAll(player, md) end)
+            if ok and seen ~= nil then
+                local isCD = cat == "CDs"
+                if seen then
+                    addRow(rows, T("UI_BTT_Status", "Status"),
+                        isCD and T("UI_BTT_Listened", "Listened to") or T("UI_BTT_Watched", "Watched"), C.good)
+                else
+                    addRow(rows, T("UI_BTT_Status", "Status"),
+                        isCD and T("UI_BTT_NotListened", "Not listened to") or T("UI_BTT_NotWatched", "Not watched"), C.warn)
+                end
+            end
+        end
+    end
+    addSection(model, section(T("UI_BTT_Sec_Media", "MEDIA"), rows))
+    return model
+end
+
+---------------------------------------------------------
+-- Radios / walkie-talkies / portable TVs: battery and what kind of device.
+---------------------------------------------------------
+local function buildRadio(item, player, model)
+    local dd = call(item, "getDeviceData")
+    local isTV = dd and call(dd, "getIsTelevision")
+    local twoWay = dd and call(dd, "getIsTwoWay")
+    table.insert(model.chips, isTV and T("UI_BTT_Chip_TV", "TV")
+        or twoWay and T("UI_BTT_Chip_TwoWay", "Two-way radio")
+        or T("UI_BTT_Chip_Radio", "Radio"))
+
+    if dd and call(dd, "getIsBatteryPowered") then
+        if call(dd, "getHasBattery") then
+            local p = num(call(dd, "getPower"))
+            if p then
+                p = math.max(0, math.min(1, p))
+                model.bar = { label = T("UI_BTT_Battery", "Battery"), text = fmt(p * 100, 0) .. "%",
+                              frac = p, color = BT.barColor(p) }
+            end
+        else
+            model.bar = { label = T("UI_BTT_Battery", "Battery"), text = T("UI_BTT_NoBattery", "No battery"),
+                          frac = 0, color = C.barBad, textColor = C.bad }
+        end
+    end
+
+    local rows = {}
+    if dd then
+        if twoWay then
+            local range = num(call(dd, "getTransmitRange"))
+            if range and range > 0 then addRow(rows, T("UI_BTT_TransmitRange", "Transmit range"), fmt(range, 0)) end
+        end
+        if call(dd, "getIsTurnedOn") then addRow(rows, T("UI_BTT_Power", "Power"), T("UI_BTT_On", "On"), C.good) end
+    end
+    -- vanilla's hint, for handheld devices that aren't in hand yet
+    if dd and call(dd, "getIsPortable") and call(item, "isEquipped") ~= true then
+        table.insert(rows, row(T("Tooltip_item_Radio", "Equip to operate radio."), "", C.hint))
+    end
+    addSection(model, section(T("UI_BTT_Sec_Device", "DEVICE"), rows))
+
+    if not model.bar then
+        local cb = conditionBar(item)
+        if cb and cb.frac < 0.999 then model.bar = cb end
+    end
+    return model
+end
+
+---------------------------------------------------------
 -- Entry point
 ---------------------------------------------------------
 function BT.Data.build(item, player)
@@ -882,6 +1016,15 @@ function BT.Data.build(item, player)
     if not instanceof(item, "InventoryItem") then return nil end
     if keepVanilla(item) then return nil end
     local model = baseModel(item)
+
+    -- Device-style items first: their class decides the card, not their
+    -- display category. (Picked-up furniture and lamps -- Moveable -- just
+    -- use the generic card below, which is all vanilla shows for them.)
+    if call(item, "isRecordedMedia") then return buildMedia(item, player, model) end
+    if instanceof(item, "Radio") then return buildRadio(item, player, model) end
+    if instanceof(item, "AlarmClock") or instanceof(item, "AlarmClockClothing") then
+        return buildClock(item, player, model)
+    end
 
     -- A placed item (floor, table, shelf) keeps its fluid on the world
     -- object, not the item -- same two-step lookup vanilla uses
