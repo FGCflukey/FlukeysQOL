@@ -137,14 +137,15 @@ end
 local function baseModel(item)
     local w = num(call(item, "getActualWeight")) or num(call(item, "getWeight"))
     local wText = w and fmt(w, 2) or nil
-    -- Worn weight when it differs, like vanilla's "(0.03 equipped)" -- only for
-    -- things you actually wear (clothing incl. watches, bags). Other items
-    -- (bottles, pills) report a slightly different equipped weight too, but
-    -- "worn" means nothing for them.
+    -- Equipped weight when it differs, like vanilla's "(0.03 equipped)" -- only
+    -- for things you actually wear or wield (clothing incl. watches, bags,
+    -- weapons). Other items (bottles, pills, glue) report a slightly different
+    -- equipped weight too, but it means nothing for them.
     local wearable = instanceof(item, "Clothing") or instanceof(item, "InventoryContainer")
+                  or instanceof(item, "HandWeapon")
     local ew = w and wearable and num(call(item, "getEquippedWeight"))
     if ew and math.abs(ew - w) >= 0.005 then
-        wText = wText .. " (" .. T("UI_BTT_EquippedWeight", "%1 worn", fmt(ew, 2)) .. ")"
+        wText = wText .. " (" .. T("UI_BTT_EquippedWeight", "%1 equipped", fmt(ew, 2)) .. ")"
     end
     return {
         title = call(item, "getDisplayName") or call(item, "getName") or "?",
