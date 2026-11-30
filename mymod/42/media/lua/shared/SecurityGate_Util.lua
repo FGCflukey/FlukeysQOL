@@ -17,6 +17,42 @@ SecurityGate.Sprites = {
     ["location_shop_mall_01_19"] = true,
 }
 
+---------------------------------------------------------
+-- Cut Down Gate requirements, shared so the menu and the server agree.
+-- All lookups are recursive (backpacks, dolly) and skip broken/empty items.
+---------------------------------------------------------
+SecurityGate.CutReq = {
+    torchType   = "Base.BlowTorch",
+    torchUses   = 1,
+    weldLevel   = 2,
+    xp          = 5,
+    time        = 150,
+}
+
+-- Emptiest torch that still has enough fuel, so fuller ones are saved.
+function SecurityGate.findTorch(inv)
+    local need = SecurityGate.CutReq.torchUses
+    local all = inv:getAllTypeRecurse(SecurityGate.CutReq.torchType)
+    local best
+    for i = 0, all:size() - 1 do
+        local t = all:get(i)
+        local uses = t:getCurrentUses()
+        if uses >= need and (not best or uses < best:getCurrentUses()) then best = t end
+    end
+    return best
+end
+
+function SecurityGate.findMask(inv)
+    return inv:getFirstTagEvalRecurse(ItemTag.WELDING_MASK, function(it) return not it:isBroken() end)
+end
+
+function SecurityGate.canCut(player)
+    local inv = player:getInventory()
+    return SecurityGate.findTorch(inv) ~= nil
+       and SecurityGate.findMask(inv) ~= nil
+       and player:getPerkLevel(Perks.MetalWelding) >= SecurityGate.CutReq.weldLevel
+end
+
 function SecurityGate.isGate(obj)
     local spr = obj and obj.getSprite and obj:getSprite()
     local name = spr and spr:getName()
