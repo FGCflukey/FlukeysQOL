@@ -1,5 +1,6 @@
+local DEBUG = false
 local function RP_log(msg)
-    print("[RefillPropane-Client] " .. tostring(msg))
+    if DEBUG then print("[RefillPropane-Client] " .. tostring(msg)) end
 end
 
 ISRefillPropaneAction = ISBaseTimedAction:derive("ISRefillPropaneAction")
@@ -47,11 +48,9 @@ function ISRefillPropaneAction:perform()
     self.character:stopOrTriggerSound(self.sound)
     self.item:setJobDelta(0.0)
 
-    -- Auto-return to original container (visual only — item never leaves the player's control)
-    if self.originalContainer and self.item:getContainer() ~= self.originalContainer then
-        self.originalContainer:AddItem(self.item)
-    end
-
+    -- The item never moves during this action, so nothing to put back.
+    -- (A client-only AddItem here used to be a duplicate-item-ID desync
+    -- risk: the server never sees it.) The server does the refill.
     RP_log("Requesting server refill for itemID " .. tostring(self.item:getID()))
     sendClientCommand(self.character, "RefillPropane", "refill", { itemID = self.item:getID() })
 

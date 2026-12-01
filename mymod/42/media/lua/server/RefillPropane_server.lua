@@ -1,7 +1,8 @@
 if isClient() then return end
 
+local DEBUG = false
 local function RP_log(msg)
-    print("[RefillPropane-Server] " .. tostring(msg))
+    if DEBUG then print("[RefillPropane-Server] " .. tostring(msg)) end
 end
 
 local function findItemById(playerObj, itemID)
