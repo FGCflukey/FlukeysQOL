@@ -641,6 +641,22 @@ local function volume(liters, capLiters)
     return fmt(liters, 1) .. " L"
 end
 
+-- The liquid's real colour, same as vanilla's ISFluidBar
+-- (container:getColor() is the mixed colour of everything inside).
+-- Very dark liquids get lifted a little so they still show on the dark
+-- tooltip background. Falls back to our standard blue.
+local function fluidColor(fc)
+    local c = call(fc, "getColor")
+    local r, g, b = num(call(c, "getRedFloat")), num(call(c, "getGreenFloat")), num(call(c, "getBlueFloat"))
+    if not (r and g and b) then return C.barFluid end
+    local top = math.max(r, g, b)
+    if top < 0.35 then
+        local lift = 0.35 - top
+        r, g, b = r + lift, g + lift, b + lift
+    end
+    return { r, g, b }
+end
+
 local function buildFluid(item, player, model, fc)
     table.insert(model.chips, categoryChip(item) or T("UI_BTT_Chip_FluidContainer", "Fluid container"))
     local amount, cap = num(call(fc, "getAmount")) or 0, num(call(fc, "getCapacity")) or 0
@@ -653,7 +669,7 @@ local function buildFluid(item, player, model, fc)
         local frac = math.max(0, math.min(1, amount / cap))
         model.bar = { label = fluidName or T("UI_BTT_Fluid", "Fluid"),
                       text = amount > 0 and (volume(amount, cap) .. " / " .. volume(cap, cap)) or T("UI_BTT_Empty", "Empty"),
-                      frac = frac, color = C.barFluid }
+                      frac = frac, color = amount > 0 and fluidColor(fc) or C.barFluid }
     end
     -- condition matters for e.g. cooking pots that can break
     local cb = conditionBar(item)
