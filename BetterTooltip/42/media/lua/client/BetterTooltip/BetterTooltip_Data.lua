@@ -576,6 +576,7 @@ end
 -- Bags / containers
 ---------------------------------------------------------
 local MAX_LIST = 10
+local MAX_ICONS = 24 -- 3 rows on a normal-width tooltip; the rest show as "+N"
 
 local function buildContainer(item, player, model)
     table.insert(model.chips, T("UI_BTT_Chip_Container", "Container"))
@@ -603,32 +604,57 @@ local function buildContainer(item, player, model)
     addSoilRows(item, state)
     addSection(model, section(T("UI_BTT_Sec_State", "STATE"), state))
 
-    -- Contents, grouped by display name, biggest stacks first
+    -- Contents as an icon grid (like vanilla), one icon per kind of item
+    -- with an "x3" count, biggest stacks first. Items are grouped by type
+    -- and name, and each uses its own icon (getTex), so colour variants
+    -- and renamed items still look right. Falls back to the text list
+    -- only if no icon could be found at all.
     local items = inv and call(inv, "getItems")
     local n = items and num(call(items, "size")) or 0
     if n > 0 then
-        local counts, order = {}, {}
+        local groups, order = {}, {}
         for i = 0, n - 1 do
             local it = items:get(i)
             local name = it and (call(it, "getDisplayName") or call(it, "getName"))
             if name then
-                if not counts[name] then counts[name] = 0; table.insert(order, name) end
-                counts[name] = counts[name] + 1
+                local key = tostring(call(it, "getFullType")) .. "|" .. name
+                local g = groups[key]
+                if not g then
+                    g = { name = name, count = 0,
+                          tex = call(it, "getTex") or BT.Data.iconFor(call(it, "getFullType")) }
+                    groups[key] = g
+                    table.insert(order, g)
+                end
+                g.count = g.count + 1
             end
         end
         table.sort(order, function(a, b)
-            if counts[a] ~= counts[b] then return counts[a] > counts[b] end
-            return a < b
+            if a.count ~= b.count then return a.count > b.count end
+            return a.name < b.name
         end)
-        local list = {}
-        for i, name in ipairs(order) do
-            if i > MAX_LIST then break end
-            table.insert(list, { name = name, count = "x" .. counts[name] })
+
+        local icons, missing = {}, false
+        for i, g in ipairs(order) do
+            if i > MAX_ICONS then break end
+            if not g.tex then missing = true; break end
+            table.insert(icons, { tex = g.tex, count = g.count })
         end
-        if #order > MAX_LIST then
-            table.insert(list, { name = T("UI_BTT_MoreItems", "+%1 more", #order - MAX_LIST), count = "" })
+        if not missing then
+            if #order > MAX_ICONS then
+                table.insert(icons, { label = "+" .. (#order - MAX_ICONS), count = 1 })
+            end
+            table.insert(model.sections, { title = T("UI_BTT_Sec_Inside", "INSIDE"), icons = icons })
+        else
+            local list = {}
+            for i, g in ipairs(order) do
+                if i > MAX_LIST then break end
+                table.insert(list, { name = g.name, count = "x" .. g.count })
+            end
+            if #order > MAX_LIST then
+                table.insert(list, { name = T("UI_BTT_MoreItems", "+%1 more", #order - MAX_LIST), count = "" })
+            end
+            table.insert(model.sections, { title = T("UI_BTT_Sec_Inside", "INSIDE"), list = list })
         end
-        table.insert(model.sections, { title = T("UI_BTT_Sec_Inside", "INSIDE"), list = list })
     end
     return model
 end

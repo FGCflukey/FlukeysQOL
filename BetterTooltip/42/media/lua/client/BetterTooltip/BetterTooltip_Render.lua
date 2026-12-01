@@ -234,7 +234,13 @@ local function walk(ui, model, L, w, draw, shift)
                 local x = pad + col * (size + ig)
                 if draw then
                     ui:drawRect(x, y, size, size, 1, C.tileBg[1], C.tileBg[2], C.tileBg[3])
-                    ui:drawTextureScaledAspect(ic.tex, x + u(2), y + u(2), size - u(4), size - u(4), 1, 1, 1, 1)
+                    if ic.tex then
+                        ui:drawTextureScaledAspect(ic.tex, x + u(2), y + u(2), size - u(4), size - u(4), 1, 1, 1, 1)
+                    elseif ic.label then
+                        -- overflow tile, e.g. "+5" more kinds of items
+                        drawStr(ui, L.body, ic.label, x + (size - measure(L.body, ic.label)) / 2,
+                                y + (size - L.body.h) / 2, C.label)
+                    end
                     if ic.count > 1 then
                         local c = "x" .. ic.count
                         drawStr(ui, L.small, c, x + size - measure(L.small, c) - u(1), y + size - L.small.h, C.value)
