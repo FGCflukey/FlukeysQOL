@@ -1,0 +1,8 @@
+{
+    "ContextMenu_ClothingSalvage_RipAll": "Rip All (%1)",
+    "ContextMenu_ClothingSalvage_Salvage": "Salvage Clothing",
+    "ContextMenu_ClothingSalvage_One": "One",
+    "ContextMenu_ClothingSalvage_All": "All (%1)",
+    "ContextMenu_ClothingSalvage_NeedTool": "Needs scissors or a sharp knife.",
+    "ContextMenu_ClothingSalvage_NotEmpty": "Empty it first."
+}

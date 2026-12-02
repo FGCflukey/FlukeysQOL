@@ -92,8 +92,14 @@ List of current things this mod does...
 - Added Crafting Nail boxes with Sheet Metals and Scrap Metal
 - Added a battery upgrade chain - DIY Battery to 200Ah Deep Cycle to 400Ah Super Battery
 - Added a bunch of general survival recipes - rope/twine from rags, a tarp, disinfectant, sewing needles,
-  wooden/log buttons, a fishing hook, welding mask, mortar and pestle, a survivor multitool, cutting a
-  wallet for leather strips, recycling ripped sheets into thread, and more
+  wooden/log buttons, a fishing hook, welding mask, mortar and pestle, a survivor multitool, recycling
+  ripped sheets into thread, and more
+- Added Clothing Salvage - right-click a stack or a selection of clothing for **Rip All (N)** (the
+  game's own rip, once per item), and **Salvage Clothing** (One / All) for things the game won't rip:
+  shoes and boots, socks, underwear, gloves, belts, holsters, wallets, ties, bandanas and shemaghs, into
+  Leather Strips, Denim Strips or Ripped Sheets. Salvage needs scissors or a sharp knife. Both give
+  Tailoring XP (leather 5, denim 2, cloth 1). Worn items are never touched, "All" skips favourites, and
+  wallets have to be emptied first
 
 ### Weapons
 
