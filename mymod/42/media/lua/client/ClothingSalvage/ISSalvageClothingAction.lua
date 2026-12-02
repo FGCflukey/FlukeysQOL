@@ -8,12 +8,21 @@
 require "TimedActions/ISBaseTimedAction"
 require "ClothingSalvage/ClothingSalvage_Defs"
 
+local DEBUG = false
+local function dbg(msg) if DEBUG then print("[ClothingSalvage:Action] " .. tostring(msg)) end end
+
 ISSalvageClothingAction = ISBaseTimedAction:derive("ISSalvageClothingAction")
 
 function ISSalvageClothingAction:isValid()
     -- Re-checked at the start of each item in a queue: skips anything that
     -- got worn, filled or lost its tool in the meantime.
-    return self.item:getContainer() ~= nil and (ClothingSalvage.canSalvage(self.character, self.item))
+    local ok, why = false, "item has no container"
+    if self.item:getContainer() ~= nil then ok, why = ClothingSalvage.canSalvage(self.character, self.item) end
+    if not ok and not self.loggedInvalid then
+        self.loggedInvalid = true
+        dbg("cancelled " .. tostring(self.item:getFullType()) .. " before sending: " .. tostring(why))
+    end
+    return ok and true or false
 end
 
 function ISSalvageClothingAction:update()
@@ -40,6 +49,7 @@ function ISSalvageClothingAction:perform()
     if self.sound then self.character:stopOrTriggerSound(self.sound) end
     self.item:setJobDelta(0.0)
     sendClientCommand(self.character, "ClothingSalvage", "salvage", { id = self.item:getID() })
+    dbg("sent salvage request for " .. tostring(self.item:getFullType()) .. " id=" .. tostring(self.item:getID()))
     ISInventoryPage.dirtyUI()
     ISBaseTimedAction.perform(self)
 end

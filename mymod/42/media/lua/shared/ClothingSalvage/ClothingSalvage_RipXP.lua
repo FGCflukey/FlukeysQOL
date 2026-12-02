@@ -46,4 +46,7 @@ if ISHandcraftAction and not ISHandcraftAction.__clothingSalvageWrapped then
         end)
         if not ok then dbg("XP error: " .. tostring(err)) end
     end
+    dbg("loaded, rip XP hook installed (" .. (isServer() and "server" or isClient() and "client" or "single player") .. ")")
+else
+    dbg("NOT installed: ISHandcraftAction " .. (ISHandcraftAction and "already wrapped" or "missing"))
 end

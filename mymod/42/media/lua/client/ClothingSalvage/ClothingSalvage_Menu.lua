@@ -15,7 +15,7 @@ require "ClothingSalvage/ISSalvageClothingAction"
 require "ClothingSalvage/ISRipAllNextAction"
 require "ISUI/ISCraftingUI"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[ClothingSalvage:Menu] " .. tostring(msg)) end end
 
 -- Every real item in the selection, once each (a stack's list repeats

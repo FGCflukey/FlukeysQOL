@@ -10,7 +10,7 @@
 
 require "ClothingSalvage/ClothingSalvage_Defs"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[ClothingSalvage:Server] " .. tostring(msg)) end end
 
 local function salvage(player, args)
@@ -54,3 +54,4 @@ local function OnClientCommand(module, command, player, args)
 end
 
 Events.OnClientCommand.Add(OnClientCommand)
+dbg("loaded, listening for salvage requests")
