@@ -96,9 +96,21 @@ local LIST = {
             -- other
             "Shorts_HockeyPants", "Shorts_HockeyPants_Black", "Shorts_HockeyPants_Red",
             "Shorts_HockeyPants_UniBlue", "Shorts_HockeyPants_White",
+            -- AHZ Clothing (Workshop 3388910383 / 3744506717): all cotton but
+            -- shipped with no rip tag, so the game never offers Rip on them.
+            -- Harmless when that mod isn't installed (the names just never match).
+            "ahzfitnesssocks", "ahzfitnessarms", "ahzfitnesspants", "ahzfitnessbra",
+            "ahzuwhighwaist_t", "ahzuwtightsshort",
+            "ahzshortpleatedskirt", "ahzshortpleatedskirt_close",
+            "ahzshortpleatedskirt_t", "ahzshortpleatedskirt_t_close",
+            "ahzshortpleatedskirt_t_plaid1", "ahzshortpleatedskirt_t_plaid1_close",
+            "ahzshortpleatedskirt_t_plaid2", "ahzshortpleatedskirt_t_plaid2_close",
+            "ahzpleatedminiskirt", "ahzpleatedminiskirt_t",
+            "ahzpleatedminiskirt_t_plaid1", "ahzpleatedminiskirt_t_plaid2",
         },
         [2] = {
             "Tshirt_IndieStoneDECAL",
+            "ahztoplongsleeve", "ahztoplongsleevecut",
             "ShemaghScarf", "ShemaghScarf_Green", "ShemaghScarfFace", "ShemaghScarfFace_Green",
             "Hat_ShemaghFace", "Hat_ShemaghFace_Green", "Hat_ShemaghFace_Burlap", "Hat_ShemaghFace_Cotton",
             "Hat_ShemaghFull", "Hat_ShemaghFull_Green", "Hat_ShemaghFull_Burlap", "Hat_ShemaghFull_Cotton",
