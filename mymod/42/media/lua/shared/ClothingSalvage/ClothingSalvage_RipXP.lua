@@ -14,7 +14,7 @@
 require "ClothingSalvage/ClothingSalvage_Defs"
 require "Entity/TimedActions/ISHandcraftAction"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[ClothingSalvage:RipXP] " .. tostring(msg)) end end
 
 local RIP_RECIPES = { RipClothing = true, RipDenimClothing = true }
