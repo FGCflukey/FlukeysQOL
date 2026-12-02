@@ -12,8 +12,10 @@
 
 require "ClothingSalvage/ClothingSalvage_Defs"
 require "ClothingSalvage/ISSalvageClothingAction"
+require "ClothingSalvage/ISRipAllNextAction"
+require "ISUI/ISCraftingUI"
 
-local DEBUG = false
+local DEBUG = true
 local function dbg(msg) if DEBUG then print("[ClothingSalvage:Menu] " .. tostring(msg)) end end
 
 -- Every real item in the selection, once each (a stack's list repeats
@@ -49,13 +51,71 @@ local function gameRecipe(name)
 end
 
 ---------------------------------------------------------
--- Rip All: the game's own rip, once per item
+-- Rip All: the game's own rip, one item at a time
 ---------------------------------------------------------
-local function ripAll(list, playerNum)
-    for _, entry in ipairs(list) do
-        ISInventoryPaneContextMenu.OnNewCraft(entry.item, entry.recipe, playerNum, false)
+-- Each rip is only queued after the server has finished the previous one
+-- (see ISRipAllNextAction). The scissors/knife are moved to your main
+-- inventory once at the start and put back once at the end, instead of
+-- the game shuttling them in and out of the bag for every single item.
+
+function ClothingSalvage.ripAllLog(msg) dbg(msg) end
+
+local function queueSize(player)
+    local q = ISTimedActionQueue.getTimedActionQueue(player)
+    return q and q.queue and #q.queue or 0
+end
+
+function ClothingSalvage.ripAllFinish(player, state)
+    if state.finished then return end
+    state.finished = true
+    if state.tool and state.toolHome and state.tool:getContainer() == player:getInventory() then
+        ISCraftingUI.ReturnItemToContainer(player, state.tool, state.toolHome)
     end
-    dbg("queued game rip x" .. #list)
+    dbg("rip all finished: " .. tostring(state.done) .. " ripped")
+end
+
+function ClothingSalvage.ripAllStep(player, state)
+    local inv = player:getInventory()
+    while state.index <= #state.list do
+        local entry = state.list[state.index]
+        state.index = state.index + 1
+        local item = entry.item
+        -- still ours, still loose, still not a favourite?
+        if inv:getItemWithIDRecursiv(item:getID()) and isFree(player, item) and not item:isFavorite() then
+            local before = queueSize(player)
+            ISInventoryPaneContextMenu.OnNewCraft(item, entry.recipe, state.playerNum, false)
+            if queueSize(player) > before then
+                state.done = state.done + 1
+                ISTimedActionQueue.add(ISRipAllNextAction:new(player, item:getID(), state))
+                return
+            end
+            dbg("game refused rip for " .. tostring(item:getFullType()) .. " (no tool?), skipping")
+        end
+    end
+    ClothingSalvage.ripAllFinish(player, state)
+end
+
+local function ripAll(list, playerNum)
+    local player = getSpecificPlayer(playerNum)
+    if not player then return end
+    local inv = player:getInventory()
+    local state = { list = list, index = 1, playerNum = playerNum, done = 0 }
+
+    -- Jeans/leather need a tool: bring it out of the bag once for the whole batch.
+    for _, entry in ipairs(list) do
+        if ClothingSalvage.gameRipRecipe(entry.item) == "RipDenimClothing" then
+            local tool = ClothingSalvage.findTool(inv)
+            if tool and tool:getContainer() ~= inv then
+                state.tool, state.toolHome = tool, tool:getContainer()
+                ISInventoryPaneContextMenu.transferIfNeeded(player, tool)
+            end
+            break
+        end
+    end
+
+    -- Start with a wait step so the first rip is worked out after the tool has moved.
+    ISTimedActionQueue.add(ISRipAllNextAction:new(player, nil, state))
+    dbg("rip all started: " .. #list .. " item(s)")
 end
 
 ---------------------------------------------------------
