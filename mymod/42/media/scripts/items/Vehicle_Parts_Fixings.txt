@@ -231,6 +231,20 @@ module Base
         Fixer = Base.UpholsteryKit=2;Tailoring=2;Mechanics=1,
     }
 
+    /*  Glove box: small sheet metal + screws, alongside the game's own duct
+        tape / glue fixing. Restored 2026-12-02 (lost in the 2026-08-11
+        server update). The H3's glovebox is included; it can also be
+        welded back from broken via CarPartRepair.  */
+
+    fixing Patch Glove Box
+    {
+        Require = Base.GloveBox1;Base.GloveBox2;Base.GloveBox3;Base.PibeH3GloveBox2,
+        GlobalItem = Base.Screws=4,
+        ConditionModifier = 1.1,
+
+        Fixer = Base.SmallSheetMetal=1;Mechanics=2,
+    }
+
     fixing Fix LightBulb
     {
         Require = Base.LightBulb,
