@@ -35,7 +35,9 @@ $ServerIni   = Join-Path $env:USERPROFILE 'Zomboid\Server\servertest.ini'
 $RestartHours = @(0, 6, 12, 18)
 
 # Countdown warnings: minutes-before-restart = message(s)
-$RestartWarnings = [ordered]@{
+# (Plain hashtable on purpose: an [ordered] table indexed with a number returns the item
+#  at that POSITION instead of the matching key, which scrambled the countdown.)
+$RestartWarnings = @{
     60 = @(' ATTENTION SURVIVOR! SERVER RESTARTS IN 1 HOUR! ')
     30 = @(' ATTENTION SURVIVOR! SERVER RESTARTS IN 30 MINUTES! ')
     15 = @(' ATTENTION SURVIVOR! SERVER RESTARTS IN 15 MINUTES! ')
