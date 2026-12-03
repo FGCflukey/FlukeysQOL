@@ -204,14 +204,31 @@ module Base
         Fixer = Base.SheetMetal;MetalWelding=3;Mechanics=3,
     }
 
-    /*   Car Seat Repair    */
+    /*  Car seat repair with the Upholstery Kit: every vehicle seat, vanilla
+        and modded, in one fixing. Replaces the old superglue + welding seat
+        fixings.
 
-    fixing Fix Car seat 2
+        How much a repair restores (the game's own fixing formula):
+            (50 / (times already repaired + 1) + skill bonus) x ConditionModifier
+        as a % of the MISSING condition, capped at 100%. The skill bonus is
+        +5 per level above each requirement, max +25 per skill (so up to +50
+        here); each level below costs -15.
+        With ConditionModifier 2.0:
+            1st repair  = 100% back, at any skill that meets the requirements
+            2nd repair  = 50% at minimum skill, 100% at Tailoring 7 + Mechanics 6
+            3rd repair  = 33% at minimum skill, 100% at Tailoring 7 + Mechanics 6
+        Uses 2 of the kit's 20 uses, so 10 repairs per kit. The kit must be in
+        the main inventory: the game's fixing doesn't look inside bags.
+
+        Modded seats are listed by exact item name. A mod that isn't
+        installed just never matches. Excluded: damnCraft seat crafting
+        materials and the tsarslib wooden seat crate (not seats). */
+
+    fixing Fix Car Seat Upholstery
     {
-        Require = Base.NormalCarSeat1;Base.BigCarSeat1;Base.SportCarSeat1;Base.NormalCarSeat2;Base.BigCarSeat2;Base.SportCarSeat2;Base.NormalCarSeat3;Base.BigCarSeat3;Base.SportCarSeat3;Base.NormalCarSeat8;Base.BigCarSeat8;Base.SportCarSeat8,
-        ConditionModifier = 1.2,
-
-        Fixer = Base.Superglue=2;MetalWelding=3;Mechanics=1,
+        Require = Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2;Base.PibeH3Seat2;Base.PibeH3RearSeat2;Base.KI5CamperSeat0;Base.M998CarSeat2;Base.M35A2CarSeat2;Base.DodgeFrontSeat3;Base.DodgeRearSeat3;Base.80sPickupSeatFront2;Base.80sPickupSeatRear2;Base.8thGenFordFseriesSeatFront2;USMIL.Seat0;USMIL.Seat1front;USMIL.Seat1rear;USMIL.Seat2;Base.92jeepYJSeatFront2;Base.92jeepYJSeatRear2;Base.82porsche911FrontSeat3;Base.84corvetteSeatFront3;Base.78lamboCountachSeatFront3,
+        ConditionModifier = 2.0,
+        Fixer = Base.UpholsteryKit=2;Tailoring=2;Mechanics=1,
     }
 
     fixing Fix LightBulb

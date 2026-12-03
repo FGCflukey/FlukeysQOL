@@ -399,13 +399,6 @@ module Base
         }
     }
 
-    fixing Fix Car Upholstery
-    {
-        Require = Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3,
-        ConditionModifier = 1.1,
-        Fixer = Base.UpholsteryKit=2; Mechanics=1,
-    }
-
     /***    QOL Misc Things     ***/
 
     craftRecipe MakeMortarAndPestle

@@ -54,14 +54,18 @@ List of current things this mod does...
   (screwdriver, tire pump, tire pieces) -- works from a backpack, dolly, or even a nearby crate, not
   just your main inventory. Works on fully broken (0%) parts too, and how far you can repair depends on
   your skill level. Also covers the W900 Semi-Truck's fuel and cistern tanks
-- Added Battery repair (Battery Repair Kit or Electronics Scrap) and car seat repair (Upholstery Kit)
-  through the normal Repair menu -- and a completely dead (0%) car battery can still be repaired
+- Added Battery repair (Battery Repair Kit or Electronics Scrap) through the normal Repair menu -- and a
+  completely dead (0%) car battery can still be repaired
+- Added car seat repair with the Upholstery Kit (Tailoring 2, Mechanics 1) for every vehicle seat, vanilla
+  and modded (H3, KI5 campers/M998/M35A2, Dodge, 80s Pickup, F-Series, Jeep YJ, Porsche, Corvette,
+  Countach). The first repair brings a seat back to full, and higher Tailoring/Mechanics keeps later
+  repairs at or near 100%. Keep the kit in your main inventory
 - Added Dismantling of General Car Parts, serves as a fill-in for missing stuff or as a 2nd option
 - Added Repairing Broken Car Locks. Success is based on Mechanics level. But chance to fail exists.
 - Added Vehicle Recycling, from earlier 42 builds I did. (Vehicle Parts making currently disabled.)
 - Added welding repairs for KI5's M998 Humvee trunk, doors and armor parts
-- Added repairs for the HUMMER H3 mod - windshields, windows, tires (incl. run-flat and chained), seats
-  and snorkel, plus welding its armor parts (bull bars, plows, rams, roll bar, roof rack, etc.) back up
+- Added repairs for the HUMMER H3 mod - windshields, windows, tires (incl. run-flat and chained) and
+  snorkel, plus welding its armor parts (bull bars, plows, rams, roll bar, roof rack, etc.) back up
   even when fully broken. Also Heavy Chain Link recipes for chaining the H3's tires. Each car mod's
   repairs live in their own file, so they're easy to disable along with that mod
 - Added glass repairs for KI5's Campers - every camper windshield and window (Superglue, Mechanics 3)

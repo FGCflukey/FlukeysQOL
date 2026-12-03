@@ -43,15 +43,8 @@ module Base
         Fixer = Base.Superglue=1;Mechanics=2,
     }
 
-    /*  Seats  */
-
-    fixing Fix H3 Car seat
-    {
-        Require = Base.PibeH3Seat2;Base.PibeH3RearSeat2,
-        ConditionModifier = 1.2,
-
-        Fixer = Base.Superglue=2;MetalWelding=3;Mechanics=1,
-    }
+    /*  Seats: covered by "Fix Car Seat Upholstery" in Vehicle_Parts_Fixings.txt
+        (Upholstery Kit, all vehicle seats).  */
 
     /*  Snorkel: cheap superglue patch (not for broken/0%, use CarPartRepair)  */
 
