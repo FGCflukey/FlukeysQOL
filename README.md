@@ -104,6 +104,11 @@ List of current things this mod does...
   Leather Strips, Denim Strips or Ripped Sheets. Salvage needs scissors or a sharp knife. Both give
   Tailoring XP (leather 5, denim 2, cloth 1). Worn items are never touched, "All" skips favourites, and
   wallets have to be emptied first
+- Added Patch Wall Cracks - right-click a cracked wall (inside or outside, any floor) to remove the
+  cracks for good. Interior walls take a Bucket of Plaster, exterior walls a Bucket of Concrete, both
+  with a Plaster Trowel; one use per wall tile, plus a little Carpentry XP. Not allowed on someone
+  else's safehouse. (Wall grime is already cleaned by the game's own Clean Stains option - carry bleach
+  or cleaning liquid plus a sponge, dish cloth or mop)
 
 ### Weapons
 

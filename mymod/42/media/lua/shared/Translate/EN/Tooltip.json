@@ -30,5 +30,13 @@
     "Tooltip_eer_RebuildEngine": "The engine quality will be repaired to max",
     "Tooltip_AutomakerMag1": "Teaches the basics of building a Standard vehicle from scratch",
     "Tooltip_AutomakerMag2": "Teaches how to build a Heavy Duty vehicle from scratch",
-    "Tooltip_AutomakerMag3": "Teaches how to build a Sport vehicle from scratch"
+    "Tooltip_AutomakerMag3": "Teaches how to build a Sport vehicle from scratch",
+    "Tooltip_WallRepair_Found": "Cracks on this wall: %1",
+    "Tooltip_WallRepair_Interior": "Interior wall: needs a Bucket of Plaster and a Plaster Trowel",
+    "Tooltip_WallRepair_Exterior": "Exterior wall: needs a Bucket of Concrete and a Plaster Trowel",
+    "Tooltip_WallRepair_NeedTrowel": "You need a Plaster Trowel.",
+    "Tooltip_WallRepair_NeedPlaster": "You need a Bucket of Plaster.",
+    "Tooltip_WallRepair_NeedConcrete": "You need a Bucket of Concrete.",
+    "Tooltip_WallRepair_Safehouse": "This wall belongs to someone else's safehouse.",
+    "Tooltip_WallRepair_NoCracks": "No cracks left on this wall."
 }

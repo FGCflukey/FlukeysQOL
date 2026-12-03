@@ -4,5 +4,9 @@
     "ContextMenu_ClothingSalvage_One": "One",
     "ContextMenu_ClothingSalvage_All": "All (%1)",
     "ContextMenu_ClothingSalvage_NeedTool": "Needs scissors or a sharp knife.",
-    "ContextMenu_ClothingSalvage_NotEmpty": "Empty it first."
+    "ContextMenu_ClothingSalvage_NotEmpty": "Empty it first.",
+    "ContextMenu_WallRepair_Patch": "Patch Wall Cracks",
+    "ContextMenu_WallRepair_NorthWall": "North Wall",
+    "ContextMenu_WallRepair_WestWall": "West Wall",
+    "ContextMenu_WallRepair_Wall": "Wall"
 }
