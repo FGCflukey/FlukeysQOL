@@ -25,12 +25,17 @@ local function dbg(msg) if DEBUG then print("[ATM-Step] " .. tostring(msg)) end 
 -- "Cash out ALL" steps in once and steps back once at the
 -- very end instead of bobbing in and out per card.
 -----------------------------------------------------
-local STOP_GAP    = 0.35  -- end this far from the ATM tile's centre (smaller = closer)
+local STOP_GAP    = 0.42   -- end this far from the ATM tile's centre (smaller = closer)
 local MAX_SLIDE   = 0.9    -- never slide further than this in total
-local SLIDE_SPEED = 0.03   -- tiles per update while sliding in
+local SLIDE_SPEED = 0.03   -- tiles per update while sliding (in and back out)
 local NEAR        = 0.15   -- "still standing where we put them" tolerance
 
 local stepState = {}
+-- Players currently sliding back out after the action ended.
+-- Driven by OnPlayerUpdate (below) because the timed action
+-- is already finished by then. { x, y = destination,
+-- lx, ly = where we last put them }
+local slidingBack = {}
 
 local function placeAt(chr, x, y)
     -- Set current, last and next together so the engine
@@ -78,12 +83,41 @@ local function stepBack(chr)
 
     local cx, cy = chr:getX(), chr:getY()
     if dist2(cx, cy, st.tx, st.ty) < NEAR * NEAR then
-        placeAt(chr, st.ox, st.oy)
-        dbg(string.format("stepped back to %.2f,%.2f", st.ox, st.oy))
+        -- Slide back over a few frames instead of snapping,
+        -- which caused a visible stutter.
+        slidingBack[chr] = { x = st.ox, y = st.oy, lx = cx, ly = cy }
+        dbg(string.format("sliding back to %.2f,%.2f", st.ox, st.oy))
     else
         dbg(string.format("not stepping back, player moved (%.2f,%.2f)", cx, cy))
     end
 end
+
+local function OnPlayerUpdate_ATMSlideBack(chr)
+    local sb = slidingBack[chr]
+    if not sb then return end
+
+    -- Player took control (walked, or got moved by something
+    -- else) -- stop steering them.
+    local cx, cy = chr:getX(), chr:getY()
+    if chr:isDead() or chr:isPlayerMoving() or dist2(cx, cy, sb.lx, sb.ly) > 0.05 * 0.05 then
+        slidingBack[chr] = nil
+        dbg(string.format("slide back interrupted at %.2f,%.2f", cx, cy))
+        return
+    end
+
+    local dx, dy = sb.x - cx, sb.y - cy
+    local d = math.sqrt(dx * dx + dy * dy)
+    if d <= SLIDE_SPEED then
+        placeAt(chr, sb.x, sb.y)
+        slidingBack[chr] = nil
+        dbg(string.format("stepped back to %.2f,%.2f", sb.x, sb.y))
+    else
+        local nx, ny = cx + dx / d * SLIDE_SPEED, cy + dy / d * SLIDE_SPEED
+        placeAt(chr, nx, ny)
+        sb.lx, sb.ly = nx, ny
+    end
+end
+Events.OnPlayerUpdate.Add(OnPlayerUpdate_ATMSlideBack)
 
 -----------------------------------------------------
 -- ACTION VALIDITY
@@ -101,8 +135,12 @@ function CashOutATMAction:start()
         self.character:faceThisObject(self.atm)
     end
 
-    -- Step in (or keep the existing step from a previous card)
+    -- Step in (or keep the existing step from a previous card).
+    -- If they start again while still sliding back out, keep
+    -- the original standing spot as the place to return to.
     local chr = self.character
+    local back = slidingBack[chr]
+    slidingBack[chr] = nil
     local st = stepState[chr]
     if st and dist2(chr:getX(), chr:getY(), st.tx, st.ty) < NEAR * NEAR then
         dbg("continuing from previous card's step")
@@ -110,7 +148,8 @@ function CashOutATMAction:start()
         local tx, ty = computeStepTarget(chr, self.atm)
         if tx then
             stepState[chr] = {
-                ox = chr:getX(), oy = chr:getY(),
+                ox = back and back.x or chr:getX(),
+                oy = back and back.y or chr:getY(),
                 tx = tx, ty = ty,
             }
             dbg(string.format("step in from %.2f,%.2f to %.2f,%.2f",
