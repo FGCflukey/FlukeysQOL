@@ -5,7 +5,7 @@ module Base
 
     fixing Fix Windshield 6
     {
-        Require = Base.92amgeneralM998Windshield2;Base.M35A2WindShield2;Base.92jeepYJWindshield2;Base.92jeepYJWindshieldRear2;Base.88ChevyS10Windshield2;Base.88ChevyS10WindshieldRear2;Base.DG70Windshield3;Base.DG70WindshieldRear3;Base.82porsche911Windshield3;Base.82porsche911WindshieldRear3;Base.82porsche911targaWindshieldRear3,
+        Require = Base.92amgeneralM998Windshield2;Base.M35A2WindShield2;Base.92jeepYJWindshield2;Base.92jeepYJWindshieldRear2;Base.88ChevyS10Windshield2;Base.88ChevyS10WindshieldRear2;Base.DG70Windshield3;Base.DG70WindshieldRear3;Base.82porsche911Windshield3;Base.82porsche911WindshieldRear3;Base.82porsche911targaWindshieldRear3;Base.04dodgeRamWindshield2;Base.04dodgeRamWindshieldRear2,
         ConditionModifier = 1.2,
 
         Fixer = Base.Superglue=1;Mechanics=3,
@@ -13,7 +13,7 @@ module Base
 
     fixing Fix FrontWindows 6
     {
-        Require = Base.92amgeneralM998SideWindow2;Base.M35A2SideWindow2;Base.92jeepYJFrontSideWindow2;Base.92jeepYJRearSideWindow2;Base.88ChevyS10WindowSide2;Base.DG70FrontSideWindow3;Base.DG70RearSideWindow3;Base.82porsche911FrontSideWindow3;Base.82porsche911RearSideWindow3,
+        Require = Base.92amgeneralM998SideWindow2;Base.M35A2SideWindow2;Base.92jeepYJFrontSideWindow2;Base.92jeepYJRearSideWindow2;Base.88ChevyS10WindowSide2;Base.DG70FrontSideWindow3;Base.DG70RearSideWindow3;Base.82porsche911FrontSideWindow3;Base.82porsche911RearSideWindow3;Base.04dodgeRamFrontSideWindow2;Base.04dodgeRamRearSideWindow2,
         ConditionModifier = 1.2,
 
         Fixer = Base.Superglue=1;Mechanics=3,

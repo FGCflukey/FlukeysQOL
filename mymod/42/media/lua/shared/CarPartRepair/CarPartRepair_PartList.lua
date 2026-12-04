@@ -70,6 +70,23 @@ add("Tire", {
 })
 
 ---------------------------------------------------------------------------
+-- '04 Dodge RAM (KI5, Workshop 3846879111)
+-- (glass, seats and the roof/bumper lights have their own fixings)
+---------------------------------------------------------------------------
+add("BodyParts", {
+    "Base.04dodgeRamBullbarFrontA", "Base.04dodgeRamBumperFront0", "Base.04dodgeRamBumperFront1",
+    "Base.04dodgeRamBumperRear0", "Base.04dodgeRamBedCap2",
+    "Base.04dodgeRamWindshieldArmor", "Base.04dodgeRamWindshieldRearArmor",
+    "Base.04dodgeRamFrontWindowArmor", "Base.04dodgeRamRearWindowArmor",
+})
+add("Accessories", {
+    "Base.04dodgeRamBumperWinch2", "Base.04dodgeRamRoofrack2", "Base.04dodgeRamToolbox2",
+})
+add("Tire", {
+    "Base.04dodgeRam3500Tires2",
+})
+
+---------------------------------------------------------------------------
 -- '70 Dodge Challenger (Workshop 2873290424)
 ---------------------------------------------------------------------------
 add("BodyParts", {

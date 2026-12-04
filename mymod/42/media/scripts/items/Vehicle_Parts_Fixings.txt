@@ -226,7 +226,7 @@ module Base
 
     fixing Fix Car Seat Upholstery
     {
-        Require = Base.KI5CamperBed0;Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2;Base.PibeH3Seat2;Base.PibeH3RearSeat2;Base.KI5CamperSeat0;Base.M998CarSeat2;Base.M35A2CarSeat2;Base.DodgeFrontSeat3;Base.DodgeRearSeat3;Base.80sPickupSeatFront2;Base.80sPickupSeatRear2;Base.8thGenFordFseriesSeatFront2;USMIL.Seat0;USMIL.Seat1front;USMIL.Seat1rear;USMIL.Seat2;Base.92jeepYJSeatFront2;Base.92jeepYJSeatRear2;Base.82porsche911FrontSeat3;Base.84corvetteSeatFront3;Base.78lamboCountachSeatFront3,
+        Require = Base.KI5CamperBed0;Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2;Base.PibeH3Seat2;Base.PibeH3RearSeat2;Base.KI5CamperSeat0;Base.M998CarSeat2;Base.M35A2CarSeat2;Base.DodgeFrontSeat3;Base.DodgeRearSeat3;Base.80sPickupSeatFront2;Base.80sPickupSeatRear2;Base.8thGenFordFseriesSeatFront2;USMIL.Seat0;USMIL.Seat1front;USMIL.Seat1rear;USMIL.Seat2;Base.92jeepYJSeatFront2;Base.92jeepYJSeatRear2;Base.82porsche911FrontSeat3;Base.84corvetteSeatFront3;Base.78lamboCountachSeatFront3;Base.04dodgeRamSeatFront2;Base.04dodgeRamSeatRear2,
         ConditionModifier = 2.0,
         Fixer = Base.UpholsteryKit=2;Tailoring=2;Mechanics=1,
     }
@@ -262,11 +262,12 @@ module Base
             B41 folder, which B42 doesn't load.
           - H3: the item is named PibeH3RollBar2 but shows in game as
             "H3 Roof LED Light Bar" (taken off the Car Accessories kit).
+          - KI5 '04 Dodge RAM: roof lights and bumper lights.
         Vanilla police/fire lightbars have no item, so no fixing can reach them.  */
 
     fixing Fix Lightbar
     {
-        Require = Base.92jeepYJLightbar2;Base.PibeH3RollBar2,
+        Require = Base.92jeepYJLightbar2;Base.PibeH3RollBar2;Base.04dodgeRamRoofLights2;Base.04dodgeRamBumperLights2,
         GlobalItem = Base.ElectronicsScrap=1,
         ConditionModifier = 2.0,
 
