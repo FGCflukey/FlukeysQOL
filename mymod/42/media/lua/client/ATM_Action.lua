@@ -12,9 +12,11 @@ local function dbg(msg) if DEBUG then print("[ATM-Step] " .. tostring(msg)) end 
 -- STEP IN / STEP OUT
 -- Normal play leaves the player standing in the middle of
 -- the next tile, a long reach from the ATM. On start we
--- slide them part of the way toward the machine (never
--- leaving their own tile, so nothing can block or trap
--- them), and put them back where they were when done.
+-- slide them up to a fixed distance from the ATM's centre.
+-- The ATM's front face sits inside its own tile, so this
+-- crosses a little way past the tile edge -- positions are
+-- set directly (no walking), so the ATM's collision never
+-- gets a say. They're put back where they were when done.
 --
 -- The local client owns its player's position in MP, so
 -- these small moves sync to others like normal walking.
@@ -23,9 +25,10 @@ local function dbg(msg) if DEBUG then print("[ATM-Step] " .. tostring(msg)) end 
 -- "Cash out ALL" steps in once and steps back once at the
 -- very end instead of bobbing in and out per card.
 -----------------------------------------------------
-local STEP_DIST   = 0.35   -- how far toward the ATM (tiles)
+local STOP_GAP    = 0.35  -- end this far from the ATM tile's centre (smaller = closer)
+local MAX_SLIDE   = 0.9    -- never slide further than this in total
 local SLIDE_SPEED = 0.03   -- tiles per update while sliding in
-local EDGE_PAD    = 0.08   -- never closer than this to own tile's edge
+local NEAR        = 0.15   -- "still standing where we put them" tolerance
 
 local stepState = {}
 
@@ -52,16 +55,10 @@ local function computeStepTarget(chr, atm)
     local dx = (asq:getX() + 0.5) - px
     local dy = (asq:getY() + 0.5) - py
     local len = math.sqrt(dx * dx + dy * dy)
-    if len < 0.01 then return nil end
+    if len <= STOP_GAP then return nil end   -- already close enough
 
-    local tx = px + dx / len * STEP_DIST
-    local ty = py + dy / len * STEP_DIST
-
-    -- Clamp inside the player's own tile.
-    local sx, sy = psq:getX(), psq:getY()
-    tx = math.max(sx + EDGE_PAD, math.min(sx + 1 - EDGE_PAD, tx))
-    ty = math.max(sy + EDGE_PAD, math.min(sy + 1 - EDGE_PAD, ty))
-    return tx, ty
+    local slide = math.min(len - STOP_GAP, MAX_SLIDE)
+    return px + dx / len * slide, py + dy / len * slide
 end
 
 -- True if another ATM cash-out is queued right after this one.
@@ -80,7 +77,7 @@ local function stepBack(chr)
     if not st or chr:isDead() then return end
 
     local cx, cy = chr:getX(), chr:getY()
-    if chr:getSquare() == st.square and dist2(cx, cy, st.tx, st.ty) < 0.15 * 0.15 then
+    if dist2(cx, cy, st.tx, st.ty) < NEAR * NEAR then
         placeAt(chr, st.ox, st.oy)
         dbg(string.format("stepped back to %.2f,%.2f", st.ox, st.oy))
     else
@@ -107,7 +104,7 @@ function CashOutATMAction:start()
     -- Step in (or keep the existing step from a previous card)
     local chr = self.character
     local st = stepState[chr]
-    if st and chr:getSquare() == st.square then
+    if st and dist2(chr:getX(), chr:getY(), st.tx, st.ty) < NEAR * NEAR then
         dbg("continuing from previous card's step")
     else
         local tx, ty = computeStepTarget(chr, self.atm)
@@ -115,13 +112,12 @@ function CashOutATMAction:start()
             stepState[chr] = {
                 ox = chr:getX(), oy = chr:getY(),
                 tx = tx, ty = ty,
-                square = chr:getSquare(),
             }
             dbg(string.format("step in from %.2f,%.2f to %.2f,%.2f",
                 chr:getX(), chr:getY(), tx, ty))
         else
             stepState[chr] = nil
-            dbg("no step target (same tile or no square)")
+            dbg("no step target (already close, same tile or no square)")
         end
     end
 
@@ -162,7 +158,9 @@ function CashOutATMAction:update()
         if d <= SLIDE_SPEED then
             placeAt(self.character, st.tx, st.ty)
             st.arrived = true
-            dbg("arrived at step-in spot")
+            local sq = self.character:getSquare()
+            dbg(string.format("arrived at step-in spot, engine square now %s,%s",
+                tostring(sq and sq:getX()), tostring(sq and sq:getY())))
         else
             placeAt(self.character, cx + dx / d * SLIDE_SPEED, cy + dy / d * SLIDE_SPEED)
         end
