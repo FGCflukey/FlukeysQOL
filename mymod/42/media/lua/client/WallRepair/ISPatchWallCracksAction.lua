@@ -8,7 +8,7 @@
 require "TimedActions/ISBaseTimedAction"
 require "WallRepair/WallRepair_Defs"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[WallRepair:Action] " .. tostring(msg)) end end
 
 ISPatchWallCracksAction = ISBaseTimedAction:derive("ISPatchWallCracksAction")

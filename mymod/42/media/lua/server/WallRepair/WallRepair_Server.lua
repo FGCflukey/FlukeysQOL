@@ -10,7 +10,7 @@
 
 require "WallRepair/WallRepair_Defs"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[WallRepair:Server] " .. tostring(msg)) end end
 
 -- The client sends the object's index on the square plus the wall's own

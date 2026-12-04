@@ -144,7 +144,12 @@ function CarPartRepair_Action.startRepair(player, item, rule, partName)
     local kit      = inv:getFirstTypeRecurse(rule.required.kit)
 
     local action = ISRepairCarPartAction:new(player, item, tool, material, kit, rule, partName)
-    ISTimedActionQueue.add(action)
+    if CarPartRepair_Util.usesTorch(rule) then
+        -- Welding: put the welder's mask on first, take it off after.
+        TorchMask.queueWithMask(player, action)
+    else
+        ISTimedActionQueue.add(action)
+    end
 end
 
 function ISRepairCarPartAction:new(character, item, tool, material, kit, rule, partName)

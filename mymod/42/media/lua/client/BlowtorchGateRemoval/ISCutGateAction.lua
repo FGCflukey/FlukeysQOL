@@ -6,7 +6,9 @@
 -- welding mask on here in the client only -- none of which the server ever
 -- saw, so the client's inventory drifted out of sync with the server's
 -- (duplicate item IDs, rejected equip packets, later actions silently
--- ignored). The mask is now just a requirement, same as CarPartRepair.
+-- ignored). The mask is now put on and taken off with vanilla's own wear /
+-- unequip actions around this one (client/TorchMask_Queue.lua), and the
+-- server checks it is worn.
 
 require "SecurityGate_Util"
 

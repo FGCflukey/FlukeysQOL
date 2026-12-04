@@ -49,6 +49,10 @@ local function OnClientCommand(module, command, player, args)
         dbg("Rejected: " .. who .. " missing torch fuel / welding mask / Welding " .. SecurityGate.CutReq.weldLevel)
         return
     end
+    if not TorchMask.isWorn(player) then
+        dbg("Rejected: " .. who .. " welding mask not worn")
+        return
+    end
 
     local torch = SecurityGate.findTorch(player:getInventory())
     useTorch(torch)

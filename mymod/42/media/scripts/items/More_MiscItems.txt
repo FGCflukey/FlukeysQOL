@@ -166,6 +166,19 @@ module Base
         WorldStaticModel        = FixAFlat,
     }
 
+    item CarAccessoriesRepairKit
+    {
+        DisplayCategory         = VehicleMaintenance,
+        Weight                  = 0.2,
+        ItemType                = Drainable,
+        UseDelta                = 0.05,
+        UseWhileEquipped        = FALSE,
+        Icon                    = MufflerPatchKit,
+        Tooltip                 = Tooltip_CarAccessoriesFix,
+        MechanicsItem           = TRUE,
+        WorldStaticModel        = FixAFlat,
+    }
+
     item GasTankRepairKit
     {
         DisplayCategory         = VehicleMaintenance,

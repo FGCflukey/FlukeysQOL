@@ -27,7 +27,8 @@ end
 
 function BlowtorchGateRemoval.startCutting(worldobjects, player, gateObj)
     -- The gate's own square: the server looks the gate up at these coords
-    ISTimedActionQueue.add(ISCutGateAction:new(player, gateObj:getSquare(), gateObj, SecurityGate.CutReq.time))
+    -- Welder's mask goes on before cutting and comes off after.
+    TorchMask.queueWithMask(player, ISCutGateAction:new(player, gateObj:getSquare(), gateObj, SecurityGate.CutReq.time))
 end
 
 Events.OnFillWorldObjectContextMenu.Add(BlowtorchGateRemoval.onFillWorldObjectContextMenu)

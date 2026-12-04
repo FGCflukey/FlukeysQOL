@@ -100,6 +100,15 @@ local function OnFillInventoryObjectContextMenu(playerIndex, context, items)
             end
         end
 
+        -- Welder's mask (torch repairs only; put on automatically)
+        if CarPartRepair_Util.usesTorch(rule) then
+            if not TorchMask.find(player) then
+                tip.description = tip.description .. " - Welder's Mask (Missing)\n"
+            else
+                tip.description = tip.description .. " - Welder's Mask\n"
+            end
+        end
+
         -- Material
         local haveMaterial = inv:getFirstTypeRecurse(rule.required.material)
         if not haveMaterial then

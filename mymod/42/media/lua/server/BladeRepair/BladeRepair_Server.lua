@@ -110,6 +110,9 @@ local function OnClientCommand(module, command, player, args)
         end
         return reply(player, false, "Missing requirements")
     end
+    if not TorchMask.isWorn(player) then
+        return reply(player, false, "Welder's mask not worn")
+    end
 
     -- Re-fetched here, server-side, after the check passed.
     local whetstone = BladeRepair.findWhetstone(inv)

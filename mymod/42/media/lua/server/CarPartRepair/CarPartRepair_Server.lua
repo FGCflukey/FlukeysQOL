@@ -10,7 +10,7 @@
 -- Now the client only *requests* a repair; this file is what actually
 -- performs it, after checking everything again itself.
 
-local DEBUG = false
+local DEBUG = true
 local function dbg(msg) if DEBUG then print("[CarPartRepair:Server] " .. tostring(msg)) end end
 
 local function OnClientCommand(module, command, player, args)
@@ -57,7 +57,7 @@ local function OnClientCommand(module, command, player, args)
     -- ran to decide whether to show the menu option, run again here because
     -- the client's answer can't be trusted (mods, edited clients, or just
     -- a stale state between the menu opening and the action completing).
-    local ok, reason = CarPartRepair_Util.canRepairPart(player, item, rule)
+    local ok, reason = CarPartRepair_Util.canRepairPart(player, item, rule, true)
     if not ok then
         dbg("Server rejected repair: " .. tostring(reason))
         sendServerCommand(player, "CarPartRepair", "repairResult", { success = false, reason = reason })

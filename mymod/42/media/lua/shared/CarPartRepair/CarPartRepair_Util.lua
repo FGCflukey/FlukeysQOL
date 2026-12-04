@@ -105,75 +105,31 @@ local RepairRules = {
         alsoInflatesTire = true,
     },
 
-    -- HUMMER H3 (Workshop 3832058760) add-on parts. Matched by EXACT
-    -- fullType only (never keywords -- "Armor"/"Bumper" would catch other
-    -- mods' clothing etc.). Vanilla can't repair these once broken (no
-    -- repairMechanic on the H3 parts, and the inventory Repair menu hides
-    -- broken items), so this is their only repair path. If the H3 mod is
-    -- removed these types just never exist, so nothing to disable here.
-    H3Armor = {
-        label = "H3 Armor",
-        exactTypes = {
-            "Base.PibeH3ArmorBullbar2",
-            "Base.PibeH3ArmorPlow2",
-            "Base.PibeH3ArmorRamFront2",
-            "Base.PibeH3RamRearBumper2",
-            "Base.PibeH3RearBumper2",
-            "Base.PibeH3ArmorWindshield2",
-            "Base.PibeH3ArmorWindowFront2",
-            "Base.PibeH3ArmorWindowRear2",
-            "Base.PibeH3ArmorRearWindow2",
-            "Base.PibeH3RollBar2",
-            "Base.PibeH3RoofRack2",
-            "Base.PibeH3Snorkel2",
-            "Base.PibeH3GloveBox2",
-        },
+    -- Roof racks, roofs, rollbars, spoilers, mudflaps and other trim.
+    -- No keywords at all: only parts listed in CarPartRepair_PartList.lua.
+    Accessories = {
+        label = "Car Accessory",
+        matches = {},
         required = {
             tool = "Base.BlowTorch",
-            material = "Base.SheetMetal",
-            kit = "Base.BodyRepairKit",
+            material = "Base.SmallSheetMetal",
+            kit = "Base.CarAccessoriesRepairKit",
         },
         repairAmount = 20,
         skillCaps = {30, 65, 100},
         toolConsumesUses = true,
         toolUsesPerRepair = 2,
     },
-
-    -- W900 Semi Truck (Workshop 3409472393) fuel/cistern tanks. Their
-    -- names (Tank125_2, Tank2000_2...) never contain "GasTank", so the
-    -- keyword GasTank rule above misses them. Same kit/tool/material as
-    -- GasTank. The W900 mod's own welding fixings exist for these but,
-    -- like any vanilla fixing, can't touch a broken (0%) tank -- this can.
-    -- Exact types only; if the W900 mod is removed nothing matches.
-    W900Tank = {
-        label = "W900 Tank",
-        exactTypes = {
-            "Base.Tank125_2",       -- truck fuel tank (both modules define it)
-            "Rotators.Tank125_2",
-            "Base.Tank2000_2",      -- cistern trailer, fuel
-            "Base.Tank2000W_2",     -- cistern trailer, water
-            "Base.Tank2000M_2",     -- milk variant (defined, not fitted by any part yet)
-            "Rotators.Tank750_2",   -- legacy cistern tank
-        },
-        required = {
-            tool = "Base.BlowTorch",
-            material = "Base.ScrapMetal",
-            kit = "Base.GasTankRepairKit",
-        },
-        repairAmount = 10,
-        skillCaps = {30, 60, 100},
-        toolConsumesUses = true,
-        toolUsesPerRepair = 2,
-    },
 }
 
--- Build exact-type lookup sets once.
-for _, rule in pairs(RepairRules) do
-    if rule.exactTypes then
-        rule.exactSet = {}
-        for _, ft in ipairs(rule.exactTypes) do rule.exactSet[ft] = true end
-    end
-end
+-- Menu labels ("Repair Body Part" instead of the internal key).
+RepairRules.BodyParts.label = "Body Part"
+RepairRules.GasTank.label   = "Tank"
+
+-- Modded parts that the keywords above can't catch (bumpers, armor, truck
+-- beds, roof racks, H3 armor, W900 tanks...) are listed by exact item type
+-- in CarPartRepair_PartList.lua, grouped by vehicle mod. That file is the
+-- one to edit when adding a vehicle mod.
 
 CarPartRepair_Util.Rules = RepairRules
 
@@ -288,12 +244,11 @@ function CarPartRepair_Util.identifyPart(item)
     local ft = item:getFullType()
     dbg("identifyPart: " .. ft)
 
-    -- Exact-type rules win over keyword rules.
-    for partName, rule in pairs(RepairRules) do
-        if rule.exactSet and rule.exactSet[ft] then
-            dbg("Exact match: " .. partName)
-            return partName, rule
-        end
+    -- The part list (exact types) wins over keyword rules.
+    local listed = CarPartRepair_PartList and CarPartRepair_PartList[ft]
+    if listed and RepairRules[listed] then
+        dbg("Part list match: " .. listed)
+        return listed, RepairRules[listed]
     end
 
     for partName, rule in pairs(RepairRules) do
@@ -380,10 +335,27 @@ function CarPartRepair_Util.findTool(inv, rule)
     return best, all:size() > 0
 end
 
-function CarPartRepair_Util.canRepairPart(player, item, rule)
+-- Does this rule weld (torch + welder's mask)?
+function CarPartRepair_Util.usesTorch(rule)
+    return rule and rule.required and rule.required.tool == "Base.BlowTorch"
+end
+
+-- atCompletion = true is the server's final check when the repair finishes:
+-- the welder's mask must then actually be WORN (the client puts it on just
+-- before the repair). The menu check only needs the mask to be carried.
+function CarPartRepair_Util.canRepairPart(player, item, rule, atCompletion)
     dbg("canRepairPart: checking " .. item:getFullType())
 
     local inv = player:getInventory()
+
+    if CarPartRepair_Util.usesTorch(rule) then
+        if not TorchMask.find(player) then
+            return false, "Missing welder's mask"
+        end
+        if atCompletion and not TorchMask.isWorn(player) then
+            return false, "Welder's mask not worn"
+        end
+    end
 
     -- Tool/material presence is checked recursively (getFirstTypeRecurse,
     -- same call already used below for the kit) so a tool or material

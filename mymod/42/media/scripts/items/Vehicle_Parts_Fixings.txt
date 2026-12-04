@@ -205,8 +205,8 @@ module Base
     }
 
     /*  Car seat repair with the Upholstery Kit: every vehicle seat, vanilla
-        and modded, in one fixing. Replaces the old superglue + welding seat
-        fixings.
+        and modded, in one fixing (plus the KI5 camper beds). Replaces the old
+        superglue + welding seat fixings.
 
         How much a repair restores (the game's own fixing formula):
             (50 / (times already repaired + 1) + skill bonus) x ConditionModifier
@@ -226,7 +226,7 @@ module Base
 
     fixing Fix Car Seat Upholstery
     {
-        Require = Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2;Base.PibeH3Seat2;Base.PibeH3RearSeat2;Base.KI5CamperSeat0;Base.M998CarSeat2;Base.M35A2CarSeat2;Base.DodgeFrontSeat3;Base.DodgeRearSeat3;Base.80sPickupSeatFront2;Base.80sPickupSeatRear2;Base.8thGenFordFseriesSeatFront2;USMIL.Seat0;USMIL.Seat1front;USMIL.Seat1rear;USMIL.Seat2;Base.92jeepYJSeatFront2;Base.92jeepYJSeatRear2;Base.82porsche911FrontSeat3;Base.84corvetteSeatFront3;Base.78lamboCountachSeatFront3,
+        Require = Base.KI5CamperBed0;Base.NormalCarSeat1;Base.NormalCarSeat2;Base.NormalCarSeat3;Base.VanSeatsTrunk2;Base.PibeH3Seat2;Base.PibeH3RearSeat2;Base.KI5CamperSeat0;Base.M998CarSeat2;Base.M35A2CarSeat2;Base.DodgeFrontSeat3;Base.DodgeRearSeat3;Base.80sPickupSeatFront2;Base.80sPickupSeatRear2;Base.8thGenFordFseriesSeatFront2;USMIL.Seat0;USMIL.Seat1front;USMIL.Seat1rear;USMIL.Seat2;Base.92jeepYJSeatFront2;Base.92jeepYJSeatRear2;Base.82porsche911FrontSeat3;Base.84corvetteSeatFront3;Base.78lamboCountachSeatFront3,
         ConditionModifier = 2.0,
         Fixer = Base.UpholsteryKit=2;Tailoring=2;Mechanics=1,
     }

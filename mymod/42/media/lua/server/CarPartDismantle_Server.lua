@@ -174,7 +174,8 @@ local function onClientCommand(module, command, player, args)
         end
     else
         local torch = inv:getFirstTypeRecurse("BlowTorch")
-        local mask  = inv:getFirstTypeRecurse("WeldingMask")
+        -- The welder's mask must be worn (the client puts it on first).
+        local mask  = TorchMask.getWorn(player)
 
         if not torch then
             dbg("REJECT: no blowtorch present")
@@ -188,7 +189,7 @@ local function onClientCommand(module, command, player, args)
         end
 
         if not mask then
-            dbg("REJECT: no welding mask present")
+            dbg("REJECT: welding mask not worn")
             return
         end
 

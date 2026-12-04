@@ -74,7 +74,7 @@ function DismantleCarPartAction:perform()
         end
     else
         local torch = inv:getFirstTypeRecurse("BlowTorch")
-        local mask  = inv:getFirstTypeRecurse("WeldingMask")
+        local mask  = TorchMask.find(self.character)
         local uses  = (torch and torch.getCurrentUses) and torch:getCurrentUses() or 0
 
         if uses <= 0 or not mask then
@@ -131,6 +131,8 @@ function DismantleCarPartAction:new(character, part)
     o.character = character
     o.part = part
     o.partName = part:getFullType() or part:getType() or ""
+    -- Metal parts are cut with the torch (welder's mask worn); glass isn't.
+    o.usesTorch = not isGlassPart(string.lower(o.partName))
 
     o.maxTime = 120
     o.stopOnWalk = true

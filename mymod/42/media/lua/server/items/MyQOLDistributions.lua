@@ -72,6 +72,7 @@ local qolCarDistribTable = {
     "Base.MufflerPatchKit",     4.0,
     "Base.GasTankRepairKit",    4.0,
     "Base.BodyRepairKit",       4.0,
+    "Base.CarAccessoriesRepairKit", 4.0,
     "Base.TireRepairKit",       4.0,
     "Base.BatteryCleanerKit",   4.0,
     "Base.Superglue",           6.0,

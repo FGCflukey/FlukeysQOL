@@ -25,6 +25,7 @@ VendorItems = {
     { id = "Base.BrakeKit",             name = "FLukeez - Brake Repair Kit",        price = 150 },
     { id = "Base.MufflerPatchKit",      name = "FLukeez - Muffler Repair Kit",      price = 150 },
     { id = "Base.BodyRepairKit",        name = "FLukeez - Body Repair Kit",         price = 150 },
+    { id = "Base.CarAccessoriesRepairKit", name = "FLukeez - Car Accessories Repair Kit", price = 150 },
     { id = "Base.GasTankRepairKit",     name = "FLukeez - Gas Tank Repair Kit",     price = 150 },
     { id = "Base.BatteryCleanerKit",    name = "FLukeez - Battery Repair Kit",      price = 150 },
     { id = "Base.Superglue",            name = "Super Glue",                    price = 50 },

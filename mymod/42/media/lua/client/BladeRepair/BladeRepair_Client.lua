@@ -71,7 +71,8 @@ local function startRepair(player, item)
     -- has to look in the player's own inventory. Tools can stay in bags.
     ISInventoryPaneContextMenu.transferIfNeeded(player, item)
     local torch = BladeRepair.findTorch(player:getInventory())
-    ISTimedActionQueue.add(ISBladeRepairAction:new(player, item, torch))
+    -- Welder's mask goes on before welding and comes off after.
+    TorchMask.queueWithMask(player, ISBladeRepairAction:new(player, item, torch))
 end
 
 ---------------------------------------------------------

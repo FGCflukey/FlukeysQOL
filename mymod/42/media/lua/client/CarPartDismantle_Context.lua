@@ -51,7 +51,12 @@ local function addContextOption(_, context, items)
     if not isValidCarPart(item) then return end
 
     context:addOption("Dismantle Car Part", item, function()
-        ISTimedActionQueue.add(DismantleCarPartAction:new(player, item))
+        local action = DismantleCarPartAction:new(player, item)
+        if action.usesTorch then
+            TorchMask.queueWithMask(player, action)
+        else
+            ISTimedActionQueue.add(action)
+        end
     end)
 end
 
