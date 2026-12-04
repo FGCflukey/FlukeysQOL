@@ -66,6 +66,32 @@ local function computeStepTarget(chr, atm)
     return px + dx / len * slide, py + dy / len * slide
 end
 
+-- Straight N/S/E/W facing from the player toward the ATM
+-- tile's centre, picked by whichever axis the ATM is mostly
+-- along. Worked out once from the original standing spot and
+-- reused for every card: re-aiming from the stepped-in spot
+-- (right up against the ATM) swings to odd angles because
+-- any small sideways offset becomes a big angle up close.
+local function cardinalFacing(chr, atm)
+    local asq = atm and atm:getSquare()
+    if not asq then return nil end
+    local dx = (asq:getX() + 0.5) - chr:getX()
+    local dy = (asq:getY() + 0.5) - chr:getY()
+    if math.abs(dx) < 0.01 and math.abs(dy) < 0.01 then return nil end
+    if math.abs(dx) >= math.abs(dy) then
+        return (dx > 0 and 1 or -1), 0
+    end
+    return 0, (dy > 0 and 1 or -1)
+end
+
+local function applyFacing(chr, fx, fy, atm)
+    if fx then
+        chr:faceLocationF(chr:getX() + fx * 5, chr:getY() + fy * 5)
+    elseif atm then
+        chr:faceThisObject(atm)
+    end
+end
+
 -- True if another ATM cash-out is queued right after this one.
 local function nextIsCashOut(chr)
     local q = ISTimedActionQueue.getTimedActionQueue(chr)
@@ -130,11 +156,6 @@ end
 -- START
 -----------------------------------------------------
 function CashOutATMAction:start()
-    -- Face ATM once (prevents animation fighting)
-    if self.atm then
-        self.character:faceThisObject(self.atm)
-    end
-
     -- Step in (or keep the existing step from a previous card).
     -- If they start again while still sliding back out, keep
     -- the original standing spot as the place to return to.
@@ -147,10 +168,12 @@ function CashOutATMAction:start()
     else
         local tx, ty = computeStepTarget(chr, self.atm)
         if tx then
+            local fx, fy = cardinalFacing(chr, self.atm)
             stepState[chr] = {
                 ox = back and back.x or chr:getX(),
                 oy = back and back.y or chr:getY(),
                 tx = tx, ty = ty,
+                fx = fx, fy = fy,
             }
             dbg(string.format("step in from %.2f,%.2f to %.2f,%.2f",
                 chr:getX(), chr:getY(), tx, ty))
@@ -159,6 +182,19 @@ function CashOutATMAction:start()
             dbg("no step target (already close, same tile or no square)")
         end
     end
+
+    -- Face the ATM once per card (not in update, which fought
+    -- the animation). Uses the facing stored at step-in so every
+    -- card in a "Cash out ALL" faces the same, correct way.
+    local cur = stepState[chr]
+    local fx, fy
+    if cur then
+        fx, fy = cur.fx, cur.fy
+    else
+        fx, fy = cardinalFacing(chr, self.atm)
+    end
+    applyFacing(chr, fx, fy, self.atm)
+    dbg("facing " .. tostring(fx) .. "," .. tostring(fy))
 
     -- Use looting animation instead of crafting
     if self.setActionAnim then
