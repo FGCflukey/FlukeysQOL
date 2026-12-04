@@ -72,6 +72,46 @@ VendorWindow = ISCollapsableWindow:derive("VendorWindow")
 VendorWindow.LIST_HEADER_H = 20
 VendorWindow.PRICE_COL_PAD = 20
 
+-----------------------------------------------------
+-- HEADER BANNER
+-- Drawn across the top of the window, just under the title
+-- bar. Scales down to fit narrower windows (keeping its
+-- aspect ratio) but never scales up past its native size, so
+-- it stays crisp; on wider windows it is centered instead.
+-- If the texture ever fails to load, the banner height is 0
+-- and everything below simply moves up.
+-----------------------------------------------------
+VendorWindow.HEADER_TEX_PATH = "media/textures/EmergencyVendor_Header.png"
+VendorWindow.HEADER_NATIVE_W = 700
+VendorWindow.HEADER_NATIVE_H = 128
+VendorWindow.MARGIN = 10
+
+-- Recomputes every vertical position that depends on the
+-- banner's (width-dependent) height. Called on open and resize.
+function VendorWindow:computeLayout()
+    local m = VendorWindow.MARGIN
+    local bannerW = math.min(self.width - m * 2, VendorWindow.HEADER_NATIVE_W)
+    local bannerH = 0
+    if self.headerTex then
+        bannerH = math.floor(bannerW * VendorWindow.HEADER_NATIVE_H / VendorWindow.HEADER_NATIVE_W)
+    end
+
+    self.bannerW = bannerW
+    self.bannerH = bannerH
+    self.bannerX = math.floor((self.width - bannerW) / 2)
+    self.bannerY = self:titleBarHeight() + 4
+
+    self.tabY = self.bannerY + bannerH + 6
+    self.colHeaderY = self.tabY + 30
+    self.listY = self.colHeaderY + VendorWindow.LIST_HEADER_H
+end
+
+-- Space below the list: Buy / Close buttons sit 40px up from
+-- the bottom edge, so the list stops 10px above them.
+function VendorWindow:listHeight()
+    return math.max(40, self.height - 50 - self.listY)
+end
+
 function VendorWindow:initialise()
     ISCollapsableWindow.initialise(self)
 
@@ -79,6 +119,9 @@ function VendorWindow:initialise()
     self.resizeWidget = true
     self.minimumWidth = 300
     self.minimumHeight = 260
+
+    self.headerTex = getTexture(VendorWindow.HEADER_TEX_PATH)
+    self:computeLayout()
 
     -----------------------------------------------------
     -- BUILD TAB LIST FROM CATEGORIES
@@ -117,7 +160,7 @@ function VendorWindow:initialise()
         local textW = getTextManager():MeasureStringX(UIFont.Small, tab)
         self.tabWidths[i] = math.max(60, textW + 20)
 
-        local btn = ISButton:new(10, 30, self.tabWidths[i], 25, tab, self, VendorWindow.onTab)
+        local btn = ISButton:new(10, self.tabY, self.tabWidths[i], 25, tab, self, VendorWindow.onTab)
         btn.internal = tab
         btn:initialise()
         btn:instantiate()
@@ -126,23 +169,23 @@ function VendorWindow:initialise()
         table.insert(self.tabButtons, btn)
     end
 
-    self.tabScrollLeftBtn = ISButton:new(10, 30, 20, 25, "<", self, VendorWindow.onTabScrollLeft)
+    self.tabScrollLeftBtn = ISButton:new(10, self.tabY, 20, 25, "<", self, VendorWindow.onTabScrollLeft)
     self.tabScrollLeftBtn:initialise()
     self.tabScrollLeftBtn:instantiate()
     self.tabScrollLeftBtn:setVisible(false)
     self:addChild(self.tabScrollLeftBtn)
 
-    self.tabScrollRightBtn = ISButton:new(10, 30, 20, 25, ">", self, VendorWindow.onTabScrollRight)
+    self.tabScrollRightBtn = ISButton:new(10, self.tabY, 20, 25, ">", self, VendorWindow.onTabScrollRight)
     self.tabScrollRightBtn:initialise()
     self.tabScrollRightBtn:instantiate()
     self.tabScrollRightBtn:setVisible(false)
     self:addChild(self.tabScrollRightBtn)
 
     -----------------------------------------------------
-    -- LIST BOX (offset down to leave room for the column
-    -- header drawn in render() below)
+    -- LIST BOX (offset down to leave room for the banner,
+    -- tabs and the column header drawn in render() below)
     -----------------------------------------------------
-    self.list = ISScrollingListBox:new(10, 60 + VendorWindow.LIST_HEADER_H, self.width - 20, self.height - 130 - VendorWindow.LIST_HEADER_H)
+    self.list = ISScrollingListBox:new(10, self.listY, self.width - 20, self:listHeight())
     self.list:initialise()
     self.list:instantiate()
     self.list.itemheight = 22
@@ -167,12 +210,6 @@ function VendorWindow:initialise()
     self.closeButton:instantiate()
     self:addChild(self.closeButton)
 
-    -----------------------------------------------------
-    -- FOOTER TEXT
-    -----------------------------------------------------
-    self.footerText = "All Sales Are Final."
-    self.footerY = self.height - 60
-
     self.onResize = VendorWindow.onResize
 
     self:layoutTabs()
@@ -180,10 +217,19 @@ function VendorWindow:initialise()
 end
 
 -----------------------------------------------------
--- FOOTER DRAWING
+-- BANNER + COLUMN HEADER DRAWING
+-- ("All Sales Are Final" is part of the banner art now, so
+-- the old footer line under the list was dropped.)
 -----------------------------------------------------
 function VendorWindow:render()
     ISCollapsableWindow.render(self)
+
+    if self.isCollapsed then return end
+
+    if self.headerTex and self.bannerH > 0 then
+        self:drawTextureScaled(self.headerTex, self.bannerX, self.bannerY, self.bannerW, self.bannerH, 1, 1, 1, 1)
+        self:drawRectBorder(self.bannerX, self.bannerY, self.bannerW, self.bannerH, 0.8, 0.25, 0.25, 0.25)
+    end
 
     -----------------------------------------------------
     -- LIST COLUMN HEADER ("Item" / "Price")
@@ -191,7 +237,7 @@ function VendorWindow:render()
     -- list itself, so it stays put above the list while the list's
     -- own content scrolls underneath it.
     -----------------------------------------------------
-    local headerY = 60
+    local headerY = self.colHeaderY
 
     self:drawText("Item", 20, headerY + 2, 0.7, 0.7, 0.7, 1, UIFont.Small)
 
@@ -201,18 +247,6 @@ function VendorWindow:render()
     self:drawText(priceLabel, priceLabelX, headerY + 2, 0.7, 0.7, 0.7, 1, UIFont.Small)
 
     self:drawRect(10, headerY + VendorWindow.LIST_HEADER_H - 2, self.width - 20, 1, 0.5, 0.4, 0.4, 0.4)
-
-    -- Center the footer text
-    local textWidth = getTextManager():MeasureStringX(UIFont.Small, self.footerText)
-    local centerX = (self.width - textWidth) / 2
-
-    self:drawText(
-        self.footerText,
-        centerX,
-        self.footerY,
-        0.9, 0.9, 0.9, 1,
-        UIFont.Small
-    )
 end
 
 -----------------------------------------------------
@@ -270,7 +304,7 @@ function VendorWindow:layoutTabs()
     local margin = 10
     local spacing = 4
     local arrowW = 20
-    local tabY = 30
+    local tabY = self.tabY
     local availX = margin
     local availW = self.width - margin * 2
 
@@ -342,11 +376,15 @@ end
 function VendorWindow:onResize()
     ISCollapsableWindow.onResize(self)
 
+    -- Banner height follows window width, so everything
+    -- below it has to be re-placed too.
+    self:computeLayout()
     self:layoutTabs()
 
     if self.list then
+        self.list:setY(self.listY)
         self.list:setWidth(self.width - 20)
-        self.list:setHeight(self.height - 130 - VendorWindow.LIST_HEADER_H)
+        self.list:setHeight(self:listHeight())
     end
 
     if self.actionButton then
@@ -357,9 +395,6 @@ function VendorWindow:onResize()
         self.closeButton:setX(self.width - 90)
         self.closeButton:setY(self.height - 40)
     end
-
-    -- Keep footer pinned above buttons
-    self.footerY = self.height - 60
 end
 
 -----------------------------------------------------
@@ -551,7 +586,10 @@ function VendorUI.open(player, vendor)
 
     local sw = getCore():getScreenWidth()
     local sh = getCore():getScreenHeight()
-    local w, h = 700, 550
+    -- 720 wide = banner at its native 700px plus margins.
+    -- Taller than before to make room for the banner.
+    local w = math.min(720, sw - 20)
+    local h = math.min(680, sh - 40)
     local x = (sw - w) / 2
     local y = (sh - h) / 2
 
