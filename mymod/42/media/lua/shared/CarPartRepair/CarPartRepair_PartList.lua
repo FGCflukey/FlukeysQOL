@@ -223,8 +223,10 @@ add("BodyParts", {
     "Base.PibeH3ArmorWindowRear2", "Base.PibeH3ArmorRearWindow2",
 })
 add("Accessories", {
-    "Base.PibeH3RollBar2", "Base.PibeH3RoofRack2", "Base.PibeH3Snorkel2",
+    "Base.PibeH3RoofRack2", "Base.PibeH3Snorkel2",
 })
+-- Base.PibeH3RollBar2 is really the "H3 Roof LED Light Bar" (in-game name):
+-- repaired with wire + electronics scrap by "Fix Lightbar" instead.
 
 ---------------------------------------------------------------------------
 -- W900 Semi-Truck (Workshop 3409472393)

@@ -40,7 +40,7 @@ EXCLUDES = {"Tire": ["Pump", "Kit", "Piece"]}
 HIDDEN = re.compile(r"Window|Windshield|WindShield|Seat|Battery|Light|Lamp|Bulb|fogs|GloveBox|Radio|Engine|"
                     r"Bag_|Transport|Drawer|Mattress|Tv|Jack|Hammer|GasCan|WaterCan|Tarp|SoftTop|SoftCover|"
                     r"Awning|Stakes|Cooler|PropaneTank|ATA2TuningPart|ProtectionWheels|ATA2ItemContainer|"
-                    r"Vinyl|CamperBed|SleepingBag")
+                    r"Vinyl|CamperBed|SleepingBag|Tent|Generator")
 
 
 def block_end(text, start):
@@ -98,7 +98,9 @@ def main():
         for m in re.finditer(r"\bfixing\s+[^{]*\{", text):
             body = text[m.end():block_end(text, m.end())]
             for req in re.finditer(r"\bRequire\s*=\s*([^,\n]+)", body):
-                fixed |= {r.strip() for r in req.group(1).split(";") if r.strip()}
+                for r in req.group(1).split(";"):
+                    r = r.strip()
+                    if r: fixed.add(r if "." in r else "Base." + r)
 
         for m in re.finditer(r"\bpart\s+([\w\*]+)\s*\{", text):
             body = text[m.end():block_end(text, m.end())]
@@ -146,7 +148,7 @@ def main():
         mod, name = items[ft]
         row = (ft, name, ", ".join(sorted(slots)))
         if removable(slots):
-            if not covered(ft): kit_list[mod].append(row)
+            if not covered(ft) and ft not in fixed: kit_list[mod].append(row)   # a fixing counts too
         elif ft not in fixed:
             in_place[mod].append(row)
 

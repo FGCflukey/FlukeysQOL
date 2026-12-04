@@ -253,6 +253,26 @@ module Base
         Fixer = Base.ElectricWire=2; Electricity=1,
     }
 
+    /*  Emergency lightbars: 2 electric wire + 1 electronics scrap.
+        ConditionModifier 2.0 = the first repair restores 100% (same formula
+        as the seat upholstery fixing above). Repaired once uninstalled
+        (right-click the item); wire and scrap must be in the main inventory.
+        Only lightbars that are real installable items can use a fixing:
+          - KI5 '92 Jeep YJ: its own lightbar fixing is only in the mod's old
+            B41 folder, which B42 doesn't load.
+          - H3: the item is named PibeH3RollBar2 but shows in game as
+            "H3 Roof LED Light Bar" (taken off the Car Accessories kit).
+        Vanilla police/fire lightbars have no item, so no fixing can reach them.  */
+
+    fixing Fix Lightbar
+    {
+        Require = Base.92jeepYJLightbar2;Base.PibeH3RollBar2,
+        GlobalItem = Base.ElectronicsScrap=1,
+        ConditionModifier = 2.0,
+
+        Fixer = Base.ElectricWire=2;Electricity=2,
+    }
+
     fixing Fix Battery
     {
         Require = Base.CarBattery1;Base.CarBattery2;Base.CarBattery3;Base.CarBattery8,
