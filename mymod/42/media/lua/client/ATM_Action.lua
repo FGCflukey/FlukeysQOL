@@ -5,6 +5,89 @@ require "TimedActions/ISBaseTimedAction"
 
 CashOutATMAction = ISBaseTimedAction:derive("CashOutATMAction")
 
+local DEBUG = true
+local function dbg(msg) if DEBUG then print("[ATM-Step] " .. tostring(msg)) end end
+
+-----------------------------------------------------
+-- STEP IN / STEP OUT
+-- Normal play leaves the player standing in the middle of
+-- the next tile, a long reach from the ATM. On start we
+-- slide them part of the way toward the machine (never
+-- leaving their own tile, so nothing can block or trap
+-- them), and put them back where they were when done.
+--
+-- The local client owns its player's position in MP, so
+-- these small moves sync to others like normal walking.
+--
+-- stepState[character] survives between queued actions, so
+-- "Cash out ALL" steps in once and steps back once at the
+-- very end instead of bobbing in and out per card.
+-----------------------------------------------------
+local STEP_DIST   = 0.35   -- how far toward the ATM (tiles)
+local SLIDE_SPEED = 0.03   -- tiles per update while sliding in
+local EDGE_PAD    = 0.08   -- never closer than this to own tile's edge
+
+local stepState = {}
+
+local function placeAt(chr, x, y)
+    -- Set current, last and next together so the engine
+    -- sees no movement delta (no walk anim, no collision pass).
+    chr:setX(x); chr:setY(y)
+    chr:setLastX(x); chr:setLastY(y)
+    chr:setNextX(x); chr:setNextY(y)
+end
+
+local function dist2(ax, ay, bx, by)
+    local dx, dy = ax - bx, ay - by
+    return dx * dx + dy * dy
+end
+
+local function computeStepTarget(chr, atm)
+    local asq = atm and atm:getSquare()
+    local psq = chr:getSquare()
+    if not asq or not psq then return nil end
+    if asq == psq then return nil end
+
+    local px, py = chr:getX(), chr:getY()
+    local dx = (asq:getX() + 0.5) - px
+    local dy = (asq:getY() + 0.5) - py
+    local len = math.sqrt(dx * dx + dy * dy)
+    if len < 0.01 then return nil end
+
+    local tx = px + dx / len * STEP_DIST
+    local ty = py + dy / len * STEP_DIST
+
+    -- Clamp inside the player's own tile.
+    local sx, sy = psq:getX(), psq:getY()
+    tx = math.max(sx + EDGE_PAD, math.min(sx + 1 - EDGE_PAD, tx))
+    ty = math.max(sy + EDGE_PAD, math.min(sy + 1 - EDGE_PAD, ty))
+    return tx, ty
+end
+
+-- True if another ATM cash-out is queued right after this one.
+local function nextIsCashOut(chr)
+    local q = ISTimedActionQueue.getTimedActionQueue(chr)
+    local nxt = q and q.queue and q.queue[2]
+    return nxt ~= nil and nxt.Type == "CashOutATMAction"
+end
+
+-- Put the player back where they stood before stepping in,
+-- but only if they're still at the stepped-in spot (if they
+-- walked off to cancel, leave them be).
+local function stepBack(chr)
+    local st = stepState[chr]
+    stepState[chr] = nil
+    if not st or chr:isDead() then return end
+
+    local cx, cy = chr:getX(), chr:getY()
+    if chr:getSquare() == st.square and dist2(cx, cy, st.tx, st.ty) < 0.15 * 0.15 then
+        placeAt(chr, st.ox, st.oy)
+        dbg(string.format("stepped back to %.2f,%.2f", st.ox, st.oy))
+    else
+        dbg(string.format("not stepping back, player moved (%.2f,%.2f)", cx, cy))
+    end
+end
+
 -----------------------------------------------------
 -- ACTION VALIDITY
 -----------------------------------------------------
@@ -19,6 +102,27 @@ function CashOutATMAction:start()
     -- Face ATM once (prevents animation fighting)
     if self.atm then
         self.character:faceThisObject(self.atm)
+    end
+
+    -- Step in (or keep the existing step from a previous card)
+    local chr = self.character
+    local st = stepState[chr]
+    if st and chr:getSquare() == st.square then
+        dbg("continuing from previous card's step")
+    else
+        local tx, ty = computeStepTarget(chr, self.atm)
+        if tx then
+            stepState[chr] = {
+                ox = chr:getX(), oy = chr:getY(),
+                tx = tx, ty = ty,
+                square = chr:getSquare(),
+            }
+            dbg(string.format("step in from %.2f,%.2f to %.2f,%.2f",
+                chr:getX(), chr:getY(), tx, ty))
+        else
+            stepState[chr] = nil
+            dbg("no step target (same tile or no square)")
+        end
     end
 
     -- Use looting animation instead of crafting
@@ -49,6 +153,21 @@ end
 -- UPDATE
 -----------------------------------------------------
 function CashOutATMAction:update()
+    -- Slide toward the step-in spot
+    local st = stepState[self.character]
+    if st and not st.arrived then
+        local cx, cy = self.character:getX(), self.character:getY()
+        local dx, dy = st.tx - cx, st.ty - cy
+        local d = math.sqrt(dx * dx + dy * dy)
+        if d <= SLIDE_SPEED then
+            placeAt(self.character, st.tx, st.ty)
+            st.arrived = true
+            dbg("arrived at step-in spot")
+        else
+            placeAt(self.character, cx + dx / d * SLIDE_SPEED, cy + dy / d * SLIDE_SPEED)
+        end
+    end
+
     -- No more forced facing here (prevents turning away)
     -- Sound loop safety
     local emitter = self.character:getEmitter()
@@ -76,6 +195,7 @@ function CashOutATMAction:stop()
     end
 
     restorePrimary(self)
+    stepBack(self.character)
     ISBaseTimedAction.stop(self)
 end
 
@@ -101,6 +221,11 @@ function CashOutATMAction:perform()
     sendClientCommand(self.character, "ATM", "cashOut", {})
 
     restorePrimary(self)
+    if nextIsCashOut(self.character) then
+        dbg("another card queued, staying stepped in")
+    else
+        stepBack(self.character)
+    end
     ISBaseTimedAction.perform(self)
 end
 
