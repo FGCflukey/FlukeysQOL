@@ -437,6 +437,14 @@ function VendorWindow.drawListItem(self, y, item, alt)
     local data = item.item
     local entry = data.entry
 
+    -- Zebra striping: every other row gets a faint grey band so
+    -- the eye can track a row across from its name to its price.
+    -- Translucent so it works over the window's see-through
+    -- background; the selection highlight below draws on top.
+    if item.index % 2 == 0 then
+        self:drawRect(0, y, self.width, self.itemheight, 0.35, 0.3, 0.3, 0.3)
+    end
+
     if self.selected == item.index then
         self:drawRect(0, y, self.width, self.itemheight, 0.3, 0.3, 0.6, 1)
     end
