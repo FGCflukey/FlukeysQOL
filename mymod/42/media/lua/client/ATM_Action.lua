@@ -5,7 +5,7 @@ require "TimedActions/ISBaseTimedAction"
 
 CashOutATMAction = ISBaseTimedAction:derive("CashOutATMAction")
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[ATM-Step] " .. tostring(msg)) end end
 
 -----------------------------------------------------
