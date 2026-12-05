@@ -50,12 +50,25 @@ List of current things this mod does...
   car's engine repair level) and a Wrench. Engine must be over 90% condition and you need the Mechanics
   level that car requires
 - Added repair kits (Suspension, Brake, Muffler, Body, Gas Tank) to restore a worn car part's condition
-  in place using a Blowtorch, Scrap Metal/Sheet Metal and the matching skill level, plus a Tire kit
-  (screwdriver, tire pump, tire pieces) -- works from a backpack, dolly, or even a nearby crate, not
-  just your main inventory. Works on fully broken (0%) parts too, and how far you can repair depends on
-  your skill level. Also covers the W900 Semi-Truck's fuel and cistern tanks
+  using a Blowtorch, Scrap Metal/Sheet Metal and the matching skill level, plus a Tire kit (screwdriver,
+  tire pump, tire pieces). Take the part off the car, then right-click it -- the kit and materials can
+  come from a backpack, dolly, or even a nearby crate, not just your main inventory. Works on fully
+  broken (0%) parts too, and how far you can repair depends on your skill level. Gas tanks and tires
+  have to be removed before repairing, just like vanilla
+- Added the Car Accessories Repair Kit for roof racks, roofs, roll bars, spoilers, mudflaps and other
+  trim (Small Metal Sheet + Blowtorch). Found as loot or bought at the Emergency Vendor
+- The repair kits cover parts from lots of vehicle mods, not just vanilla -- KI5's vehicles (M998,
+  M35, Jeep YJ, S10, '04 Dodge RAM, Campers, Trailers), the '70 Challenger, Countach, Porsche 911,
+  Corvette, Constelar Motorhome, HUMMER H3 and the W900 Semi-Truck (fuel and cistern tanks, armor,
+  ladder, roof rack). Truck beds and tanks that can't be taken off get a welding repair right from the
+  mechanics window instead
+- You need a Welder's Mask for every torch job in the pack (car part repairs, dismantling car parts,
+  cutting security gates, blade repair). Just carry one -- your character puts it on before starting
 - Added Battery repair (Battery Repair Kit or Electronics Scrap) through the normal Repair menu -- and a
   completely dead (0%) car battery can still be repaired
+- Added emergency lightbar repair (2 Electric Wire + 1 Electronics Scrap, Electrical 2) for the Jeep YJ
+  lightbar, the H3 Roof LED Light Bar and the '04 Dodge RAM's roof and bumper lights. One repair brings
+  them back to full
 - Added car seat repair with the Upholstery Kit (Tailoring 2, Mechanics 1) for every vehicle seat, vanilla
   and modded (H3, KI5 campers/M998/M35A2, Dodge, 80s Pickup, F-Series, Jeep YJ, Porsche, Corvette,
   Countach). The first repair brings a seat back to full, and higher Tailoring/Mechanics keeps later
@@ -69,6 +82,7 @@ List of current things this mod does...
   even when fully broken. Also Heavy Chain Link recipes for chaining the H3's tires. Each car mod's
   repairs live in their own file, so they're easy to disable along with that mod
 - Added glass repairs for KI5's Campers - every camper windshield and window (Superglue, Mechanics 3)
+- Added glass and seat repairs for KI5's '04 Dodge RAM
 - Added Automaker - build a real, drivable vehicle from scratch. Read the magazines, gather the metal/
   electrical materials, meet the skill and recipe requirements, and build any installed vehicle mod's
   cars too, not just vanilla ones. (Currently disabled while trialing a Workshop alternative.)
@@ -82,6 +96,7 @@ List of current things this mod does...
   based on Mechanics level. Picking any one vehicle door also unlocks the trunk. You have to be standing
   at the door. Works from the right-click menu or the radial menu (V) at a house door or vehicle
 - Added Security Gate cutting, rewards scrap. Think Gun Store security fence blocking the door. Welding 2 Req.
+  You can't pick a door's lock while a security gate is still covering it -- cut the gate first
 
 ### Crafting & Recipes
 
@@ -127,10 +142,12 @@ List of current things this mod does...
 
 - Added ATM usage. Find credit cards and try them to get some money! Watch out, it's noisy! Most cards
   pay out, the Lucky/Unlucky traits shift your odds, and you'll never get stuck on a long run of declines.
-  Works on wall-mounted ATMs too
+  Works on wall-mounted ATMs too. Your character steps up to the machine while using it, faces it the
+  whole time (even cashing out a stack of cards), and steps back when done
 - Added Usable Money. Money Bags are a plain container for your cash. Duffle<->Moneybag conversion.
   Vendor friendly -- it'll make change from bundles, even ones inside a bag.
 - Added Emergency Vendor. Right-click on a Vending Machine. Buy/Sell items if you have the cash or need it!
+  It has its own header banner, and alternate rows are shaded so it's easy to match an item to its price.
   The window closes on its own if you walk away from the machine
 - Added Survivor Chopper Travel - buy a one-way chopper ticket at the Emergency Vendor and use it to
   instantly fast-travel to that town
@@ -174,8 +191,10 @@ List of current things this mod does...
 
 - **Better Tooltip** - a cleaner, more informative item tooltip: one compact card with the item's key
   stats, condition/freshness bars, blood and dirt, comparison against your equipped weapon, what mod an
-  item comes from, and Shift for extra detail. Scalable and toggleable from Mod Options. Items it doesn't
-  cover yet (furniture, radios, etc.) keep the normal vanilla tooltip. Client-side only
+  item comes from, and Shift for extra detail. Fluid bars show the liquid's real colour, bags and wallets
+  show their contents as icons, and cooked dishes show their ingredients. Covers radios, TVs, VHS tapes
+  and CDs, clocks and furniture too -- only animals still use the vanilla tooltip. Scalable and
+  toggleable from Mod Options. Client-side only
 - **Flip This Car** - flip a tipped-over or upside-down vehicle back onto its wheels. Stand next to it,
   right-click or use the radial menu, and heave it over. Needs Strength 5 by default (sandbox option),
   no tools. Syncs properly in multiplayer so everyone sees it land upright
