@@ -135,7 +135,12 @@ local function modName(item)
 end
 
 local function baseModel(item)
-    local w = num(call(item, "getActualWeight")) or num(call(item, "getWeight"))
+    -- getUnequippedWeight = getActualWeight (empty item) + getContentsWeight
+    -- (fluid in a container, loaded ammo) -- the same number vanilla's
+    -- inventory pane shows. getActualWeight alone reads a full gas can or
+    -- water bottle as empty.
+    local w = num(call(item, "getUnequippedWeight")) or num(call(item, "getActualWeight"))
+              or num(call(item, "getWeight"))
     local wText = w and fmt(w, 2) or nil
     -- Equipped weight when it differs, like vanilla's "(0.03 equipped)" -- only
     -- for things you actually wear or wield (clothing incl. watches, bags,
