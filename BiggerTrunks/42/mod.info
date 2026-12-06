@@ -1,0 +1,8 @@
+name=Bigger Trunks
+description=Makes vehicle trunks and cargo beds bigger -- on vanilla AND modded vehicles (KI5, H3 and others), with no vehicle list to keep up to date. Pick the multiplier, which trunk sizes get enlarged (so huge cargo trailers stay as they are) and the largest size allowed, all in sandbox options. Glove boxes, seats, roof racks and toolboxes are never changed. Fully server-side and synced in multiplayer; sizes survive reloads and keep vanilla's damage rule. Standalone, no dependencies.
+id=BiggerTrunks
+author=justanothersteamclient
+modversion=1.0
+versionMax=42.22
+versionMin=42.19
+icon=LogoFGC.png

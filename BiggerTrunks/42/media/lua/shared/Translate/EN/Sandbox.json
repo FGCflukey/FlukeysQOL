@@ -1,0 +1,16 @@
+{
+    "Sandbox_BiggerTrunks": "Bigger Trunks",
+    "Sandbox_BiggerTrunks_Multiplier": "Trunk and cargo bed size multiplier",
+    "Sandbox_BiggerTrunks_Multiplier_tooltip": "How much bigger vehicle trunks and cargo beds are than normal. Works on vanilla and modded vehicles. Glove boxes, seats, roof racks and toolboxes are never changed.",
+    "Sandbox_BiggerTrunks_Multiplier_option1": "Normal - x1",
+    "Sandbox_BiggerTrunks_Multiplier_option2": "x1.5",
+    "Sandbox_BiggerTrunks_Multiplier_option3": "Double - x2",
+    "Sandbox_BiggerTrunks_Multiplier_option4": "x3",
+    "Sandbox_BiggerTrunks_Multiplier_option5": "x4",
+    "Sandbox_BiggerTrunks_Multiplier_option6": "x5",
+    "Sandbox_BiggerTrunks_Multiplier_option7": "x10",
+    "Sandbox_BiggerTrunks_MaxBoostedSize": "Only enlarge trunks up to this normal size",
+    "Sandbox_BiggerTrunks_MaxBoostedSize_tooltip": "Trunks and cargo beds whose normal capacity is bigger than this are left at their normal size. Stops already-huge cargo trailers and trucks getting even bigger. 1000 = enlarge everything.",
+    "Sandbox_BiggerTrunks_MaxCapacity": "Largest enlarged capacity",
+    "Sandbox_BiggerTrunks_MaxCapacity_tooltip": "No enlarged trunk goes above this capacity. The game itself never allows more than 1000 in a vehicle container."
+}

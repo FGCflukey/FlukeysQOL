@@ -195,6 +195,11 @@ List of current things this mod does...
   show their contents as icons, and cooked dishes show their ingredients. Covers radios, TVs, VHS tapes
   and CDs, clocks and furniture too -- only animals still use the vanilla tooltip. Scalable and
   toggleable from Mod Options. Client-side only
+- **Bigger Trunks** - makes vehicle trunks and cargo beds bigger, on vanilla and modded vehicles alike
+  (KI5, H3 and others), with no vehicle list to maintain. Sandbox options for the multiplier, which
+  normal trunk sizes get enlarged (so huge cargo trailers can stay as they are) and the largest size
+  allowed. Glove boxes, seats, roof racks and toolboxes are never changed. Server-side, synced in
+  multiplayer, survives reloads
 - **Flip This Car** - flip a tipped-over or upside-down vehicle back onto its wheels. Stand next to it,
   right-click or use the radial menu, and heave it over. Needs Strength 5 by default (sandbox option),
   no tools. Syncs properly in multiplayer so everyone sees it land upright
