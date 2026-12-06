@@ -23,7 +23,7 @@
 
 BiggerTrunks = BiggerTrunks or {}
 
-local DEBUG = true
+local DEBUG = false
 function BiggerTrunks.dbg(side, msg)
     if DEBUG then print("[BiggerTrunks:" .. tostring(side) .. "] " .. tostring(msg)) end
 end
