@@ -1,9 +1,15 @@
 -- Corpse Cleanup - Server Module (MP Safe)
 
-CorpseCleanupDebug = true
+local DEBUG = false
+
+-- Must match the client's requirement in CorpseCleanup_Context.lua. The
+-- server re-checks everything itself: the client's menu is only a hint.
+local REQUIRED_BUTCHERING = 2
+local MAX_DISTANCE = 3      -- tiles; menu allows the 8 tiles around you
+local BUTCHER_XP = 5        -- Butchering XP per corpse
 
 local function CCDebug(msg)
-    if CorpseCleanupDebug then
+    if DEBUG then
         print("[CorpseCleanup SERVER] " .. tostring(msg))
     end
 end
@@ -70,6 +76,37 @@ local function dropCorpseInventory(corpse)
     end
 end
 
+local function predicateNotBroken(item)
+    return item and (not item:isBroken())
+end
+
+-- Same tool rule as the client menu: any non-broken butchering knife,
+-- anywhere in the player's inventory (bags included).
+local function hasButcherTool(player)
+    local inv = player:getInventory()
+    return inv:getFirstTagEvalRecurse(ItemTag.BUTCHER_ANIMAL, predicateNotBroken) ~= nil
+end
+
+-- Server-side re-check of everything the client menu checked. Returns a
+-- reason string when the butcher must be refused, nil when it's allowed.
+local function getRejectReason(player, x, y, z)
+    if player:getPerkLevel(Perks.Butchering) < REQUIRED_BUTCHERING then
+        return "Butchering below " .. REQUIRED_BUTCHERING
+    end
+    if not hasButcherTool(player) then
+        return "no non-broken butchering tool"
+    end
+    if math.floor(player:getZ()) ~= math.floor(z) then
+        return "corpse on a different floor"
+    end
+    local dx = player:getX() - (x + 0.5)
+    local dy = player:getY() - (y + 0.5)
+    if (dx * dx + dy * dy) > (MAX_DISTANCE * MAX_DISTANCE) then
+        return "corpse too far away"
+    end
+    return nil
+end
+
 local function getZombieMeatYield(player)
     local perk = player:getPerkLevel(Perks.Butchering)
     CCDebug("Player Butchering level=" .. perk)
@@ -105,6 +142,21 @@ Events.OnClientCommand.Add(function(module, command, player, args)
     local targetPlayer = player
     if not targetPlayer then
         CCDebug("ERROR: Player object missing. Aborting.")
+        return
+    end
+
+    ---------------------------------------------------------
+    -- SERVER-SIDE VALIDATION (skill, tool, distance)
+    ---------------------------------------------------------
+    local reason = getRejectReason(targetPlayer, data.x, data.y, data.z)
+    if reason then
+        CCDebug("REJECT: " .. reason)
+        -- Still give the player their hands back: the client swapped the
+        -- knife in before the action and is waiting on this reply.
+        sendServerCommand(targetPlayer, "CorpseCleanup", "ReEquip", {
+            originalPrimary = data.originalPrimary,
+            originalSecondary = data.originalSecondary,
+        })
         return
     end
 
@@ -150,6 +202,12 @@ Events.OnClientCommand.Add(function(module, command, player, args)
             sendAddItemToContainer(invContainer, meat)
         end
     end
+
+    ---------------------------------------------------------
+    -- BUTCHERING XP (addXp syncs to the client)
+    ---------------------------------------------------------
+    addXp(targetPlayer, Perks.Butchering, BUTCHER_XP)
+    CCDebug("Gave " .. BUTCHER_XP .. " Butchering XP")
 
     ---------------------------------------------------------
     -- RE-EQUIP ORIGINAL ITEMS

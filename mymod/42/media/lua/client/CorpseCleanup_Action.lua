@@ -1,9 +1,9 @@
 -- Corpse Cleanup - Client Timed Action (MP Safe)
 
-CorpseCleanupDebug = true
+local DEBUG = false
 
 local function CCDebug(msg)
-    if CorpseCleanupDebug then
+    if DEBUG then
         print("[CorpseCleanup CLIENT] " .. tostring(msg))
     end
 end

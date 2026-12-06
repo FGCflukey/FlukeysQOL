@@ -4,7 +4,7 @@ require "Items/ProceduralDistributions"
 ---------------------------------------------------------
 -- DEBUG TOGGLE
 ---------------------------------------------------------
-local QOL_DEBUG = true   -- set to true to enable debug logging
+local QOL_DEBUG = false  -- set to true to enable debug logging
 
 local function qolDebug(msg)
     if QOL_DEBUG then

@@ -179,7 +179,7 @@ module Base
         }
         outputs
         {
-            item 1 Base.BoxedSyringes,
+            item 1 Base.BoxedLabTestTubes,
         }
     }
 

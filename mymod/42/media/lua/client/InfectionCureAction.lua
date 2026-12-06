@@ -1,5 +1,3 @@
-print("[ZomInfection] CureAction LOADED")
-
 require "TimedActions/ISBaseTimedAction"
 
 ZomInfectionCureAction = ISBaseTimedAction:derive("ZomInfectionCureAction")

@@ -1,4 +1,8 @@
-print("[ZomInfection] Context LOADED")
+local DEBUG = false
+
+local function dbg(msg)
+    if DEBUG then print("[ZomInfection] " .. tostring(msg)) end
+end
 
 local function ZomInfectionCure_Context(playerIndex, context, items)
     local player = getSpecificPlayer(playerIndex)
@@ -33,9 +37,12 @@ local function ZomInfectionCure_Context(playerIndex, context, items)
         foundItem,
         function(_, item)
             if not item then
-                print("[ZomInfection] ERROR: item is nil")
+                dbg("ERROR: item is nil")
                 return
             end
+            -- Syringe may be in a bag: move it to the main inventory first
+            -- (the action and the server both expect it there).
+            ISInventoryPaneContextMenu.transferIfNeeded(player, item)
             ISTimedActionQueue.add(ZomInfectionCureAction:new(player, item))
         end,
         foundItem

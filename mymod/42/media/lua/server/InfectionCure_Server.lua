@@ -1,3 +1,9 @@
+local DEBUG = false
+
+local function dbg(msg)
+    if DEBUG then print("[ZomInfection] " .. tostring(msg)) end
+end
+
 local function ZomInfection_DoCure(player, itemID)
     -- Single-player fallback (playerObj is nil in SP)
     if not player then
@@ -5,7 +11,7 @@ local function ZomInfection_DoCure(player, itemID)
     end
 
     if not player then
-        print("[ZomInfection] SERVER REJECT: no player object to cure")
+        dbg("SERVER REJECT: no player object to cure")
         return
     end
 
@@ -13,21 +19,21 @@ local function ZomInfection_DoCure(player, itemID)
     local item = nil
 
     if itemID then
-        item = inventory:getItemById(itemID)
+        item = inventory:getItemWithIDRecursiv(itemID)
     end
 
     -- Fallback if the ID lookup fails for some reason (e.g. SP timing)
     if not item then
-        item = inventory:FindAndReturn("Base.SyringeWithCure")
+        item = inventory:getFirstTypeRecurse("Base.SyringeWithCure")
     end
 
     if not item then
-        print("[ZomInfection] SERVER REJECT: no SyringeWithCure found in inventory for " .. tostring(player:getUsername()))
+        dbg("SERVER REJECT: no SyringeWithCure found in inventory for " .. tostring(player:getUsername()))
         return
     end
 
     if item:getFullType() ~= "Base.SyringeWithCure" then
-        print("[ZomInfection] SERVER REJECT: item " .. tostring(itemID) .. " is not a SyringeWithCure (got " .. tostring(item:getFullType()) .. ") for " .. tostring(player:getUsername()))
+        dbg("SERVER REJECT: item " .. tostring(itemID) .. " is not a SyringeWithCure (got " .. tostring(item:getFullType()) .. ") for " .. tostring(player:getUsername()))
         return
     end
 
@@ -108,7 +114,7 @@ local function ZomInfection_DoCure(player, itemID)
     ---------------------------------------------------------
     -- 3. Log confirmation
     ---------------------------------------------------------
-    print("[ZomInfection] Cure applied to " .. player:getUsername())
+    dbg("Cure applied to " .. player:getUsername())
 end
 
 
