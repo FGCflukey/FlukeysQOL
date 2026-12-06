@@ -37,8 +37,7 @@ Events.OnTick.Add(function()
     tick = tick + 1
     if tick < TICKS then return end
     tick = 0
-    local cell = getCell()
-    local vehicles = cell and cell:getVehicles() or nil
+    local vehicles = BT.getLoadedVehicles()
     if not vehicles then return end
     for i = 0, vehicles:size() - 1 do
         mirrorVehicle(vehicles:get(i))

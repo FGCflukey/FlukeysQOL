@@ -106,8 +106,7 @@ function BT.processVehicle(vehicle)
 end
 
 local function sweepLoadedVehicles(reason)
-    local cell = getCell()
-    local vehicles = cell and cell:getVehicles() or nil
+    local vehicles = BT.getLoadedVehicles()
     if not vehicles then
         dbg("sweep (" .. reason .. "): no cell/vehicle list available")
         return

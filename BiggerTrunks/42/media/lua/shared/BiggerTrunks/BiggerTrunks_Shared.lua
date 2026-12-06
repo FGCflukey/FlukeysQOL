@@ -92,6 +92,18 @@ function BiggerTrunks.targetFor(base)
     return math.max(target, base)   -- a low MaxCapacity never shrinks a trunk
 end
 
+-- Loaded vehicles as an ArrayList. IsoCell:getVehicles() is a java Set in
+-- B42 (no get(i)), so copy it the way vanilla copies sets (ArrayList:addAll,
+-- see ISDesignationAnimalZoneUI). The copy also can't change mid-loop.
+function BiggerTrunks.getLoadedVehicles()
+    local cell = getCell()
+    local set = cell and cell:getVehicles() or nil
+    if not set then return nil end
+    local list = ArrayList.new()
+    list:addAll(set)
+    return list
+end
+
 -- Parts whose container size the part item can't carry (see top of file).
 function BiggerTrunks.needsDirectCapacity(part)
     return part:getInventoryItem() == nil or part:getId() == "TrailerTrunk"
