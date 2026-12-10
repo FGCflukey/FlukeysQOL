@@ -34,6 +34,10 @@ $ServerIni   = Join-Path $env:USERPROFILE 'Zomboid\Server\servertest.ini'
 # Hours (24h, local time) the server restarts at
 $RestartHours = @(0, 6, 12, 18)
 
+# Skip a scheduled restart (and its countdown warnings) if the server started less than
+# this many minutes before it - e.g. it crashed and was relaunched just before restart time.
+$RestartGraceMinutes = 20
+
 # Countdown warnings: minutes-before-restart = message(s)
 # (Plain hashtable on purpose: an [ordered] table indexed with a number returns the item
 #  at that POSITION instead of the matching key, which scrambled the countdown.)
@@ -53,7 +57,7 @@ $RestartNowMessage = ' SERVER RESTART IS IN PROGRESS!... We Will Be Right Back! 
 # Sent once, this many minutes after the manager launches a fresh server
 $WelcomeDelayMinutes = 10
 $WelcomeMessages = @(
-    " WELCOME TO FLUKEY'S PZ 42.20.x - 24/7 PRIVATE PVE SERVER !! ",
+    " WELCOME TO FLUKEY'S 24/7 PRIVATE PVE SERVER !! ",
     ' Server Restarts Daily 6 AM/PM & 12 AM/PM! Eastern Standard Time. '
 )
 
@@ -62,14 +66,36 @@ $ScheduledMessages = @(
     @{ Times = '03:05', '09:05', '15:05', '21:05'; Messages = @(
         " WELCOME TO FLUKEY'S 24/7 PRIVATE PVE SERVER !! ",
         ' Server Restarts at 6 AM/PM & 12 AM/PM! Eastern Standard Time. ',
-        ' This Server Is Being Actively Managed. Happy Surviving! ') }
-    @{ Times = '01:00', '13:00'; Messages = @(" Tip! Gotta Trait You Don't Want? Press F7 For Traits Respec ") }
-    @{ Times = '02:00', '14:00'; Messages = @(' Tip! The Higher Your Mechanics = Higher Chance To Pick Locks Successfully ') }
-    @{ Times = '04:00', '16:00'; Messages = @(' Tip! Be Sure To Search Recipes, There May Be Better Choices & Return. ') }
-    @{ Times = '07:00', '19:00'; Messages = @(' Tip! Highly Advise Using Build Anything via Right Click or Icon. ') }
-    @{ Times = '08:00', '20:00'; Messages = @(' Tip! If You Have A Pen Or Pencil, You Can Leave Marks On Your Map. ') }
-    @{ Times = '10:00', '22:00'; Messages = @(' Tip! Update Your Journal Regularly! Keep It At Home In Case You Die! ') }
+        ' This Server Is Being Actively Managed. F9 For Rules & News! ') }
 )
+
+# Times (24h "HH:mm") when ONE random tip from $Tips is broadcast
+$TipTimes = @('01:00', '02:00', '04:00', '07:00', '08:00', '10:00',
+              '13:00', '14:00', '16:00', '19:00', '20:00', '22:00')
+
+# Tip pool - add or remove lines freely. Tips are shuffled and every tip is shown
+# once before any repeats. (Restart the manager after editing.)
+$Tips = @(
+    " Tip! Gotta Trait You Don't Want? Press F7 For Traits Respec. "
+    ' Tip! The Higher Your Mechanics = Higher Chance To Pick Locks Successfully '
+    ' Tip! Be Sure To Search Recipes, There May Be Better Choices & Return. '
+    ' Tip! Highly Advise Using Build Anything via Right Click or Icon. '
+    ' Tip! Want Latest News or Check Rules Again? Press F9. '
+    " Tip! Our Map Offers Navigation? Next Trip Use It! Don't Get Lost! "
+    ' Tip! Levelling Up Slowly? Take Visual Learner Next Time - Reading = XP '
+    ' Tip! No Luck Looting Ammo? Well, Convert Your Unused-Unneeded Ammo! '
+    ' Tip! Did You Know You Can Make Cars, Paint Them & Even Vinyl Wrap Them? '
+    ' Tip! FLuKeez Repair Kits Restore To 100% & Can Be Used On Any Vehicle! '
+    ' Tip! If You Have A Pen Or Pencil, You Can Leave Marks On Your Map. '
+    ' Tip! Be Sure To Claim Your Vehicles To Protect, Track Or Share Them! '
+    ' Tip! You Can Fill Torches & Propane Tanks at Powered Gas Pumps! '
+    ' Tip! Make Sure To Search Wallets For Cash & Credit Cards! Use ATMs! '
+    ' Tip! Save Money & Right Click Vending Machines For Emergency Vendor. '
+    ' Tip! Update Your Journal Regularly! Keep It At Home In Case You Die! '
+)
+
+# Pause after each broadcast message so back-to-back alerts don't pile up on screen
+$AlertSpacingSeconds = 5
 
 # How long to wait for the server to save and exit after "quit" before force-killing it
 $ShutdownTimeoutSeconds = 180
@@ -184,7 +210,7 @@ function Send-Alert([string]$Message) {
     try {
         Send-RconCommand "servermsg `"$clean`"" | Out-Null
         Write-Log "Sent: $($clean.Trim())"
-        Start-Sleep -Seconds 2
+        Start-Sleep -Seconds $AlertSpacingSeconds
         return $true
     } catch {
         Write-Log "Failed to send '$($clean.Trim())': $($_.Exception.Message)" 'WARN'
@@ -204,6 +230,13 @@ function Get-PZJavaProcess {
 function Get-PZLauncherProcess {
     Get-CimInstance Win32_Process -Filter "Name = 'cmd.exe'" |
         Where-Object { $_.CommandLine -like "*$LaunchBat*" }
+}
+
+function Get-ServerStartTime {
+    # Earliest start time of the PZ launcher window / java process (works for manual starts too)
+    $procs = @(@(Get-PZLauncherProcess) + @(Get-PZJavaProcess) | Where-Object { $_ })
+    if ($procs.Count -eq 0) { return $null }
+    ($procs | Sort-Object CreationDate | Select-Object -First 1).CreationDate
 }
 
 function Test-ServerRunning {
@@ -280,6 +313,22 @@ function Restart-PZServer {
     Get-PZLauncherProcess | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
+function Get-NextTip {
+    # "Shuffle bag": deal tips in random order; reshuffle once all have been used.
+    $pool = @($Tips | Where-Object { $_ -and $_.Trim() })
+    if ($pool.Count -eq 0) { return $null }
+    if (-not $script:TipQueue -or $script:TipQueue.Count -eq 0) {
+        $shuffled = @($pool | Get-Random -Count $pool.Count)
+        # Avoid the same tip twice in a row across a reshuffle
+        if ($shuffled.Count -gt 1 -and $shuffled[0] -eq $script:LastTip) {
+            $shuffled = @($shuffled[1..($shuffled.Count - 1)]) + $shuffled[0]
+        }
+        $script:TipQueue = New-Object System.Collections.Queue (, $shuffled)
+    }
+    $script:LastTip = $script:TipQueue.Dequeue()
+    $script:LastTip
+}
+
 function Get-MinutesToRestart([datetime]$Now) {
     $nowMinute = $Now.Date.AddHours($Now.Hour).AddMinutes($Now.Minute)
     $best = [int]::MaxValue
@@ -320,17 +369,34 @@ function Invoke-ManageLoop([bool]$SendWelcome) {
 
             $minsToRestart = Get-MinutesToRestart $now
             $recentlyRestarted = $script:LastRestart -and ($now - $script:LastRestart).TotalMinutes -lt 5
-            if ($minsToRestart -eq 0 -and -not $recentlyRestarted) {
-                Write-Log "Scheduled restart ($tick)"
-                $script:LastRestart = $now
-                Restart-PZServer
-                return
+
+            # Is the upcoming restart too soon after the server started? Then skip it.
+            $skipRestart = $false
+            $startedAt = Get-ServerStartTime
+            if ($startedAt) {
+                $restartAt = $now.Date.AddHours($now.Hour).AddMinutes($now.Minute + $minsToRestart)
+                $skipRestart = ($restartAt - $startedAt).TotalMinutes -lt $RestartGraceMinutes
             }
-            if ($RestartWarnings.Contains($minsToRestart)) {
+
+            if ($minsToRestart -eq 0 -and -not $recentlyRestarted) {
+                if ($skipRestart) {
+                    Write-Log ("Skipping scheduled restart ($tick) - server only started at {0:HH:mm}" -f $startedAt)
+                } else {
+                    Write-Log "Scheduled restart ($tick)"
+                    $script:LastRestart = $now
+                    Restart-PZServer
+                    return
+                }
+            }
+            if (-not $skipRestart -and $RestartWarnings.Contains($minsToRestart)) {
                 foreach ($m in $RestartWarnings[$minsToRestart]) { Send-Alert $m | Out-Null }
             }
             if ($byTime.ContainsKey($tick)) {
                 foreach ($m in $byTime[$tick]) { Send-Alert $m | Out-Null }
+            }
+            if ($TipTimes -contains $tick) {
+                $tip = Get-NextTip
+                if ($tip) { Send-Alert $tip | Out-Null }
             }
 
             if ($welcomeAt -and $now -ge $welcomeAt) {
