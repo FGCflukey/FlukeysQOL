@@ -1,9 +1,15 @@
 -- ServerRules_Server.lua
 -- Server-authoritative side of Server Rules:
---   * reads the rules config (Zomboid/Lua/ServerRules.txt override, else the mod's own copy),
+--   * reads the rules config (server owner's override copy, else the mod's own copy),
 --     fresh on every check so edits apply to the next joining player without a restart
 --   * keeps who accepted which rules version in global ModData (saved with the world)
---   * appends every accept / decline / timeout to Zomboid/Lua/ServerRules_log.txt
+--   * appends every accept / decline / timeout to ServerRules_log.txt
+--
+-- Where those files live depends on the game version:
+--   * 42.22 and older: Zomboid/Lua/
+--   * 42.23+ (ModStorage): Zomboid/mod_storage/serverrules/. Reads still fall back to
+--     Zomboid/Lua/ when the file isn't in mod_storage yet, so an existing override copy keeps
+--     working; the log is always written to mod_storage.
 --   * tells the client whether to protect the player while the rules window is open
 --     (the protection itself runs on the client, see ServerRules_UI.lua)
 --
@@ -33,11 +39,34 @@ end
 
 local INFO_NAME = "ServerInfo.txt"
 
-local function openConfigReader(fileName)
-    fileName = fileName or CONFIG_NAME
-    -- Server owner's override copy in Zomboid/Lua/ wins
+-- 42.23+ gives each mod its own storage folder (getModStorage). On 42.22 that function
+-- doesn't exist and the old global file functions are used instead.
+local function modStorage()
+    if not getModStorage then return nil end
+    local ok, storage = pcall(getModStorage)
+    if ok then return storage end
+    print("[ServerRules] WARNING: getModStorage() failed (" .. tostring(storage) .. "), using the old file functions")
+    return nil
+end
+
+local function openOverrideReader(fileName)
+    local storage = modStorage()
+    if storage then
+        local ok, reader = pcall(function() return storage:reader(fileName) end)
+        if ok and reader then return reader, "mod_storage/serverrules/" .. fileName .. " (or Zomboid/Lua/ fallback)" end
+        return nil, nil
+    end
     local ok, reader = pcall(getFileReader, fileName, false)
     if ok and reader then return reader, "Zomboid/Lua/" .. fileName end
+    return nil, nil
+end
+
+local function openConfigReader(fileName)
+    fileName = fileName or CONFIG_NAME
+    -- Server owner's override copy wins
+    local reader, source = openOverrideReader(fileName)
+    if reader then return reader, source end
+    local ok
     -- Otherwise the copy shipped in the mod. The path is resolved against the mod folder,
     -- which differs between layouts, so try each.
     for _, path in ipairs({ "media/" .. fileName, "42/media/" .. fileName, "common/media/" .. fileName }) do
@@ -189,7 +218,13 @@ local function nowString()
 end
 
 local function writeLog(text)
-    local ok, writer = pcall(getFileWriter, LOG_NAME, true, true)
+    local ok, writer
+    local storage = modStorage()
+    if storage then
+        ok, writer = pcall(function() return storage:appender(LOG_NAME) end)
+    else
+        ok, writer = pcall(getFileWriter, LOG_NAME, true, true)
+    end
     if not ok or not writer then
         print("[ServerRules] WARNING: could not open " .. LOG_NAME)
         return

@@ -5,6 +5,8 @@
 #
 #  To edit the rules WITHOUT touching the mod, copy this file to the
 #  server's  Zomboid/Lua/ServerRules.txt  -- that copy wins if it exists.
+#  (Game 42.23+ also checks  Zomboid/mod_storage/serverrules/ServerRules.txt
+#  first; the Zomboid/Lua/ copy keeps working on both versions.)
 #
 #  Bump "version" whenever you change the rules: every player is
 #  asked to accept again on their next join.

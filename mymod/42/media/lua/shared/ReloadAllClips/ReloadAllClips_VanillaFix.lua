@@ -27,6 +27,20 @@
 -- their firearm. Full copy of vanilla's function with that one line
 -- guarded (gun.getMagazineType checked before calling it) -- everything
 -- else here is unchanged vanilla logic.
+--
+-- 42.23 fixed this in vanilla itself (same gun.getMagazineType guard, plus
+-- nil-strap guards this copy doesn't have), so the override is only
+-- installed on 42.22 and older. On 42.23+ vanilla's own version is used.
+local function vanillaAlreadyFixed()
+    local ok, fixed = pcall(function()
+        local v = getCore():getGameVersion()
+        return v:getMajor() > 42 or (v:getMajor() == 42 and v:getMinor() >= 23)
+    end)
+    return ok and fixed == true
+end
+
+if vanillaAlreadyFixed() then return end
+
 function ISReloadWeaponAction.setReloadSpeed(character, rack)
     local baseReloadSpeed = 0.8;
     if rack then

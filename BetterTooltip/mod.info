@@ -3,6 +3,6 @@ description=A cleaner, more informative item tooltip: one compact card with the 
 id=BetterTooltip
 author=justanothersteamclient
 modversion=1.0
-versionMax=42.22
+versionMax=42.23
 versionMin=42.19
 icon=LogoFGC.png

@@ -5,6 +5,8 @@
 #
 #  To edit WITHOUT touching the mod, copy this file to the server's
 #  Zomboid/Lua/ServerInfo.txt  -- that copy wins if it exists.
+#  (Game 42.23+ also checks  Zomboid/mod_storage/serverrules/ServerInfo.txt
+#  first; the Zomboid/Lua/ copy keeps working on both versions.)
 #  It's re-read every time someone opens it, so no restart is needed.
 #
 #  HOW TO WRITE IT

@@ -62,7 +62,21 @@ end
 --     is fully in the world (getSpecificPlayer(n) == the player).
 --   * Ending it: the plain, permission-gated setInvisible(false). An admin who was already
 --     invisible on purpose is skipped entirely, so their own invisibility is never touched.
+--   * 42.23+: the forced setInvisible(true, true) no longer exists, and every cheat setter
+--     (invisible, god mode, zombies-don't-attack, ghost mode, invulnerable) now goes through a
+--     role-capability check. So on 42.23+ only the zombie-target clearing below runs; the
+--     invisible flag is never attempted. 42.22 keeps the full protection.
 local protecting = false
+
+local function canForceInvisible()
+    local ok, minor = pcall(function()
+        local v = getCore():getGameVersion()
+        return v:getMajor() == 42 and v:getMinor() or nil
+    end)
+    return ok and minor ~= nil and minor < 23
+end
+local FORCE_INVISIBLE = canForceInvisible()
+dbg("forced local invisibility " .. (FORCE_INVISIBLE and "available (42.22 or older)" or "unavailable (42.23+), zombie-target clearing only"))
 
 local function hasInvisibleCapability(player)
     local role = player:getRole()
@@ -74,7 +88,9 @@ local function protectTick()
     if not player then return end
     if getSpecificPlayer(player:getPlayerNum()) ~= player then return end   -- still connecting
 
-    pcall(function() player:setInvisible(true, true) end)
+    if FORCE_INVISIBLE then
+        pcall(function() player:setInvisible(true, true) end)
+    end
     pcall(function()
         local cell = player:getCell()
         local zombies = cell and cell:getZombieList()
@@ -105,7 +121,7 @@ local function stopProtection()
     protecting = false
     Events.OnTick.Remove(protectTick)
     local player = getPlayer()
-    if player then pcall(function() player:setInvisible(false) end) end
+    if player and FORCE_INVISIBLE then pcall(function() player:setInvisible(false) end) end
     dbg("protection: off")
 end
 
