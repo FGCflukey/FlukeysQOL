@@ -100,6 +100,10 @@ $AlertSpacingSeconds = 5
 # How long to wait for the server to save and exit after "quit" before force-killing it
 $ShutdownTimeoutSeconds = 180
 
+# Keep Windows Update "active hours" rolling around the current time so Windows never
+# auto-restarts the PC for updates while the server runs. Needs admin (one UAC prompt at launch).
+$ManageActiveHours = $true
+
 # Seconds the "START Managing PZ Server?" prompt waits before starting automatically
 $PromptTimeoutSeconds = 15
 
@@ -313,6 +317,30 @@ function Restart-PZServer {
     Get-PZLauncherProcess | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
+function Test-IsAdmin {
+    ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
+        [Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Update-ActiveHours {
+    # Window = 6 hours ago .. 12 hours from now (18 h is the Windows maximum).
+    # Refreshed every hour, so "now" is always inside it.
+    if (-not $ManageActiveHours -or -not $script:IsAdmin) { return }
+    $hour  = (Get-Date).Hour
+    $start = ($hour + 18) % 24
+    $end   = ($hour + 12) % 24
+    $key   = 'HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings'
+    try {
+        $current = Get-ItemProperty -Path $key -ErrorAction Stop
+        if ($current.ActiveHoursStart -eq $start -and $current.ActiveHoursEnd -eq $end) { return }
+        Set-ItemProperty -Path $key -Name 'ActiveHoursStart' -Value $start -Type DWord -ErrorAction Stop
+        Set-ItemProperty -Path $key -Name 'ActiveHoursEnd'   -Value $end   -Type DWord -ErrorAction Stop
+        Write-Log ('Windows active hours set to {0:00}:00 - {1:00}:00' -f $start, $end)
+    } catch {
+        Write-Log "Could not update Windows active hours: $($_.Exception.Message)" 'WARN'
+    }
+}
+
 function Get-NextTip {
     # "Shuffle bag": deal tips in random order; reshuffle once all have been used.
     $pool = @($Tips | Where-Object { $_ -and $_.Trim() })
@@ -366,6 +394,7 @@ function Invoke-ManageLoop([bool]$SendWelcome) {
         $tick = $now.ToString('HH:mm')
         if ($tick -ne $lastTick) {
             $lastTick = $tick
+            if ($now.Minute -eq 0) { Update-ActiveHours }
 
             $minsToRestart = Get-MinutesToRestart $now
             $recentlyRestarted = $script:LastRestart -and ($now - $script:LastRestart).TotalMinutes -lt 5
@@ -424,9 +453,24 @@ if ($TestRcon -or $Command) {
 }
 
 # --- Manager mode ---
+$script:IsAdmin = Test-IsAdmin
+
+# Relaunch as administrator (one UAC prompt) so active hours can be managed.
+if ($ManageActiveHours -and -not $script:IsAdmin) {
+    $relaunchArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"")
+    if ($NoPrompt) { $relaunchArgs += '-NoPrompt' }
+    try {
+        Start-Process -FilePath 'powershell.exe' -ArgumentList $relaunchArgs -Verb RunAs -ErrorAction Stop
+        exit 0
+    } catch {
+        Write-Log 'Admin prompt declined - running without Windows active-hours management' 'WARN'
+    }
+}
+
 $Host.UI.RawUI.WindowTitle = 'PZ Server Manager'
-Write-Log '===== PZ Server Manager started ====='
+Write-Log ('===== PZ Server Manager started{0} =====' -f $(if ($script:IsAdmin) { ' (admin)' } else { '' }))
 Stop-OtherManagers
+Update-ActiveHours
 $shell = New-Object -ComObject WScript.Shell
 
 while ($true) {
