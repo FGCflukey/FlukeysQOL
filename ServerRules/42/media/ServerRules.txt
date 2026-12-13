@@ -12,7 +12,7 @@
 #  asked to accept again on their next join.
 # ===================================================================
 
-version = 1.31
+version = 1.32
 title = Welcome to Starman's Server!
 
 # Picture shown at the top of the rules window. Leave blank for none.
@@ -49,4 +49,9 @@ Thanks for joining! This is a small private server for friends, so please take a
 - Don't destroy loot crates as they don't spawn back and are a valuable resource for other players.
 - Don't leave vehicles, junk or trash blocking shared areas.
 - If you have a problem, take it to Discord or an admin, not in-game chat.
+- Don't ask for admin powers or special treatment.
+- Any location deemed to break rules will be reset by admin, so your efforts will be lost. Ask an admin if you're unsure about a location.
+- We welcome suggestions for mods and rules, but don't demand them or complain if we don't use them.
+- My modpack is designed for my server, it's not free to distribute or use on other servers. Please don't ask for it or share it.
+- People who keep breaking the rules will be warned, then kicked, and eventually banned. Admins have the final say on all matters.
 - Have fun, don't be afraid to ask an admin or others if you're unsure about anything.

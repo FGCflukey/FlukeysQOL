@@ -51,33 +51,56 @@ Right-click a vending machine to buy and sell items for cash.
 
 > Lockpicking & Hotwiring & Key Crafting
 - You can pick locks and hotwire and unhotwire vehicles with the right tools.
-- Sit in the driver's seat of a hotwired car with the engine off and use the radial menu.
-- To cut a key, sit in the driver's seat with a key blank and the right tool, engine off, and pick "Cut Key Blank" in the radial menu.
+- Sit in the driver's seat of a hotwired car with the engine off and use the radial menu. Pick "Remove Hotwire" there to undo a hotwire.
+- To pick a house door lock, right-click the door and pick "Pick Lock", or stand next to it and use the V radial menu.
+- To cut a key, sit in the driver's seat with a key blank and the right tool, engine off, and pick "Cut Key Blank" in the radial menu. You can also do it from outside: stand next to the car, trailer or camper and use the V radial menu.
 - A jammed car door lock can be fixed with a paperclip: right-click the car and pick "Repair Car Door Lock".
 
 > Vanilla Vehicle Painting and Vinyls
-- You can paint vehicles and apply vinyls with the right spray can or vinyl spray can. Right-click the vehicle and pick "Paint Vehicle" or "Apply Vinyl". You also need the car key to paint the vehicle.
+- You can paint vehicles and apply vinyls with the right spray can or vinyl spray can. Right-click the vehicle and pick "Repaint Vehicle" or "Swap Vehicle Vinyl". You also need the car key.
+- Painting is noisy and attracts zombies, and bigger vehicles take longer.
+
+> Paint My W900
+- Right-click a W900 truck or trailer and pick "Paint My W900", then choose a colour. It uses regular paint cans; the tooltip shows how many you need.
 
 > Chopper Travel
 - Buy a one-way chopper ticket at the Emergency Vendor to fast-travel to another town.
 
 > ATMs & Money
 - Found a credit card? Right-click an ATM and pick "Cash out Credit Card". It's noisy, so watch your back.
-- Cash can be packed into $500 and $1000 money bags by crafting, and the vendor accepts them.
+- A Money Bag is a normal bag: put your cash bundles in it and the Emergency Vendor will count the money inside. A duffel bag can be crafted into a Money Bag.
+- Old $500 / $1000 money bags can be emptied back into bundles by crafting.
 
 > Car Part Repair Kits
 - Worn tires, brakes, suspension, mufflers, gas tanks, batteries and body parts can be restored. Remove the part, then right-click it in your inventory and pick "Repair".
-- You need the matching repair kit, a blowtorch, metal and the right skill. Parts and materials can be in a backpack, dolly or nearby crate.
+- You need the matching repair kit, a blowtorch, a welding mask, metal and the right skill. Parts and materials can be in a backpack, dolly or nearby crate.
+- A fully dead car battery (0%) can still be repaired: right-click it and pick "Repair".
+- Seats are fixed with an Upholstery Kit (needle + 5 twine, Tailoring 2). One kit works on all seats.
+
+> Welding Mask
+- Every blowtorch job (repair kits, dismantling, cutting gates, restoring blades) needs a welding mask. Just carry one; your character puts it on automatically before starting.
 
 > Engine Rebuilding & Dismantling
 - In the mechanics window, right-click the engine and pick "Rebuild Engine" to bring its quality back up to 100 using Spare Engine Parts and a wrench.
 - Spare car parts can be broken down for materials with "Dismantle Car Part".
+
+> Vehicle Extras
+- Flipped car? Right-click it and pick "Flip This Car" to roll it back onto its wheels. Needs enough Strength, and nobody can be inside.
+- Tow or unhook a trailer from the driver's seat: stop the vehicle and use the radial menu for "Attach Trailer" / "Detach Trailer".
+- Vehicle trunks and cargo beds are bigger than normal (vanilla and modded vehicles).
+- Opening hoods is near instant and inflating tires is faster.
 
 > Refuel at Gas Pumps
 - Right-click a gas pump to refill blowtorches and propane tanks. The pump needs power.
 
 > Cutting Security Gates
 - Right-click a metal security gate (like the ones blocking gun stores) and pick "Cut Down Gate". Needs a blowtorch, a welding mask and Metalworking 2. You get scrap metal back.
+
+> Breaking Boulders
+- Right-click a big boulder and pick "Break Boulder" with a pickaxe or sledgehammer. The whole boulder is removed and you get stone, large stones and flint.
+
+> Patch Wall Cracks
+- Right-click a cracked wall and pick "Patch Wall Cracks". Needs a trowel and plaster or concrete. One wall tile at a time.
 
 > Corpse Cleanup
 - Right-click a zombie corpse and pick "Butcher Corpse" to clear bodies around your base. Needs some Butchering skill.
@@ -89,8 +112,19 @@ Right-click a vending machine to buy and sell items for cash.
 - Place a wall-mounted radiator in your base and right-click it for "Home Heat Settings" to switch it on and choose Cool, Normal or Hot.
 
 > Weapons & Ammo
-- Right-click a stack of magazines to load or unload them all at once.
+- Right-click a stack of magazines to load or unload them all at once. Works for magazines in your bags too.
 - Rounds of one caliber can be broken down and turned into another through crafting.
+- Bladed weapons (katanas, swords, machetes, the Bastard Sword, CF axes and more) can be brought back to full: right-click and pick "Fully Restore". Needs a whetstone, scrap metal, a blowtorch, a welding mask and high skill.
+- Hats and glasses no longer get knocked off by zombies.
+
+> Clothing
+- Every piece of clothing can be patched and padded now, including modded clothes.
+- When repairing clothes, thread, needles and fabric in nearby containers (your loot panel) are used automatically, and leftovers are put back.
+- Right-click clothing for "Rip All" to rip a whole stack, or "Salvage Clothing" to break it down for materials. Needs scissors or a sharp knife.
+
+> Inventory
+- Right-click a stack for "Grab amount...", "Put amount..." or "Drop amount..." to move an exact number of items.
+- Item tooltips have been redesigned (Better Tooltip). Size, opacity and more can be changed under Options > Mod Options, or turn it off there to get the vanilla tooltip back.
 
 > Dolly & Toy Wagon
 - Carry a dolly or toy wagon in your second hand to haul loads, and you can still climb fences, windows and walls with it.
@@ -118,5 +152,10 @@ Right-click a vending machine to buy and sell items for cash.
 
 
 [News]
+> 2026-12-13
+Info page updated with all the newer features: Flip This Car, trailer towing from the driver's seat, bigger trunks, Paint My W900, boulder breaking, wall crack patching, blade restoring, clothing salvage, Grab/Put/Drop amount and the new item tooltips.
+> Money bags changed: put bundles in a Money Bag and the vendor counts them. The old $500 / $1000 bags can be emptied into bundles.
+> All blowtorch jobs now need a welding mask.
+
 > 2026-11-14
 Info & News page added to the rules window!
