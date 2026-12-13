@@ -58,6 +58,18 @@ local blockedKeywords = {
     "YingsWood","Zippee",
 }
 
+-- Modded vehicles blocked by exact script name (paint is baked into their textures,
+-- so an HSV repaint would use up the can with no visible change).
+local blockedExact = {
+    -- Workshop 3839864949 (Constelar Motorhome)
+    ConstelarMotorhome = true,
+    -- Workshop 3827381192 (Toyota Tacoma)
+    ToyotaTacoma = true,
+    -- Workshop 3797252119 (Backcountry ATV Pack)
+    BackcountryQuad = true, BCBikeCRF450 = true, BCBikeNXR = true, BCBikePolice = true,
+    BCBikeRoadKing = true, BCQuadHeavy = true, BCQuadRaptor = true, BCQuadZilla = true,
+}
+
 function PaintVehicle.isBlockedCommercial(vehicle)
     local script = vehicle and vehicle:getScript()
     local name = script and script:getName() or ""
@@ -68,6 +80,7 @@ function PaintVehicle.isBlockedCommercial(vehicle)
             and SwapVehicleRegistry.Groups[fullName] then
         return true, name
     end
+    if blockedExact[name] then return true, name end
     for _, keyword in ipairs(blockedKeywords) do
         if string.find(name, keyword, 1, true) then return true, name end
     end

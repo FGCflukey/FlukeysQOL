@@ -101,6 +101,10 @@ local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, 
     local vehicle, part = getLockedVehicleDoor(player)
     if not vehicle or not part then return end
 
+    -- Carrying this vehicle's key (anywhere, bags included) means no lockpicking.
+    local keyId = vehicle:getKeyId()
+    if keyId and keyId ~= -1 and player:getInventory():haveThisKeyId(keyId) then return end
+
     if not hasTools(player) then return end
 
     context:addOption(

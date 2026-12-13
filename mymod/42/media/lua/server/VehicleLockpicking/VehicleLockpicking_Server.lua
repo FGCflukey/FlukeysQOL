@@ -81,6 +81,13 @@ local function OnClientCommand(module, command, player, args)
         return
     end
 
+    -- The menu hides the option when the player has the key; refuse a spoofed request too.
+    local keyId = vehicle:getKeyId()
+    if keyId and keyId ~= -1 and player:getInventory():haveThisKeyId(keyId) then
+        dbg("REJECT: player has the key for vehicle " .. tostring(args.vehicleId))
+        return
+    end
+
     if not hasTools(player) then
         dbg("REJECT: missing tools server-side for " .. tostring(player:getUsername()))
         return
