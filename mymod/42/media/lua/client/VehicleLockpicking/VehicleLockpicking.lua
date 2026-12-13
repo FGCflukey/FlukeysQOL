@@ -1,5 +1,8 @@
 require "VehicleLockpicking/VehicleLockpickTimedAction"
 
+local DEBUG = false
+local function dbg(msg) if DEBUG then print("[VehicleLockpicking:Client] " .. tostring(msg)) end end
+
 -------------------------------------------------
 -- Reliable recursive item search (42.20 safe)
 -------------------------------------------------
@@ -103,7 +106,25 @@ local function onFillWorldObjectContextMenu(playerIndex, context, worldobjects, 
 
     -- Carrying this vehicle's key (anywhere, bags included) means no lockpicking.
     local keyId = vehicle:getKeyId()
-    if keyId and keyId ~= -1 and player:getInventory():haveThisKeyId(keyId) then return end
+    local hasKey = keyId and keyId ~= -1 and player:getInventory():haveThisKeyId(keyId) or false
+    if DEBUG then
+        local script = vehicle:getScript()
+        -- List every vehicle key the player carries (bags included) to compare key IDs
+        local keys = player:getInventory():getAllTypeRecurse("Base.CarKey")
+        local held = {}
+        for i = 0, keys:size() - 1 do
+            local k = keys:get(i)
+            table.insert(held, tostring(k:getName()) .. "=" .. tostring(k:getKeyId()))
+        end
+        dbg("near vehicle id=" .. tostring(vehicle:getId())
+            .. " script=" .. tostring(script and script:getFullName())
+            .. " lockedPart=" .. tostring(part:getId())
+            .. " keyId=" .. tostring(keyId)
+            .. " hasKey=" .. tostring(hasKey)
+            .. " keysInIgnition=" .. tostring(vehicle:isKeysInIgnition())
+            .. " carriedKeys=[" .. table.concat(held, ", ") .. "]")
+    end
+    if hasKey then return end
 
     if not hasTools(player) then return end
 
