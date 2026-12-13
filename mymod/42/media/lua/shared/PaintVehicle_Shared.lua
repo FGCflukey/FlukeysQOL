@@ -58,16 +58,89 @@ local blockedKeywords = {
     "YingsWood","Zippee",
 }
 
--- Modded vehicles blocked by exact script name (paint is baked into their textures,
--- so an HSV repaint would use up the can with no visible change).
-local blockedExact = {
-    -- Workshop 3839864949 (Constelar Motorhome)
-    ConstelarMotorhome = true,
-    -- Workshop 3827381192 (Toyota Tacoma)
-    ToyotaTacoma = true,
-    -- Workshop 3797252119 (Backcountry ATV Pack)
-    BackcountryQuad = true, BCBikeCRF450 = true, BCBikeNXR = true, BCBikePolice = true,
-    BCBikeRoadKing = true, BCQuadHeavy = true, BCQuadRaptor = true, BCQuadZilla = true,
+-- Only vanilla vehicles can be repainted. Modded vehicles (KI5, H3, skin packs...)
+-- bake their paint into their own textures, so an HSV repaint would use up the can
+-- and change nothing. Every vanilla vehicle script name, generated from the game's
+-- media/scripts folder (241 names). The script's mod of origin isn't readable from Lua
+-- (BaseScriptObject.modId has no getter), and modded vehicles use module Base too,
+-- so the name is the only reliable test. A vehicle added in a future game update
+-- simply won't offer the option until its name is added here.
+local VANILLA_VEHICLES = {
+    AmbulanceBurnt = true, CarLightsBulletinSheriff = true, CarLightsKST = true,
+    CarLightsLouisvilleCounty = true, CarLightsMuldraughPolice = true, CarLightsPolice = true,
+    CarLightsRanger = true, CarLightsSmashedFront = true, CarLightsSmashedLeft = true,
+    CarLightsSmashedRear = true, CarLightsSmashedRight = true, CarLuxury = true,
+    CarLuxurySmashedFront = true, CarLuxurySmashedLeft = true, CarLuxurySmashedRear = true,
+    CarLuxurySmashedRight = true, CarNormal = true, CarNormalBurnt = true,
+    CarNormalSmashedFront = true, CarNormalSmashedLeft = true, CarNormalSmashedRear = true,
+    CarNormalSmashedRight = true, CarSmall02SmashedFront = true, CarSmall02SmashedLeft = true,
+    CarSmall02SmashedRear = true, CarSmall02SmashedRight = true, CarSmallSmashedFront = true,
+    CarSmallSmashedLeft = true, CarSmallSmashedRear = true, CarSmallSmashedRight = true,
+    CarStationWagon = true, CarStationWagon2 = true, CarStationWagonSmashedFront = true,
+    CarStationWagonSmashedLeft = true, CarStationWagonSmashedRear = true,
+    CarStationWagonSmashedRight = true, CarTaxi = true, CarTaxi2 = true, LuxuryCarBurnt = true,
+    ModernCar = true, ModernCar_Martin = true, ModernCar02 = true, ModernCar02Burnt = true,
+    ModernCar02SmashedFront = true, ModernCar02SmashedLeft = true, ModernCar02SmashedRear = true,
+    ModernCar02SmashedRight = true, ModernCarBurnt = true, ModernCarLightsCityLouisvillePD = true,
+    ModernCarLightsMeadeSheriff = true, ModernCarLightsWestPoint = true,
+    ModernCarSmashedFront = true, ModernCarSmashedLeft = true, ModernCarSmashedRear = true,
+    ModernCarSmashedRight = true, NormalCarBurntPolice = true, OffRoad = true, OffRoadBurnt = true,
+    OffRoadSmashedFront = true, OffRoadSmashedLeft = true, OffRoadSmashedRear = true,
+    OffRoadSmashedRight = true, PickupBurnt = true, PickupSpecialBurnt = true, PickUpTruck = true,
+    PickUpTruck_Camo = true, PickUpTruckJPLandscaping = true, PickUpTruckLightsAirport = true,
+    PickUpTruckLightsAirportSecurity = true, PickUpTruckLightsFire = true,
+    PickUpTruckLightsFossoil = true, PickUpTruckLightsRanger = true,
+    PickUpTruckLightsSmashedFront = true, PickUpTruckLightsSmashedLeft = true,
+    PickUpTruckLightsSmashedRear = true, PickUpTruckLightsSmashedRight = true,
+    PickUpTruckMccoy = true, PickUpTruckSmashedFront = true, PickUpTruckSmashedLeft = true,
+    PickUpTruckSmashedRear = true, PickUpTruckSmashedRight = true, PickUpVan = true,
+    PickUpVan_Camo = true, PickUpVanBrickingIt = true, PickUpVanBuilder = true,
+    PickUpVanBurnt = true, PickUpVanCallowayLandscaping = true, PickUpVanHeltonMetalWorking = true,
+    PickUpVanKimbleKonstruction = true, PickUpVanLightsBurnt = true,
+    PickUpVanLightsCarpenter = true, PickUpVanLightsFire = true, PickUpVanLightsFossoil = true,
+    PickUpVanLightsKentuckyLumber = true, PickUpVanLightsLouisvilleCounty = true,
+    PickUpVanLightsPolice = true, PickUpVanLightsRanger = true, PickUpVanLightsSmashedFront = true,
+    PickUpVanLightsSmashedLeft = true, PickUpVanLightsSmashedRear = true,
+    PickUpVanLightsSmashedRight = true, PickUpVanLightsStatePolice = true,
+    PickUpVanMarchRidgeConstruction = true, PickUpVanMccoy = true, PickUpVanMetalworker = true,
+    PickUpVanSmashedFront = true, PickUpVanSmashedLeft = true, PickUpVanSmashedRear = true,
+    PickUpVanSmashedRight = true, PickUpVanWeldingbyCamille = true, PickUpVanYingsWood = true,
+    RaceCar12 = true, RaceCar34 = true, RaceCar58 = true, RaceCarBurnt = true, SmallCar = true,
+    SmallCar02 = true, SmallCar02Burnt = true, SmallCarBurnt = true, SportsCar = true,
+    SportsCar_ez = true, SportsCarBurnt = true, StepVan = true, StepVan_Blacksmith = true,
+    StepVan_Butchers = true, StepVan_Cereal = true, StepVan_Citr8 = true,
+    StepVan_CompleteRepairShop = true, StepVan_Florist = true, StepVan_Genuine_Beer = true,
+    StepVan_Glass = true, StepVan_Heralds = true, StepVan_HuangsLaundry = true,
+    StepVan_Jorgensen = true, StepVan_LouisvilleMotorShop = true, StepVan_LouisvilleSWAT = true,
+    StepVan_MarineBites = true, StepVan_Masonry = true, StepVan_Mechanic = true,
+    StepVan_MobileLibrary = true, StepVan_Plonkies = true, StepVan_Propane = true,
+    StepVan_RandisPlants = true, StepVan_Scarlet = true, StepVan_SmartKut = true,
+    StepVan_SouthEasternHosp = true, StepVan_SouthEasternPaint = true, StepVan_USL = true,
+    StepVan_Zippee = true, StepVanAirportCatering = true, StepVanMail = true,
+    StepVanMailSmashedFront = true, StepVanMailSmashedLeft = true, StepVanMailSmashedRear = true,
+    StepVanMailSmashedRight = true, StepVanSmashedFront = true, StepVanSmashedLeft = true,
+    StepVanSmashedRear = true, StepVanSmashedRight = true, SUV = true, SUVBurnt = true,
+    SUVSmashedFront = true, SUVSmashedLeft = true, SUVSmashedRear = true, SUVSmashedRight = true,
+    TaxiBurnt = true, Trailer = true, Trailer_Horsebox = true, Trailer_Livestock = true,
+    TrailerAdvert = true, TrailerCover = true, Van = true, Van_Blacksmith = true,
+    Van_BugWipers = true, Van_Charlemange_Beer = true, Van_CraftSupplies = true, Van_Glass = true,
+    Van_HeritageTailors = true, Van_KnoxDisti = true, Van_Leather = true, Van_LectroMax = true,
+    Van_Locksmith = true, Van_Masonry = true, Van_MassGenFac = true, Van_Perfick_Potato = true,
+    Van_Transit = true, Van_VoltMojo = true, VanAmbulance = true, VanBeckmans = true,
+    VanBrewsterHarbin = true, VanBuilder = true, VanBurnt = true, VanCarpenter = true,
+    VanCoastToCoast = true, VanDeerValley = true, VanFossoil = true, VanGardener = true,
+    VanGardenGods = true, VanGreenes = true, VanJohnMcCoy = true, VanJonesFabrication = true,
+    VanKerrHomes = true, VanKnobCreekGas = true, VanKnoxCom = true, VanKorshunovs = true,
+    VanLouisvilleLandscaping = true, VanMail = true, VanMccoy = true, VanMechanic = true,
+    VanMeltingPointMetal = true, VanMetalheads = true, VanMetalworker = true, VanMicheles = true,
+    VanMobileMechanics = true, VanMooreMechanics = true, VanOldMill = true, VanOvoFarm = true,
+    VanPennSHam = true, VanPlattAuto = true, VanPluggedInElectrics = true, VanRadio = true,
+    VanRadio_3N = true, VanRadioBurnt = true, VanRiversideFabrication = true,
+    VanRosewoodworking = true, VanSchwabSheetMetal = true, VanSeats = true,
+    VanSeats_Creature = true, VanSeats_LadyDelighter = true, VanSeats_Mural = true,
+    VanSeats_Prison = true, VanSeats_Space = true, VanSeats_Trippy = true, VanSeats_Valkyrie = true,
+    VanSeatsAirportShuttle = true, VanSeatsBurnt = true, VanSpiffo = true, VanTreyBaines = true,
+    VanUncloggers = true, VanUtility = true, VanWPCarpentry = true,
 }
 
 function PaintVehicle.isBlockedCommercial(vehicle)
@@ -80,7 +153,10 @@ function PaintVehicle.isBlockedCommercial(vehicle)
             and SwapVehicleRegistry.Groups[fullName] then
         return true, name
     end
-    if blockedExact[name] then return true, name end
+    -- Anything not a vanilla Base vehicle: no paint.
+    if not (VANILLA_VEHICLES[name] and fullName == "Base." .. name) then
+        return true, name
+    end
     for _, keyword in ipairs(blockedKeywords) do
         if string.find(name, keyword, 1, true) then return true, name end
     end
