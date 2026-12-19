@@ -1,0 +1,2688 @@
+VERSION = 1,
+
+option CustomizableRecipes.CContainersEnabled
+{
+	type = boolean,
+	default = true,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CContainers_Enabled,
+}
+
+option CustomizableRecipes.CContainers
+{
+	type = enum,
+	numValues = 8,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CContainers,
+	valueTranslation = CustomizableRecipes_CContainers,
+}
+
+option CustomizableRecipes.CContainersDisableSizeClasses
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CContainersDisableSizeClasses,
+}
+
+option CustomizableRecipes.CContainersRecoverInstalledKits
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CContainersRecoverInstalledKits,
+}
+
+option CustomizableRecipes.CContainersAllowTierSkipping
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CContainersAllowTierSkipping,
+}
+
+option CustomizableContainers.ContainerOverrides
+{
+    type = string,
+    default = ,
+
+    page = CustomizableCharacteristics,
+    translation = CustomizableContainers_Overrides,
+}
+
+option CustomizableContainers.CapacityOverrides
+{
+	type = string,
+	default = ,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_Overrides_Capacity,
+}
+
+option CustomizableContainers.WeightReductionOverrides
+{
+	type = string,
+	default = ,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_Overrides_WeightReduction,
+}
+
+option CustomizableContainers.WeightOverrides
+{
+	type = string,
+	default = ,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_Overrides_Weight,
+}
+
+option CustomizableBackpacks.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBackpacks_WeightReduction,
+	valueTranslation = CustomizableBackpacks_WeightReduction,
+}
+
+option CustomizableBags.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBags_WeightReduction,
+	valueTranslation = CustomizableBags_WeightReduction,
+}
+
+option CustomizableChestRigs.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableChestRigs_WeightReduction,
+	valueTranslation = CustomizableChestRigs_WeightReduction,
+}
+
+option CustomizableFannyPacks.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableFannyPacks_WeightReduction,
+	valueTranslation = CustomizableFannyPacks_WeightReduction,
+}
+
+option CustomizableSatchels.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableSatchels_WeightReduction,
+	valueTranslation = CustomizableSatchels_WeightReduction,
+}
+
+option CustomizableContainers.WeightReduction
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_WeightReduction,
+	valueTranslation = CustomizableContainers_WeightReduction,
+}
+
+option CustomizableBackpacks.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBackpacks_Capacity,
+	valueTranslation = CustomizableBackpacks_Capacity,
+}
+
+option CustomizableBags.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBags_Capacity,
+	valueTranslation = CustomizableBags_Capacity,
+}
+
+option CustomizableChestRigs.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableChestRigs_Capacity,
+	valueTranslation = CustomizableChestRigs_Capacity,
+}
+
+option CustomizableFannyPacks.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableFannyPacks_Capacity,
+	valueTranslation = CustomizableFannyPacks_Capacity,
+}
+
+option CustomizableSatchels.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableSatchels_Capacity,
+	valueTranslation = CustomizableSatchels_Capacity,
+}
+
+option CustomizableContainers.Capacity
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_Capacity,
+	valueTranslation = CustomizableContainers_Capacity,
+}
+
+option CustomizableBackpacks.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBackpacks_Weight,
+	valueTranslation = CustomizableBackpacks_Weight,
+}
+
+option CustomizableBags.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableBags_Weight,
+	valueTranslation = CustomizableBags_Weight,
+}
+
+option CustomizableChestRigs.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableChestRigs_Weight,
+	valueTranslation = CustomizableChestRigs_Weight,
+}
+
+option CustomizableFannyPacks.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableFannyPacks_Weight,
+	valueTranslation = CustomizableFannyPacks_Weight,
+}
+
+option CustomizableSatchels.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableSatchels_Weight,
+	valueTranslation = CustomizableSatchels_Weight,
+}
+
+option CustomizableContainers.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_Weight,
+	valueTranslation = CustomizableContainers_Weight,
+}
+
+option CustomizableVehicles.Capacity
+{
+	type = enum,
+	numValues = 4,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableVehicles_Capacity,
+	valueTranslation = CustomizableVehicles_Capacity,
+}
+	
+option CustomizableVehicles.Weight
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+	
+	page = CustomizableCharacteristics,
+	translation = CustomizableVehicles_Weight,
+	valueTranslation = CustomizableVehicles_Weight,
+}
+
+option CustomizableBackpacks.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableBackpacks_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableBags.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableBags_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableChestRigs.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableChestRigs_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableFannyPacks.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableFannyPacks_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableSatchels.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableSatchels_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableContainers.RunSpeedModifier
+{
+	type = enum,
+	numValues = 5,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_RunSpeedModifier,
+	valueTranslation = CustomizableRunSpeedModifier,
+}
+
+option CustomizableContainers.MaxItemSize
+{
+	type = enum,
+	numValues = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableContainers_MaxItemSize,
+	valueTranslation = CustomizableContainers_MaxItemSize,
+}
+
+option CustomizablePickUp.Limit
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizablePickUp_Limit,
+}
+
+option CustomizableClothing.SatchelWearable
+{
+	type = enum,
+	numValues = 3,
+	default = 2,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_SatchelWearable,
+        valueTranslation = CustomizableClothing_SatchelWearable,
+}
+
+option CustomizableClothing.ChestRigWearable
+{
+	type = boolean,
+	default = true,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_ChestRigWearable,
+}
+
+option CustomizableClothing.ShoulderWearable
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_ShoulderWearable,
+}
+
+option CustomizableRecipes.CraftableFannyPack
+{
+	type = boolean,
+	default = true,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRecipes_CraftableFannyPack,
+}
+
+
+option CustomizableExercise.Exercise
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableExercise,
+}
+
+option CustomizableClothing.Durability
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_Durability,
+}
+
+option CustomizableClothing.Holes
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_Holes,
+}
+
+option CustomizableClothing.Blood
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_Blood,
+}
+
+option CustomizableClothing.Dirt
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_Dirt,
+}
+
+option CustomizableClothing.Wetness
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableClothing_Wetness,
+}
+
+option CustomizableRandomizer.RequireStatRoll
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRandomizer_RequireStatRoll,
+}
+
+option CustomizableRespawn.Respawnable
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics,
+	translation = CustomizableRespawn,
+}
+
+option CustomizableBackpacks.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Static_Enabled,
+}
+
+option CustomizableBackpacks.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced, 
+	translation = CustomizableBackpacks_WeightReduction_Static,
+}
+
+option CustomizableBags.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Static_Enabled,
+}
+
+option CustomizableBags.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Static,
+}
+
+option CustomizableChestRigs.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Static_Enabled,
+}
+
+option CustomizableChestRigs.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Static,
+}
+
+option CustomizableFannyPacks.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Static_Enabled,
+}
+
+option CustomizableFannyPacks.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Static,
+}
+
+option CustomizableSatchels.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Static_Enabled,
+}
+
+option CustomizableSatchels.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Static,
+}
+
+option CustomizableContainers.WeightReductionStaticEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Static_Enabled,
+}
+
+option CustomizableContainers.WeightReductionStatic
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Static,
+}
+
+option CustomizableBackpacks.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableBackpacks.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Static_Set,
+}
+
+option CustomizableBags.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableBags.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Static_Set,
+}
+
+option CustomizableChestRigs.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableChestRigs.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Static_Set,
+}
+
+option CustomizableFannyPacks.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableFannyPacks.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Static_Set,
+}
+
+option CustomizableSatchels.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableSatchels.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Static_Set,
+}
+
+option CustomizableContainers.CapacityStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Static_Set_Enabled,
+}
+
+option CustomizableContainers.CapacityStaticSet
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Static_Set,
+}
+
+option CustomizableBackpacks.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableBackpacks.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableBackpacks_Capacity_Modifier_Baseline,
+}
+
+option CustomizableBackpacks.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Static_Increase,
+}
+
+option CustomizableBags.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableBags.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableBags_Capacity_Modifier_Baseline,
+}
+
+option CustomizableBags.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Static_Increase,
+}
+
+option CustomizableChestRigs.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableChestRigs.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableChestRigs_Capacity_Modifier_Baseline,
+}
+
+option CustomizableChestRigs.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Static_Increase,
+}
+
+option CustomizableFannyPacks.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableFannyPacks.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableFannyPacks_Capacity_Modifier_Baseline,
+}
+
+option CustomizableFannyPacks.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Static_Increase,
+}
+
+option CustomizableSatchels.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableSatchels.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableSatchels_Capacity_Modifier_Baseline,
+}
+
+option CustomizableSatchels.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Static_Increase,
+}
+
+option CustomizableContainers.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableContainers.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableContainers_Capacity_Modifier_Baseline,
+}
+
+option CustomizableContainers.CapacityStaticIncrease
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Static_Increase,
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+option CustomizableBackpacks.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableBackpacks.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Percentage,
+}
+
+option CustomizableBags.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableBags.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Percentage,
+}
+
+option CustomizableChestRigs.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableChestRigs.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Percentage,
+}
+
+
+option CustomizableFannyPacks.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableFannyPacks.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Percentage,
+}
+
+
+option CustomizableSatchels.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableSatchels.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Percentage,
+}
+
+
+option CustomizableContainers.WeightReductionPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Percentage_Enabled,
+}
+
+option CustomizableContainers.WeightReductionPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Percentage,
+}
+
+
+option CustomizableBackpacks.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Percentage_Enabled,
+}
+
+option CustomizableBackpacks.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Percentage,
+}
+
+option CustomizableBags.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Percentage_Enabled,
+}
+
+option CustomizableBags.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Percentage,
+}
+
+option CustomizableChestRigs.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Percentage_Enabled,
+}
+
+option CustomizableChestRigs.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 500, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Percentage,
+}
+
+
+option CustomizableFannyPacks.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Percentage_Enabled,
+}
+
+option CustomizableFannyPacks.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 500, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Percentage,
+}
+
+
+option CustomizableSatchels.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Percentage_Enabled,
+}
+
+option CustomizableSatchels.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 500, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Percentage,
+}
+
+
+option CustomizableContainers.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Percentage_Enabled,
+}
+
+option CustomizableContainers.CapacityPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 500, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Percentage,
+}
+
+option CustomizableBackpacks.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Weight_Percentage_Enabled,
+}
+
+option CustomizableBackpacks.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Weight_Percentage,
+}
+
+option CustomizableBags.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Weight_Percentage_Enabled,
+}
+
+option CustomizableBags.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Weight_Percentage,
+}
+
+option CustomizableChestRigs.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Weight_Percentage_Enabled,
+}
+
+option CustomizableChestRigs.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Weight_Percentage,
+}
+
+
+option CustomizableFannyPacks.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Weight_Percentage_Enabled,
+}
+
+option CustomizableFannyPacks.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Weight_Percentage,
+}
+
+
+option CustomizableSatchels.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Weight_Percentage_Enabled,
+}
+
+option CustomizableSatchels.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Weight_Percentage,
+}
+
+
+option CustomizableContainers.WeightPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Weight_Percentage_Enabled,
+}
+
+option CustomizableContainers.WeightPercentage
+{
+	type = double, 
+	min = 0.01, 
+	max = 200, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Weight_Percentage,
+}
+
+option CustomizableBackpacks.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableBackpacks.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+
+	page = CustomizableCharacteristics_Advanced, 
+	translation = CustomizableBackpacks_WeightReduction_Randomized_Min,
+}
+
+option CustomizableBackpacks.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Randomized_Max,
+}
+
+option CustomizableBags.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableBags.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Randomized_Min,
+}
+
+option CustomizableBags.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Randomized_Max,
+}
+
+option CustomizableChestRigs.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableChestRigs.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Randomized_Min,
+}
+
+option CustomizableChestRigs.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Randomized_Max,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Randomized_Min,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Randomized_Max,
+}
+
+option CustomizableSatchels.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableSatchels.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Randomized_Min,
+}
+
+option CustomizableSatchels.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Randomized_Max,
+}
+
+option CustomizableContainers.WeightReductionRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Randomized_Enabled,
+}
+
+option CustomizableContainers.WeightReductionRandomizedMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Randomized_Min,
+}
+
+option CustomizableContainers.WeightReductionRandomizedMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Randomized_Max,
+}
+
+option CustomizableBackpacks.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Randomized_Enabled,
+}
+
+option CustomizableBackpacks.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Randomized_Min,
+}
+
+option CustomizableBackpacks.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Randomized_Max,
+}
+
+option CustomizableBags.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Randomized_Enabled,
+}
+
+option CustomizableBags.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Randomized_Min,
+}
+
+option CustomizableBags.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Randomized_Max,
+}
+
+option CustomizableChestRigs.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Randomized_Enabled,
+}
+
+option CustomizableChestRigs.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Randomized_Min,
+}
+
+option CustomizableChestRigs.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Randomized_Max,
+}
+
+option CustomizableFannyPacks.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Randomized_Enabled,
+}
+
+option CustomizableFannyPacks.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Randomized_Min,
+}
+
+option CustomizableFannyPacks.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Randomized_Max,
+}
+
+option CustomizableSatchels.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Randomized_Enabled,
+}
+
+option CustomizableSatchels.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Randomized_Min,
+}
+
+option CustomizableSatchels.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Randomized_Max,
+}
+
+option CustomizableContainers.CapacityRandomizedEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Randomized_Enabled,
+}
+
+option CustomizableContainers.CapacityRandomizedMin
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Randomized_Min,
+}
+
+option CustomizableContainers.CapacityRandomizedMax
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Randomized_Max,
+}
+
+option CustomizableBackpacks.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableBackpacks.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableBackpacks_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableBackpacks.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableBackpacks.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableBags.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableBags.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableBags_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableBags.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableBags.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableChestRigs.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableChestRigs.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableChestRigs_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableChestRigs.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableChestRigs.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableFannyPacks_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableFannyPacks.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableSatchels.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableSatchels.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableSatchels_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableSatchels.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableSatchels.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableContainers.WeightReductionRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Random_Increase_Enabled,
+}
+
+option CustomizableContainers.WeightReductionRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Modifier_Baseline,
+	valueTranslation = CustomizableContainers_WeightReduction_Modifier_Baseline,
+}
+
+option CustomizableContainers.WeightReductionRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Random_Increase_Min,
+}
+
+option CustomizableContainers.WeightReductionRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 100, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_WeightReduction_Random_Increase_Max,
+}
+
+option CustomizableBackpacks.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableBackpacks.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableBackpacks_Capacity_Modifier_Baseline,
+}
+
+option CustomizableBackpacks.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Random_Increase_Min,
+}
+
+option CustomizableBackpacks.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_Capacity_Random_Increase_Max,
+}
+
+option CustomizableBags.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableBags.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableBags_Capacity_Modifier_Baseline,
+}
+
+option CustomizableBags.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Random_Increase_Min,
+}
+
+option CustomizableBags.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_Capacity_Random_Increase_Max,
+}
+
+option CustomizableChestRigs.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableChestRigs.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableChestRigs_Capacity_Modifier_Baseline,
+}
+
+option CustomizableChestRigs.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Random_Increase_Min,
+}
+
+option CustomizableChestRigs.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_Capacity_Random_Increase_Max,
+}
+
+option CustomizableFannyPacks.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableFannyPacks.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableFannyPacks_Capacity_Modifier_Baseline,
+}
+
+option CustomizableFannyPacks.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Random_Increase_Min,
+}
+
+option CustomizableFannyPacks.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_Capacity_Random_Increase_Max,
+}
+
+option CustomizableSatchels.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableSatchels.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableSatchels_Capacity_Modifier_Baseline,
+}
+
+option CustomizableSatchels.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Random_Increase_Min,
+}
+
+option CustomizableSatchels.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_Capacity_Random_Increase_Max,
+}
+
+option CustomizableContainers.CapacityRandomIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Random_Increase_Enabled,
+}
+
+option CustomizableContainers.CapacityRandomIncreaseBaseline
+{
+	type = enum,
+	numValues = 3,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Modifier_Baseline,
+	valueTranslation = CustomizableContainers_Capacity_Modifier_Baseline,
+}
+
+option CustomizableContainers.CapacityRandomIncreaseMin
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 0,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Random_Increase_Min,
+}
+
+option CustomizableContainers.CapacityRandomIncreaseMax
+{
+	type = integer, 
+	min = 0, 
+	max = 10000, 
+	default = 1,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_Capacity_Random_Increase_Max,
+}
+
+option CustomizableVehicles.CapacityCustomValueEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_CustomValue_Enabled,
+}
+
+option CustomizableVehicles.CapacityCustomValue
+{
+	type = integer, 
+	min = 1, 
+	max = 10000, 
+	default = 300,
+	
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_CustomValue,
+}
+
+option CustomizableVehicles.CapacityStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Static_Increase_Enabled,
+}
+
+option CustomizableVehicles.CapacityStaticIncreaseBaseline
+{
+	type = enum,
+	numValues = 4,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Static_Increase_Baseline,
+	valueTranslation = CustomizableVehicles_Capacity_Static_Increase_Baseline,
+}
+
+option CustomizableVehicles.CapacityStaticIncrease
+{
+	type = integer,
+	min = 1,
+	max = 10000,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Static_Increase,
+}
+
+option CustomizableVehicles.CapacityPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Percentage_Enabled,
+}
+
+option CustomizableVehicles.CapacityPercentageBaseline
+{
+	type = enum,
+	numValues = 4,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Percentage_Baseline,
+	valueTranslation = CustomizableVehicles_Capacity_Percentage_Baseline,
+}
+
+option CustomizableVehicles.CapacityPercentage
+{
+	type = double,
+	min = 0.01,
+	max = 500,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableVehicles_Capacity_Percentage,
+}
+
+option CustomizableBackpacks.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableBackpacks.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableBags.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableBags.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableChestRigs.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableChestRigs.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableSatchels.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableSatchels.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableContainers.RunSpeedModifierStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Static_Set_Enabled,
+}
+
+option CustomizableContainers.RunSpeedModifierStaticSet
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Static_Set,
+}
+
+option CustomizableBackpacks.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableBackpacks.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Percentage,
+}
+
+option CustomizableBags.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableBags.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Percentage,
+}
+
+option CustomizableChestRigs.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableChestRigs.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Percentage,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Percentage,
+}
+
+option CustomizableSatchels.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableSatchels.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Percentage,
+}
+
+option CustomizableContainers.RunSpeedModifierPercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Percentage_Enabled,
+}
+
+option CustomizableContainers.RunSpeedModifierPercentage
+{
+	type = double,
+	min = 0,
+	max = 2,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Percentage,
+}
+
+option CustomizableBackpacks.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableBackpacks.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBackpacks_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableBags.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableBags.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableBags_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableChestRigs.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableChestRigs.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableChestRigs_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableFannyPacks.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableFannyPacks_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableSatchels.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableSatchels.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableSatchels_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableContainers.RunSpeedModifierStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Static_Increase_Enabled,
+}
+
+option CustomizableContainers.RunSpeedModifierStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 1,
+	default = 0.01,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_RunSpeedModifier_Static_Increase,
+}
+
+option CustomizableContainers.MaxItemSizeStaticSetEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Static_Set_Enabled,
+}
+
+option CustomizableContainers.MaxItemSizeStaticSet
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Static_Set,
+}
+
+option CustomizableContainers.MaxItemSizePercentageEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Percentage_Enabled,
+}
+
+option CustomizableContainers.MaxItemSizePercentage
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Percentage,
+}
+
+option CustomizableContainers.MaxItemSizeStaticIncreaseEnabled
+{
+	type = boolean,
+	default = false,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Static_Increase_Enabled,
+}
+
+option CustomizableContainers.MaxItemSizeStaticIncrease
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 1,
+
+	page = CustomizableCharacteristics_Advanced,
+	translation = CustomizableContainers_MaxItemSize_Static_Increase,
+}
+

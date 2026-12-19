@@ -1,0 +1,615 @@
+module Base
+{
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 1
+{
+	timedAction = Making,
+	time = 80,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier1,
+	SkillRequired = Woodwork:1,
+	xpAward = Woodwork:4,
+	inputs
+	{
+		item 1 tags[Hammer] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 8 [Base.Nails],
+		item 1 [Base.Woodglue],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit1,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 2
+{
+	timedAction = Making,
+	time = 100,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier2,
+	SkillRequired = Woodwork:2,
+	xpAward = Woodwork:6,
+	inputs
+	{
+		item 1 tags[Hammer] mode:keep flags[MayDegradeLight],
+		item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 8 [Base.Screws],
+		item 1 [Base.Hinge],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit2,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 3
+{
+	timedAction = Making,
+	time = 120,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier3,
+	SkillRequired = Woodwork:3,
+	xpAward = Woodwork:8,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep flags[MayDegradeLight],
+		item 1 tags[Saw] mode:keep flags[MayDegradeLight;IsNotDull],
+		item 2 [Base.Plank],
+		item 10 [Base.Screws],
+		item 1 [Base.Hinge],
+		item 1 [Base.Woodglue],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit3,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 4
+{
+	timedAction = Making,
+	time = 150,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier4,
+	SkillRequired = Woodwork:4,
+	xpAward = Woodwork:10,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep flags[MayDegrade],
+		item 1 tags[Saw] mode:keep flags[MayDegradeLight;IsNotDull],
+		item 1 [Base.MeasuringTape] mode:keep,
+		item 2 [Base.Plank],
+		item 12 [Base.Screws],
+		item 2 [Base.Hinge],
+		item 1 [Base.DuctTape],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit4,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 5
+{
+	timedAction = Making,
+	time = 180,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier5,
+	SkillRequired = Woodwork:6,
+	xpAward = Woodwork:12,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep flags[MayDegrade],
+		item 1 tags[Saw] mode:keep flags[MayDegradeLight;IsNotDull],
+		item 1 tags[Wrench] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 1 [Base.SmallSheetMetal],
+		item 2 [Base.Hinge],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit5,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 6
+{
+	timedAction = Making,
+	time = 210,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier6,
+	SkillRequired = Woodwork:8,
+	xpAward = Woodwork:15,
+	inputs
+	{
+		item 1 tags[Hammer] mode:keep flags[MayDegradeLight],
+		item 1 tags[Saw;MetalSaw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 1 [Base.MetalBar],
+		item 2 [Base.Hinge],
+		item 4 [Base.Screws],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit6,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 7
+{
+	timedAction = Making,
+	time = 240,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier7,
+	SkillRequired = Woodwork:9,
+	xpAward = Woodwork:18,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep flags[MayDegrade],
+		item 1 tags[Saw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeHeavy],
+		item 1 tags[File] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 1 [Base.SheetMetal],
+		item 2 [Base.Hinge],
+		item 2 [Base.NutsBolts],
+		item 1 [Base.FiberglassTape],
+		item 1 [Base.Woodglue],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit7,
+	}
+}
+
+craftRecipe Craft Carpentry Upgrade Kit Tier 8
+{
+	timedAction = Making,
+	time = 270,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier8,
+	SkillRequired = Woodwork:10,
+	xpAward = Woodwork:25,
+	inputs
+	{
+		item 1 tags[Hammer] mode:keep flags[MayDegradeLight],
+		item 1 tags[Screwdriver] mode:keep flags[MayDegrade],
+		item 1 tags[Saw;MetalSaw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeHeavy],
+		item 1 tags[Wrench] mode:keep flags[MayDegradeLight],
+		item 1 tags[File] mode:keep flags[MayDegradeLight],
+		item 2 [Base.Plank],
+		item 1 [Base.SheetMetal],
+		item 1 [Base.MetalBar],
+		item 2 [Base.Hinge],
+		item 4 [Base.NutsBolts],
+		item 1 [Base.FiberglassTape],
+		item 1 [Base.Epoxy],
+	}
+	outputs
+	{
+		item 1 CC.CarpentryUpgradeKit8,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 1
+{
+	timedAction = Welding_Surface,
+	time = 90,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier1,
+	SkillRequired = MetalWelding:1,
+	xpAward = MetalWelding:5,
+	inputs
+	{
+		item 2 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 2 [Base.ScrapMetal],
+		item 1 [Base.WeldingRods],
+		item 2 [Base.Screws],
+		item 1 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit1,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 2
+{
+	timedAction = Welding_Surface,
+	time = 110,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier2,
+	SkillRequired = MetalWelding:2,
+	xpAward = MetalWelding:8,
+	inputs
+	{
+		item 2 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[Wrench] mode:keep flags[MayDegradeLight],
+		item 2 [Base.ScrapMetal],
+		item 1 [Base.SmallSheetMetal],
+		item 2 [Base.WeldingRods],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit2,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 3
+{
+	timedAction = Welding_Surface,
+	time = 130,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier3,
+	SkillRequired = MetalWelding:3,
+	xpAward = MetalWelding:10,
+	inputs
+	{
+		item 3 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[MetalSaw] mode:keep flags[MayDegradeLight;IsNotDull],
+		item 2 [Base.SmallSheetMetal],
+		item 2 [Base.WeldingRods],
+		item 1 [Base.Hinge],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit3,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 4
+{
+	timedAction = Welding_Surface,
+	time = 160,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier4,
+	SkillRequired = MetalWelding:4,
+	xpAward = MetalWelding:12,
+	inputs
+	{
+		item 4 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[MetalSaw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 1 [Base.SheetMetal],
+		item 1 [Base.MetalPipe],
+		item 3 [Base.WeldingRods],
+		item 2 [Base.Hinge],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit4,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 5
+{
+	timedAction = Welding_Surface,
+	time = 190,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier5,
+	SkillRequired = MetalWelding:6,
+	xpAward = MetalWelding:15,
+	inputs
+	{
+		item 5 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeLight],
+		item 1 [Base.SheetMetal],
+		item 1 [Base.MetalBar],
+		item 3 [Base.WeldingRods],
+		item 2 [Base.Hinge],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit5,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 6
+{
+	timedAction = Welding_Surface,
+	time = 220,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier6,
+	SkillRequired = MetalWelding:8,
+	xpAward = MetalWelding:18,
+	inputs
+	{
+		item 6 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[Wrench] mode:keep flags[MayDegradeLight],
+		item 1 tags[File] mode:keep flags[MayDegradeLight],
+		item 2 [Base.SheetMetal],
+		item 1 [Base.MetalBar],
+		item 4 [Base.WeldingRods],
+		item 2 [Base.Hinge],
+		item 2 [Base.NutsBolts],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit6,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 7
+{
+	timedAction = Welding_Surface,
+	time = 250,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier7,
+	SkillRequired = MetalWelding:9,
+	xpAward = MetalWelding:22,
+	inputs
+	{
+		item 7 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[MetalSaw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeHeavy],
+		item 2 [Base.SheetMetal],
+		item 1 [Base.MetalPipe],
+		item 5 [Base.WeldingRods],
+		item 3 [Base.Hinge],
+		item 4 [Base.NutsBolts],
+		item 1 [Base.FiberglassTape],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit7,
+	}
+}
+
+craftRecipe Craft Metalworking Upgrade Kit Tier 8
+{
+	timedAction = Welding_Surface,
+	time = 280,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier8,
+	SkillRequired = MetalWelding:10,
+	xpAward = MetalWelding:28,
+	inputs
+	{
+		item 8 [Base.BlowTorch],
+		item 1 tags[WeldingMask] mode:keep flags[IsWorn],
+		item 1 tags[MetalSaw] mode:keep flags[MayDegradeHeavy;IsNotDull],
+		item 1 tags[DrillMetal] mode:keep flags[MayDegradeHeavy],
+		item 1 tags[File] mode:keep flags[MayDegradeLight],
+		item 2 [Base.SheetMetal],
+		item 1 [Base.MetalBar],
+		item 6 [Base.WeldingRods],
+		item 3 [Base.Hinge],
+		item 4 [Base.NutsBolts],
+		item 1 [Base.Epoxy],
+	}
+	outputs
+	{
+		item 1 CC.MetalworkingUpgradeKit8,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 1
+{
+	timedAction = MakingElectrical,
+	time = 70,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier1,
+	SkillRequired = Electricity:1,
+	xpAward = Electricity:4,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 2 [Base.ElectronicsScrap],
+		item 1 [Base.ElectricWire],
+		item 1 [Base.Battery],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit1,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 2
+{
+	timedAction = MakingElectrical,
+	time = 90,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier2,
+	SkillRequired = Electricity:2,
+	xpAward = Electricity:6,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 2 [Base.ElectronicsScrap],
+		item 1 [Base.ElectricWire],
+		item 1 [Base.Battery],
+		item 1 [Base.Glue],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit2,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 3
+{
+	timedAction = MakingElectrical,
+	time = 110,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier3,
+	SkillRequired = Electricity:3,
+	xpAward = Electricity:8,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 3 [Base.ElectronicsScrap],
+		item 2 [Base.ElectricWire],
+		item 1 [Base.Battery],
+		item 1 [Base.DuctTape],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit3,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 4
+{
+	timedAction = MakingElectrical,
+	time = 130,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier4,
+	SkillRequired = Electricity:4,
+	xpAward = Electricity:10,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 4 [Base.ElectronicsScrap],
+		item 2 [Base.ElectricWire],
+		item 2 [Base.Battery],
+		item 1 [Base.Wire],
+		item 1 tags[base:aluminum],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit4,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 5
+{
+	timedAction = MakingElectrical,
+	time = 150,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier5,
+	SkillRequired = Electricity:6,
+	xpAward = Electricity:12,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 5 [Base.ElectronicsScrap],
+		item 3 [Base.ElectricWire],
+		item 2 [Base.Battery],
+		item 1 [Base.Wire],
+		item 1 [Base.DuctTape],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit5,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 6
+{
+	timedAction = MakingElectrical,
+	time = 170,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier6,
+	SkillRequired = Electricity:8,
+	xpAward = Electricity:15,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 6 [Base.ElectronicsScrap],
+		item 3 [Base.ElectricWire],
+		item 2 [Base.Battery],
+		item 1 [Base.Wire],
+		item 1 [Base.Glue],
+		item 1 [Base.LightBulb],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit6,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 7
+{
+	timedAction = MakingElectrical,
+	time = 190,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier7,
+	SkillRequired = Electricity:9,
+	xpAward = Electricity:18,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 7 [Base.ElectronicsScrap],
+		item 4 [Base.ElectricWire],
+		item 2 [Base.Battery],
+		item 1 [Base.PowerBar],
+		item 1 [Base.DuctTape],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit7,
+	}
+}
+
+craftRecipe Craft Electrical Upgrade Kit Tier 8
+{
+	timedAction = MakingElectrical,
+	time = 210,
+	Tags = AnySurfaceCraft,
+	category = Containers,
+	ToolTip = Tooltip_CCUpgrade_Tier8,
+	SkillRequired = Electricity:10,
+	xpAward = Electricity:24,
+	inputs
+	{
+		item 1 tags[Screwdriver] mode:keep,
+		item 1 tags[Pliers] mode:keep flags[MayDegradeLight],
+		item 8 [Base.ElectronicsScrap],
+		item 4 [Base.ElectricWire],
+		item 2 [Base.Battery],
+		item 1 [Base.PowerBar],
+		item 1 [Base.Epoxy],
+	}
+	outputs
+	{
+		item 1 CC.ElectricalUpgradeKit8,
+	}
+}
+}

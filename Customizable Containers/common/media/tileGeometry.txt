@@ -1,0 +1,339 @@
+tileGeometry
+{
+	VERSION = 2,
+
+	tileset
+	{
+		name = containers,
+
+		/* containers_0 */
+		tile
+		{
+			xy = 0x0,
+
+			polygon
+			{
+				translate = 0x0x0,
+				rotate = 0x0x0,
+				plane = XY,
+				points = -5000x-5000 5000x-5000 5000x5000 -5000x5000,
+			}
+
+			box
+			{
+				translate = 67x0x0,
+				rotate = 0x0x0,
+				min = -3800x0x-3600,
+				max = 5100x8900x5100,
+			}
+
+			cylinder
+			{
+				translate = 0x12247x-14340,
+				rotate = 2700000x0x0,
+				radius1 = 5000,
+				radius2 = 5000,
+				height = 24495,
+			}
+		}
+
+		/* containers_1 */
+		tile
+		{
+			xy = 1x0,
+
+			box
+			{
+				translate = 438x-197x303,
+				rotate = 0x0x0,
+				min = -4500x0x-4275,
+				max = 4700x8300x4700,
+			}
+		}
+
+		/* containers_8 */
+		tile
+		{
+			xy = 0x1,
+
+			box
+			{
+				translate = 1350x0x0,
+				rotate = 0x0x0,
+				min = -5000x0x-3500,
+				max = 3800x8900x5000,
+			}
+		}
+	}
+
+	tileset
+	{
+		name = containers_02,
+
+		/* containers_02_0 */
+		tile
+		{
+			xy = 0x0,
+
+			box
+			{
+				translate = 0x-366x0,
+				rotate = 0x0x0,
+				min = -3800x0x-3800,
+				max = 5000x5600x5000,
+			}
+		}
+	}
+
+	tileset
+	{
+		name = containers_colored,
+
+		/* containers_colored_30 */
+		tile
+		{
+			xy = 6x3,
+
+			box
+			{
+				translate = 0x0x0,
+				rotate = 0x0x0,
+				min = -5000x0x-5000,
+				max = 5000x8000x5000,
+			}
+		}
+	}
+
+	tileset
+	{
+		name = containers_03,
+
+		/* containers_03_0 */
+		tile
+		{
+			xy = 0x0,
+
+			box
+			{
+				translate = -179x0x0,
+				rotate = 0x0x0,
+				min = -4200x0x-4000,
+				max = 5000x8100x4900,
+			}
+		}
+
+		/* containers_03_32 */
+		tile
+		{
+			xy = 0x4,
+
+			box
+			{
+				translate = 0x0x0,
+				rotate = 0x0x0,
+				min = -4000x0x-3800,
+				max = 5000x8100x5000,
+			}
+		}
+	}
+
+	tileset
+	{
+		name = containers_military,
+
+		/* containers_military_0 */
+		tile
+		{
+			xy = 0x0,
+
+			box
+			{
+				translate = 0x0x0,
+				rotate = 0x0x0,
+				min = -5000x0x-5000,
+				max = 4600x8000x4000,
+			}
+		}
+	}
+
+	tileset
+	{
+		name = containers_military_2,
+
+		/* containers_military_2_0 */
+		tile
+		{
+			xy = 0x0,
+
+			box
+			{
+				translate = 0x0x-2139,
+				rotate = 0x198x0,
+				min = -5000x0x-2285,
+				max = 5000x21000x2285,
+			}
+
+			box
+			{
+				translate = 0x0x-2139,
+				rotate = 0x198x0,
+				min = -5000x0x-2285,
+				max = 5000x21000x2285,
+			}
+		}
+
+		/* containers_military_2_1 */
+		tile
+		{
+			xy = 1x0,
+
+			box
+			{
+				translate = -2073x0x0,
+				rotate = 0x0x0,
+				min = -2425x0x-5000,
+				max = 2425x21000x5000,
+			}
+		}
+
+		/* containers_military_2_8 */
+		tile
+		{
+			xy = 0x1,
+
+			box
+			{
+				translate = 0x0x2600,
+				rotate = 0x0x0,
+				min = -5000x0x-2400,
+				max = 5000x21000x2400,
+			}
+		}
+
+		/* containers_military_2_9 */
+		tile
+		{
+			xy = 1x1,
+
+			box
+			{
+				translate = 2563x0x0,
+				rotate = 0x0x0,
+				min = -2437x0x-5000,
+				max = 2437x21000x5000,
+			}
+		}
+
+		/* containers_military_2_32 */
+		tile
+		{
+			xy = 0x4,
+
+			box
+			{
+				translate = 327x-154x-1985,
+				rotate = 0x0x0,
+				min = -5000x0x-2362,
+				max = 5000x13000x2362,
+			}
+		}
+
+		/* containers_military_2_33 */
+		tile
+		{
+			xy = 1x4,
+
+			box
+			{
+				translate = -1759x-256x0,
+				rotate = 0x0x0,
+				min = -2538x0x-5000,
+				max = 2538x13000x5000,
+			}
+		}
+
+		/* containers_military_2_34 */
+		tile
+		{
+			xy = 2x4,
+
+			box
+			{
+				translate = 0x-564x2450,
+				rotate = 0x0x0,
+				min = -5000x0x-2550,
+				max = 5000x13000x2550,
+			}
+		}
+
+		/* containers_military_2_35 */
+		tile
+		{
+			xy = 3x4,
+
+			box
+			{
+				translate = 2412x-513x0,
+				rotate = 0x0x0,
+				min = -2588x0x-5000,
+				max = 2588x13000x5000,
+			}
+		}
+
+		/* containers_military_2_64 */
+		tile
+		{
+			xy = 0x8,
+
+			box
+			{
+				translate = -50x0x-917,
+				rotate = 0x0x0,
+				min = -4171x0x-2626,
+				max = 4171x5000x2626,
+			}
+		}
+
+		/* containers_military_2_65 */
+		tile
+		{
+			xy = 1x8,
+
+			box
+			{
+				translate = -842x0x88,
+				rotate = 0x0x0,
+				min = -2626x0x-3857,
+				max = 2626x4801x3857,
+			}
+		}
+
+		/* containers_military_2_66 */
+		tile
+		{
+			xy = 2x8,
+
+			box
+			{
+				translate = 50x0x1671,
+				rotate = 0x0x0,
+				min = -4196x0x-2877,
+				max = 4196x4083x2877,
+			}
+		}
+
+		/* containers_military_2_67 */
+		tile
+		{
+			xy = 3x8,
+
+			box
+			{
+				translate = 1595x0x-138,
+				rotate = 0x0x0,
+				min = -2776x0x-4234,
+				max = 2776x4135x4234,
+			}
+		}
+	}
+}
