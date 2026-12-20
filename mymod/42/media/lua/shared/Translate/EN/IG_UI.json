@@ -6,5 +6,7 @@
         "IGUI_ItemCat_Currency": "Currency",
         "IGUI_EER_RebuildEngine": "Rebuild Engine",
         "IGUI_RefillBlowTorch_AlreadyFull": "This torch is already full.",
-        "IGUI_RefillBlowTorch_TankEmpty": "This propane tank is empty."
+        "IGUI_RefillBlowTorch_TankEmpty": "This propane tank is empty.",
+
+        "IGUI_ItemCat_Drug": "Drugs"
 }
