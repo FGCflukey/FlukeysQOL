@@ -132,7 +132,7 @@ VendorItems = {
     { id = "Base.Bullets38Box",         name = "Box of .38 Special Rounds",     price = 50 },
     { id = "Base.Bullets44Box",         name = "Box of .44 Magnum Rounds",      price = 50 },
     { id = "Base.Bullets45Box",         name = "Box of .45 Auto Rounds",        price = 50 },
-    { id = "Base.223Box",               name = "Box of .223 Rounds",            price = 50 },
+    { id = "Base.762Box",               name = "Box of 7.62x39mm Rounds",       price = 50 },
     { id = "Base.308Box",               name = "Box of .308 Rounds",            price = 50 },
     { id = "Base.3030Box",              name = "Box of .30-30 Rounds",          price = 50 },
     { id = "Base.556Box",               name = "Box of 5.56mm Rounds",          price = 50 },

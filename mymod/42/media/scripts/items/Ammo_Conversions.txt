@@ -1,6 +1,6 @@
 module Base
 {
-    /*** Loose ammo conversions ***/
+    /*** Loose ammo conversions (1 round = 1 round, any caliber) ***/
 
     craftRecipe ConvertTo9mms
     {
@@ -10,7 +10,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -26,7 +26,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -42,7 +42,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -58,7 +58,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -74,7 +74,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -90,7 +90,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -106,7 +106,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.Bullets357;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.Bullets357;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -122,7 +122,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.3030Bullets] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.3030Bullets;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -138,7 +138,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357] mode:destroy,
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.762Bullets] mode:destroy,
         }
         outputs
         {
@@ -146,7 +146,31 @@ module Base
         }
     }
 
+    craftRecipe ConvertTo762s
+    {
+        timedAction     = OpenAmmoBox,
+        Time            = 30,
+        category        = Ammunition,
+        Tags            = InHandCraft;CanBeDoneInDark,
+        inputs
+        {
+            item 1 [Base.Bullets9mm;Base.Bullets38;Base.Bullets44;Base.Bullets45;Base.308Bullets;Base.556Bullets;Base.ShotgunShells;Base.Bullets357;Base.3030Bullets] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Base.762Bullets,
+        }
+    }
+
     /*** Boxed ammo conversions ***/
+    /* Boxes only convert to boxes holding the SAME number of rounds, so no
+       rounds are gained or lost (a 20-round box must never become a 50-round
+       box). Shotgun shell boxes (25 rounds) have no same-size partner, so
+       there is no box recipe for them; convert loose shells instead.
+       Base.762Bullets / Base.762Box come from Vanilla Weapons Plus
+       (MarzVanillaGuns). */
+
+    /* 50-round boxes: 9mm, .38, .45, .357 */
 
     craftRecipe ConvertTo9mmBox
     {
@@ -156,7 +180,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
+            item 1 [Base.Bullets38Box;Base.Bullets45Box;Base.Bullets357Box],
         }
         outputs
         {
@@ -172,27 +196,11 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mmBox;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
+            item 1 [Base.Bullets9mmBox;Base.Bullets45Box;Base.Bullets357Box],
         }
         outputs
         {
             item 1 Base.Bullets38Box,
-        }
-    }
-
-    craftRecipe ConvertTo44Box
-    {
-        timedAction     = OpenAmmoBox,
-        Time            = 30,
-        category        = Ammunition,
-        Tags            = InHandCraft;CanBeDoneInDark,
-        inputs
-        {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
-        }
-        outputs
-        {
-            item 1 Base.Bullets44Box,
         }
     }
 
@@ -204,11 +212,45 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
+            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets357Box],
         }
         outputs
         {
             item 1 Base.Bullets45Box,
+        }
+    }
+
+    craftRecipe ConvertTo357Box
+    {
+        timedAction     = OpenAmmoBox,
+        Time            = 30,
+        category        = Ammunition,
+        Tags            = InHandCraft;CanBeDoneInDark,
+        inputs
+        {
+            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets45Box],
+        }
+        outputs
+        {
+            item 1 Base.Bullets357Box,
+        }
+    }
+
+    /* 20-round boxes: .44, .308, 5.56, .30-30, 7.62x39 */
+
+    craftRecipe ConvertTo44Box
+    {
+        timedAction     = OpenAmmoBox,
+        Time            = 30,
+        category        = Ammunition,
+        Tags            = InHandCraft;CanBeDoneInDark,
+        inputs
+        {
+            item 1 [Base.308Box;Base.556Box;Base.3030Box;Base.762Box],
+        }
+        outputs
+        {
+            item 1 Base.Bullets44Box,
         }
     }
 
@@ -220,7 +262,7 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
+            item 1 [Base.Bullets44Box;Base.556Box;Base.3030Box;Base.762Box],
         }
         outputs
         {
@@ -236,43 +278,11 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.ShotgunShellsBox;Base.Bullets357Box;Base.3030Box],
+            item 1 [Base.Bullets44Box;Base.308Box;Base.3030Box;Base.762Box],
         }
         outputs
         {
             item 1 Base.556Box,
-        }
-    }
-
-    craftRecipe ConvertToShotgunShellsBox
-    {
-        timedAction     = OpenAmmoBox,
-        Time            = 30,
-        category        = Ammunition,
-        Tags            = InHandCraft;CanBeDoneInDark,
-        inputs
-        {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.Bullets357Box;Base.3030Box],
-        }
-        outputs
-        {
-            item 1 Base.ShotgunShellsBox,
-        }
-    }
-
-    craftRecipe ConvertTo357Box
-    {
-        timedAction     = OpenAmmoBox,
-        Time            = 30,
-        category        = Ammunition,
-        Tags            = InHandCraft;CanBeDoneInDark,
-        inputs
-        {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.3030Box],
-        }
-        outputs
-        {
-            item 1 Base.Bullets357Box,
         }
     }
 
@@ -284,11 +294,27 @@ module Base
         Tags            = InHandCraft;CanBeDoneInDark,
         inputs
         {
-            item 1 [Base.Bullets9mmBox;Base.Bullets38Box;Base.Bullets44Box;Base.Bullets45Box;Base.308Box;Base.556Box;Base.ShotgunShellsBox;Base.Bullets357Box],
+            item 1 [Base.Bullets44Box;Base.308Box;Base.556Box;Base.762Box],
         }
         outputs
         {
             item 1 Base.3030Box,
+        }
+    }
+
+    craftRecipe ConvertTo762Box
+    {
+        timedAction     = OpenAmmoBox,
+        Time            = 30,
+        category        = Ammunition,
+        Tags            = InHandCraft;CanBeDoneInDark,
+        inputs
+        {
+            item 1 [Base.Bullets44Box;Base.308Box;Base.556Box;Base.3030Box],
+        }
+        outputs
+        {
+            item 1 Base.762Box,
         }
     }
 }

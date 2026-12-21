@@ -88,11 +88,12 @@
     "ConvertTo45Box": "Convert Box to .45",
     "ConvertTo308Box": "Convert Box to 7.62x51mm",
     "ConvertTo556Box": "Convert Box to 5.56mm",
-    "ConvertToShotgunShellsBox": "Convert Box to 12g",
     "ConvertTo357s": "Convert Ammo to .357",
     "ConvertTo357Box": "Convert Box to .357",
     "ConvertTo3030s": "Convert Ammo to .30-30",
     "ConvertTo3030Box": "Convert Box to .30-30",
+    "ConvertTo762s": "Convert Ammo to 7.62x39mm",
+    "ConvertTo762Box": "Convert Box to 7.62x39mm",
 
     "MakeFiberglassTape": "Make Fibre Glass Tape",
     "MakeWoodGlue": "Make Wood Glue",
