@@ -244,6 +244,44 @@ local function withDelta(r, mine, theirs, dec, higherIsBetter)
     return r
 end
 
+-- Attached weapon parts (scope, silencer, sling...). B42: getAllWeaponParts()
+-- returns a Java List of WeaponPart; WeaponPart:getPartType() is a plain
+-- string. Vanilla's types (Scope/Canon/Sling/Stock/RecoilPad) have vanilla
+-- Tooltip_weapon_<type> labels; mod types (Gunworks' Muzzle/Barrel/
+-- BayonetKnife) fall back to our UI_BTT_Part_<type>, then the raw type name.
+local PART_ORDER = { Scope = 1, Canon = 2, Muzzle = 3, Barrel = 4, BayonetKnife = 5, Stock = 6, RecoilPad = 7, Sling = 8 }
+
+local function partLabel(ptype)
+    local s = getText("Tooltip_weapon_" .. ptype)
+    if s and s ~= "Tooltip_weapon_" .. ptype then return s end
+    return T("UI_BTT_Part_" .. ptype, ptype)
+end
+
+local function attachmentRows(item)
+    local parts = call(item, "getAllWeaponParts")
+    if not parts then return nil end
+    local n = num(call(parts, "size")) or 0
+    local list = {}
+    for i = 0, n - 1 do
+        local part = parts:get(i)
+        if part then
+            local ptype = tostring(call(part, "getPartType") or "")
+            local name = call(part, "getDisplayName") or call(part, "getName") or ptype
+            table.insert(list, { type = ptype, name = name })
+        end
+    end
+    table.sort(list, function(a, b)
+        local oa, ob = PART_ORDER[a.type] or 99, PART_ORDER[b.type] or 99
+        if oa ~= ob then return oa < ob end
+        return a.type < b.type
+    end)
+    local rows = {}
+    for _, p in ipairs(list) do
+        addRow(rows, p.type ~= "" and partLabel(p.type) or T("UI_BTT_Part", "Part"), p.name)
+    end
+    return rows
+end
+
 local function buildWeapon(item, player, model)
     local ranged = call(item, "isRanged") == true
     table.insert(model.chips, ranged and T("UI_BTT_Chip_Firearm", "Firearm") or T("UI_BTT_Chip_Weapon", "Weapon"))
@@ -307,6 +345,7 @@ local function buildWeapon(item, player, model)
         end
     end
     addSection(model, section(ranged and T("UI_BTT_Sec_Firearm", "FIREARM") or T("UI_BTT_Sec_Combat", "COMBAT"), rows))
+    addSection(model, section(T("UI_BTT_Sec_Attachments", "ATTACHMENTS"), attachmentRows(item)))
 
     local state = {}
     -- B42 split weapons (separate head + handle): like vanilla, the main
