@@ -35,6 +35,8 @@
     "UI_BTT_Sec_Stats": "STATS",
     "UI_BTT_Sec_Inside": "INSIDE",
     "UI_BTT_Sec_Attachments": "ATTACHMENTS",
+    "UI_BTT_Sec_Attachment": "ATTACHMENT",
+    "UI_BTT_Sec_Fits": "FITS",
 
     "UI_BTT_Chip_Weapon": "Weapon",
     "UI_BTT_Chip_Firearm": "Firearm",
@@ -58,6 +60,9 @@
     "UI_BTT_Ammo": "Loaded",
     "UI_BTT_AmmoType": "Ammo",
     "UI_BTT_Magazine": "Magazine",
+    "UI_BTT_Chip_Attachment": "Attachment",
+    "UI_BTT_PartType": "Slot",
+    "UI_BTT_Yours": "yours",
     "UI_BTT_Part": "Part",
     "UI_BTT_Part_Muzzle": "Muzzle",
     "UI_BTT_Part_Barrel": "Barrel",

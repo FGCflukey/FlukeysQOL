@@ -282,6 +282,75 @@ local function attachmentRows(item)
     return rows
 end
 
+-- Gunworks (Workshop SWMG) bayonets use MountOn = Base.GenericFakeItem and
+-- keep their real gun list in Bayonet.BayonetMountableWeapons
+-- (weapon -> { bayonetType = true }). Loaded once; nil without Gunworks.
+local gwBayonet
+local function gunworksBayonet()
+    if gwBayonet == nil then
+        local ok, mod = pcall(require, "WeaponSystems/Utils/Bayonet")
+        gwBayonet = (ok and type(mod) == "table" and type(mod.BayonetMountableWeapons) == "table") and mod or false
+    end
+    return gwBayonet or nil
+end
+
+local MAX_FITS = 16
+
+-- Weapon attachment items (scopes, silencers, slings...): which guns they fit.
+local function buildWeaponPart(item, player, model)
+    table.insert(model.chips, T("UI_BTT_Chip_Attachment", "Attachment"))
+    local rows = {}
+    local ptype = call(item, "getPartType")
+    if ptype ~= nil and tostring(ptype) ~= "" then
+        addRow(rows, T("UI_BTT_PartType", "Slot"), partLabel(tostring(ptype)))
+    end
+    addSection(model, section(T("UI_BTT_Sec_Attachment", "ATTACHMENT"), rows))
+
+    -- Collect compatible gun types: vanilla MountOn list + Gunworks bayonet registry.
+    local types, seen = {}, {}
+    local function add(t)
+        t = tostring(t)
+        if t ~= "" and not seen[t] and t ~= "Base.GenericFakeItem" then
+            seen[t] = true
+            table.insert(types, t)
+        end
+    end
+    local mount = call(item, "getMountOn")
+    local n = mount and num(call(mount, "size")) or 0
+    for i = 0, n - 1 do add(mount:get(i)) end
+    local gb = gunworksBayonet()
+    if gb then
+        local me = item:getFullType()
+        for weaponType, bayonets in pairs(gb.BayonetMountableWeapons) do
+            if type(bayonets) == "table" and bayonets[me] then add(weaponType) end
+        end
+    end
+
+    if #types > 0 then
+        -- Guns the player is carrying go first, marked "yours".
+        local inv = player and call(player, "getInventory")
+        local entries = {}
+        for _, t in ipairs(types) do
+            local owned = inv and call(inv, "containsTypeRecurse", t) == true
+            table.insert(entries, { name = itemName(t) or t, owned = owned })
+        end
+        table.sort(entries, function(a, b)
+            if a.owned ~= b.owned then return a.owned end
+            return a.name < b.name
+        end)
+        local list = {}
+        for i, e in ipairs(entries) do
+            if i > MAX_FITS then break end
+            table.insert(list, { name = e.name, count = e.owned and T("UI_BTT_Yours", "yours") or "" })
+        end
+        if #entries > MAX_FITS then
+            table.insert(list, { name = T("UI_BTT_MoreItems", "+%1 more", #entries - MAX_FITS), count = "" })
+        end
+        table.insert(model.sections, { title = T("UI_BTT_Sec_Fits", "FITS"), list = list })
+    end
+    return model
+end
+
 local function buildWeapon(item, player, model)
     local ranged = call(item, "isRanged") == true
     table.insert(model.chips, ranged and T("UI_BTT_Chip_Firearm", "Firearm") or T("UI_BTT_Chip_Weapon", "Weapon"))
@@ -1138,6 +1207,7 @@ function BT.Data.build(item, player)
     if instanceof(item, "Literature") then return buildLiterature(item, player, model) end
     if fc then return buildFluid(item, player, model, fc) end
 
+    if instanceof(item, "WeaponPart") then return buildWeaponPart(item, player, model) end
     local maxAmmo = num(call(item, "getMaxAmmo"))
     if maxAmmo and maxAmmo > 0 then
         return buildMagazine(item, player, model, num(call(item, "getCurrentAmmoCount")) or 0, maxAmmo)
