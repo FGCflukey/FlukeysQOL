@@ -1207,11 +1207,14 @@ function BT.Data.build(item, player)
     if instanceof(item, "Literature") then return buildLiterature(item, player, model) end
     if fc then return buildFluid(item, player, model, fc) end
 
-    if instanceof(item, "WeaponPart") then return buildWeaponPart(item, player, model) end
+    -- Magazines before weapon parts: MarzVanillaGuns redefines every
+    -- magazine as ItemType = base:weaponpart (PartType = Clip) so it can
+    -- mount on guns, and the round count is what matters on those.
     local maxAmmo = num(call(item, "getMaxAmmo"))
     if maxAmmo and maxAmmo > 0 then
         return buildMagazine(item, player, model, num(call(item, "getCurrentAmmoCount")) or 0, maxAmmo)
     end
+    if instanceof(item, "WeaponPart") then return buildWeaponPart(item, player, model) end
     local mech = num(call(item, "getMechanicType"))
     if mech and mech > 0 then return buildVehiclePart(item, player, model, mech) end
 
