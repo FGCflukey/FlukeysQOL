@@ -38,14 +38,17 @@ end
 
 -----------------------------------------------------
 -- Does the pump's own square have power? Generator
--- coverage, or grid power indoors -- same check this
--- mod pack already uses elsewhere (see HomeHeat_Util).
--- Pumps sit outside, so in practice this means a nearby
--- generator, same as every other powered appliance mod.
+-- coverage, or the grid still being on. Pumps are
+-- always outside, so grid power must count outdoors:
+-- the old "grid power indoors only" check (borrowed from
+-- HomeHeat) reported "no power" at every pump while the
+-- grid was still on. Vanilla's own pump check does the
+-- same: ISVehicleMenu "Refuel from pump" uses
+-- haveElectricity() or hasGridPower().
 -----------------------------------------------------
 function RefillPropane.hasPower(square)
     if not square then return false end
-    return square:haveElectricity() or (square:hasGridPower() and not square:isOutside())
+    return square:haveElectricity() or square:hasGridPower()
 end
 
 function RefillPropane.isAdjacentToSquare(playerObj, targetSquare)
