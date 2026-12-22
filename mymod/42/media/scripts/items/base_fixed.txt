@@ -874,5 +874,10 @@ module Base
         WeaponSprite = LargeBone,
     }
 
+    item GrassTuft
+    {
+        Weight = 0.01,
+    }
+
 
 }
