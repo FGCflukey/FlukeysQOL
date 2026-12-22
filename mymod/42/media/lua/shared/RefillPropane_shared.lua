@@ -5,8 +5,11 @@ function RefillPropane.isPropanePumpObject(obj)
     local sprite = obj:getSprite()
     if not sprite then return false end
     local lower = string.lower(sprite:getName() or "")
+    -- pumpgas_01: the Pump Gas mod (Workshop 3859025857) swaps a pump to this
+    -- tileset while its nozzle is out of the holster; still the same pump.
     return string.find(lower, "shop_fossoil_01", 1, true) ~= nil
         or string.find(lower, "shop_gas2go_01", 1, true) ~= nil
+        or string.find(lower, "pumpgas_01", 1, true) ~= nil
 end
 
 function RefillPropane.getPropanePump(square)
