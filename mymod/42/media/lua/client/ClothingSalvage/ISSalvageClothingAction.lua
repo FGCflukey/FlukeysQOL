@@ -35,7 +35,11 @@ function ISSalvageClothingAction:start()
     self.item:setJobDelta(0.0)
     self.tool = ClothingSalvage.findTool(self.character:getInventory())
     self:setActionAnim("RipSheets")
-    self:setOverrideHandModels(self.tool, self.item)
+    -- Clothing has no hand model, so passing self.item left the off hand
+    -- empty. Vanilla's RipClothing timedAction props a burlap piece in the
+    -- off hand (prop2 = Base.BurlapPiece); do the same, as a static model
+    -- name like ISMultiStageBuild does.
+    self:setOverrideHandModels(self.tool, getItemStaticModel("Base.BurlapPiece") or "BurlapPiece")
     self.sound = self.character:playSound("ClothesRipping")
 end
 
