@@ -168,16 +168,21 @@ story += [tip("Returning player? Read this first.",
     "<b>You will no longer launch Project Zomboid from Steam.</b> To join my server you must start the game "
     "with the batch file from Step 2, every time. Steam's <b>Play</b> button won't load the override, so the "
     "server won't work properly for you if you use it.<br/><br/>"
-    f"To clean up your old setup, delete the old {path('CapacityLimitBypass.dll')} and "
-    f"{path('CapacityLimitBypass.jar')} from your game folder; the override below replaces them, and there is "
-    "no DLL anymore. Then <b>clear your Steam launch options</b>: in your Steam Library, right-click "
+    "Clean up your old setup before you install anything. <b>Close Project Zomboid first</b>, because Windows "
+    "won't let you change the files while the game is running.<br/>"
+    f"<b>1. Delete your old modpack.</b> Open {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')} and delete "
+    "<b>everything</b> in it, every folder and file, not just the old capacity bypass. Don't extract the new "
+    "modpack on top of the old one: old mod folders left behind will conflict with the new pack.<br/>"
+    f"<b>2. Delete the old bypass from your game folder:</b> {path('CapacityLimitBypass.dll')} and "
+    f"{path('CapacityLimitBypass.jar')}. The override below replaces them, and there is no DLL anymore.<br/>"
+    "<b>3. Clear your Steam launch options:</b> in your Steam Library, right-click "
     "<b>Project Zomboid</b> \u2192 <b>Properties</b> \u2192 <b>General</b>, and delete everything in the "
-    f"<b>Launch Options</b> box (the old {path('-agentpath:CapacityLimitBypass.dll')} line). "
-    "<b>Close Project Zomboid first</b>, because Windows won't let you change the files while the game is running."),
+    f"<b>Launch Options</b> box (the old {path('-agentpath:CapacityLimitBypass.dll')} line)."),
     Spacer(1, 8)]
 story += bullets([
-    f"Open the folder where you extracted my modpack: {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')}",
-    f"Open the <b>CapacityLimitOverride</b> folder. Inside you'll find two files: "
+    f"Extract the new modpack into {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')}. "
+    "Returning players: that folder must be empty first (see the box above).",
+    f"Open the <b>CapacityLimitOverride</b> folder in that mods folder. Inside you'll find two files: "
     f"{path('CapacityLimitOverride.jar')} (the override itself) and {path('ProjectZomboid64-Override.bat')} "
     "(the batch file that starts the game with the override loaded).",
     f"Copy <b>both</b> files into your Project Zomboid installation folder, the one that contains "
