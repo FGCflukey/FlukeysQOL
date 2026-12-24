@@ -180,6 +180,9 @@ List of current things this mod does...
 
 - Customizable Containers - upgraded storage keeps its upgraded capacity when you drive away and come
   back, instead of resetting to the default size
+- Vanilla Foods Expanded (and any mod with the same problem) - food cooked on a server no longer shows
+  its raw ID as its name (like "VFX.PattyLamb"); the proper name is put back, including on items that
+  already got the raw name
 
 ### Vanilla Fixes
 
