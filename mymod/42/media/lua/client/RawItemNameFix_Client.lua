@@ -17,7 +17,7 @@
 
 require "ISUI/ISInventoryPane"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[RawItemNameFix] " .. tostring(msg)) end end
 
 -- Full types already logged, so debug output shows each broken item type once.
