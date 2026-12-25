@@ -14,6 +14,9 @@
 -- Remove the mod (or this file) once New Music guards this itself. If New Music changes
 -- this file in an update, this copy hides that change, so re-check after New Music updates.
 
+local DEBUG = false -- NewMusicMPFix
+local function dbg(msg) if DEBUG then print("[NewMusicMPFix:Client] " .. tostring(msg)) end end
+
 local MusicZombieMaterializer = require "newmusic/zombies/MusicZombieMaterializer"
 local MusicZombieOutcome = require "newmusic/zombies/MusicZombieOutcome"
 local MusicZombieSettings = require "newmusic/zombies/MusicZombieSettings"
@@ -128,7 +131,7 @@ function MusicZombieRuntime.install(dependencies)
     -- NewMusicMPFix: multiplayer clients must not create zombie loot (see top of file).
     -- Nothing reads the return value except ServerBootstrap storing it, so nil is safe.
     if isClient() then
-        print("[NewMusicMPFix:Client] MusicZombieRuntime skipped on MP client (server owns zombie loot)")
+        dbg("MusicZombieRuntime skipped on MP client (server owns zombie loot)")
         return nil
     end
     if installed then return installed end

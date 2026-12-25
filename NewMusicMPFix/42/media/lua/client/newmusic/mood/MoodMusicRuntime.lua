@@ -21,7 +21,7 @@ local ClientOptions = require "newmusic/options/ClientOptions"
 local SandboxSettings = require "newmusic/config/SandboxSettings"
 require "NewMusicMPFix_Shared"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[NewMusicMPFix:Client] " .. tostring(msg)) end end
 
 local MoodMusicRuntime = {}

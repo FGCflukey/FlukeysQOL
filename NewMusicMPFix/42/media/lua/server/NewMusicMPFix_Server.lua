@@ -15,7 +15,7 @@ if isClient() then return end
 require "NewMusicMPFix_Shared"
 local SandboxSettings = require "newmusic/config/SandboxSettings"
 
-local DEBUG = true
+local DEBUG = false
 local function dbg(msg) if DEBUG then print("[NewMusicMPFix:Server] " .. tostring(msg)) end end
 
 -- username -> world age in in-game minutes at the last accepted application
