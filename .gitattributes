@@ -1,0 +1,2 @@
+# Batch files must keep Windows line endings or labels/goto can break
+*.bat text eol=crlf

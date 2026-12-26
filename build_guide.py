@@ -182,18 +182,20 @@ story += [tip("Returning player? Read this first.",
 story += bullets([
     f"Extract the new modpack into {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')}. "
     "Returning players: that folder must be empty first (see the box above).",
-    f"Open the <b>CapacityLimitOverride</b> folder in that mods folder. Inside you'll find two files: "
-    f"{path('CapacityLimitOverride.jar')} (the override itself) and {path('ProjectZomboid64-Override.bat')} "
-    "(the batch file that starts the game with the override loaded).",
-    f"Copy <b>both</b> files into your Project Zomboid installation folder, the one that contains "
-    f"{path('projectzomboid.jar')} and {path('ProjectZomboid64.exe')}. For most people that's:<br/>"
-    f"{path('C:\\Program Files (x86)\\Steam\\steamapps\\common\\ProjectZomboid')}<br/>"
-    f"If Windows says files with these names already exist, choose <b>Replace the files in the destination</b>.",
-    "Don't rename the files. The batch file looks for the override by this exact name.",
+    "<b>Close Project Zomboid</b> if it's running.",
+    f"Open the <b>CapacityLimitOverride</b> folder in that mods folder and double-click "
+    f"{path('Install CapacityLimitOverride.bat')}. When Windows asks for permission, choose <b>Yes</b>. "
+    "It needs this because the game is usually installed under Program Files.",
+    f"The installer finds your game folder and copies in {path('CapacityLimitOverride.jar')} (the override itself) "
+    f"and {path('ProjectZomboid64-Override.bat')} (the batch file that starts the game with the override loaded), "
+    "replacing any older copies. Wait for <b>Done!</b>, then press any key to close the window.",
+    "Don't rename or move any of the files in that folder. The installer needs them together, with these exact names.",
 ])
-story += [Spacer(1, 6), tip("Not sure where your installation folder is?",
-    "In your Steam Library, right-click <b>Project Zomboid</b> and choose <b>Manage</b> \u2192 "
-    "<b>Browse local files</b>. The folder that opens is the one you want.")]
+story += [Spacer(1, 6), tip("Installer couldn't find your game?",
+    f"Copy {path('CapacityLimitOverride.jar')} and {path('ProjectZomboid64-Override.bat')} into your installation "
+    "folder yourself. To find it, in your Steam Library, right-click <b>Project Zomboid</b> and choose <b>Manage</b> \u2192 "
+    "<b>Browse local files</b>. The folder that opens is the one you want, and it's also "
+    "where you'll find the batch file for Step 2.")]
 
 # Step 2
 s2 = step(2, "Start the game with the batch file")
@@ -214,12 +216,13 @@ story += [Spacer(1, 8), tip("Changing how much RAM the game can use",
     "The batch file lets the game start with 8 GB (<b>-Xms8192m</b>) and use up to 16 GB (<b>-Xmx16384m</b>). "
     "If your PC has less memory, right-click the batch file, choose <b>Edit</b> (or open it in Notepad), and "
     "change both values on <b>both</b> long <b>java.exe</b> lines, for example to <b>-Xms4g -Xmx8g</b>. "
-    "Save the file and start the game again.")]
+    "Save the file and start the game again. Running the installer again puts the original values back, "
+    "so you'd need to redo this change.")]
 
 story += [Spacer(1, 8), tip("Check that it worked",
     "On the main menu, near the game's version number, you should see <b>CLB Client: Loaded</b>. "
-    "If it says <b>Not Loaded</b>, make sure both files are in the installation folder with their exact "
-    "names, and that you started the game with the batch file, not Steam's Play button.")]
+    "If it says <b>Not Loaded</b>, run the installer from Step 1 again, and make sure "
+    "that you started the game with the batch file, not Steam's Play button.")]
 
 # Step 3
 s3 = step(3, "Subscribe to the required mods")
