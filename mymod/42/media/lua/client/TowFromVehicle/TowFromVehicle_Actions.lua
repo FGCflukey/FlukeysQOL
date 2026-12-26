@@ -11,7 +11,7 @@ require "TimedActions/ISBaseTimedAction"
 
 TowFromVehicle = TowFromVehicle or {}
 
-local DEBUG = false
+local DEBUG = true
 local function dbg(msg)
 	if DEBUG then print("[TowFromVehicle] " .. tostring(msg)) end
 end
@@ -24,6 +24,19 @@ local function seatedInStopped(character, vehicleA, vehicleB)
 	local seat = character:getVehicle()
 	if not seat or (seat ~= vehicleA and seat ~= vehicleB) then return false end
 	return seat:isStopped()
+end
+
+-- Once hitched, the connection itself can tug the cars: the game hooks up from 2 tiles
+-- away but its rope is 1.5 tiles long. That small pull must not cancel the hookup
+-- (it did, whenever the gap was over 1.5), so only really driving off does.
+local HITCHED_MAX_KMH = 5
+
+local function canKeepAttaching(action)
+	local a, b = action.vehicleA, action.vehicleB
+	if not action.sent then return seatedInStopped(action.character, a, b) end
+	local seat = action.character:getVehicle()
+	if not seat or (seat ~= a and seat ~= b) then return false end
+	return seat:getCurrentAbsoluteSpeedKmHour() < HITCHED_MAX_KMH
 end
 
 local function stopSound(action)
@@ -55,7 +68,7 @@ function TowFromVehicle.AttachAction:isValid()
 	if not a or not b or a:isRemovedFromWorld() or b:isRemovedFromWorld() then return false end
 	local towing = a:getVehicleTowing()
 	if towing ~= nil and towing ~= b then return false end
-	return seatedInStopped(self.character, a, b)
+	return canKeepAttaching(self)
 end
 
 function TowFromVehicle.AttachAction:waitToStart()
@@ -82,7 +95,7 @@ function TowFromVehicle.AttachAction:start()
 end
 
 function TowFromVehicle.AttachAction:update()
-	if not seatedInStopped(self.character, self.vehicleA, self.vehicleB) then
+	if not canKeepAttaching(self) then
 		self:forceStop()
 	end
 end
@@ -91,7 +104,9 @@ function TowFromVehicle.AttachAction:stop()
 	self.vehicleA:stopAttachingTrailer()
 	if self.sent then
 		sendClientCommand(self.character, "vehicle", "detachTrailer", { vehicle = self.vehicleA:getId() })
-		dbg("attach cancelled, hitch undone")
+		local seat = self.character:getVehicle()
+		dbg("attach cancelled, hitch undone, speed="
+			.. tostring(seat and seat:getCurrentAbsoluteSpeedKmHour()))
 	end
 	stopSound(self)
 	ISBaseTimedAction.stop(self)

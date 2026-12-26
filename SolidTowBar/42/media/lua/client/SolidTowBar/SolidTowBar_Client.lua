@@ -105,6 +105,18 @@ local function canConnect(ends)
     return f:x() * r:x() + f:z() * r:z() > 0.1
 end
 
+-- Is a player here still busy hooking this car up? The bar moves the cars a little, and
+-- Tow From Vehicle's attach action (driver's seat) cancels and unhooks if the car moves.
+local function isBeingHooked(a)
+    for i = 0, getNumActivePlayers() - 1 do
+        local player = getSpecificPlayer(i)
+        local queue = player and ISTimedActionQueue.getTimedActionQueue(player)
+        local action = queue and queue.queue and queue.queue[1]
+        if action and action.attachmentA and action.vehicleA == a then return true end
+    end
+    return false
+end
+
 local function connect(a, b, ends, length)
     local attachment = ends.rear:getScript():getAttachmentById(ends.rearAtt)
     if not attachment then return false end
@@ -194,6 +206,12 @@ local function checkTow(a, b, now)
     end
 
     if not reason then return end
+    if isBeingHooked(a) then
+        if not s.toldHooking then dbg("waiting for the attach action to finish") end
+        s.toldHooking = true
+        return
+    end
+    s.toldHooking = false
     if not canConnect(ends) then
         if not s.toldWait then dbg("tipped or too sharp an angle, waiting") end
         s.toldWait = true
