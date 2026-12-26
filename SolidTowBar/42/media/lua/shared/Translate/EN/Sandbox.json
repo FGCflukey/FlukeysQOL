@@ -1,0 +1,5 @@
+{
+    "Sandbox_SolidTowBar": "Solid Tow Bar",
+    "Sandbox_SolidTowBar_BarLength": "Tow bar length (tiles)",
+    "Sandbox_SolidTowBar_BarLength_tooltip": "Gap kept between the two bumpers when a car tows another car. Shorter bars let the cars touch in tight turns."
+}

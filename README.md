@@ -222,6 +222,10 @@ List of current things this mod does...
 - **Paint My W900** - repaint the W900 Semi-Truck and its trailers with vanilla paint cans and a paint brush,
   picking from every colour the W900 mod ships with. Truck uses 1 can, trailers 2, mixed colours need 1 can
   of each. Also removes rust. Needs the W900 Semi-Truck mod
+- **Solid Tow Bar** - a car towed by another car now follows like a trailer instead of hanging on an
+  invisible rope, so it no longer rolls into the back of you when you brake. Works for any non-trailer
+  vehicle, modded ones included, with nothing to craft. Cars towed by their rear bumper keep the normal
+  rope. Bar length is a sandbox option
 - **Trait Respec** - remove a trait you have and get its real point value back to spend on another
 - **Working Bandsaw** - use the vanilla Metal Bandsaw to cut logs into planks in bulk. Needs power
 

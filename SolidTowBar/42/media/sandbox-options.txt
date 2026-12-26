@@ -1,0 +1,7 @@
+VERSION = 1,
+
+option SolidTowBar.BarLength
+{
+    type = double, min = 0.5, max = 2.0, default = 1.0,
+    page = SolidTowBar, translation = SolidTowBar_BarLength,
+}

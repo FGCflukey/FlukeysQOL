@@ -1,0 +1,8 @@
+name=Solid Tow Bar
+description=Cars towed by another car now follow like a trailer instead of hanging on an invisible rope, so they no longer roll into the back of you when you brake. Works for any non-trailer vehicle, modded ones included, with nothing to craft or set up. Cars towed by their rear bumper keep the normal rope. Bar length is a sandbox option. Standalone, no dependencies.
+id=SolidTowBar
+author=justanothersteamclient
+modversion=1.0
+versionMax=42.23
+versionMin=42.19
+icon=LogoFGC.png
