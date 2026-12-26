@@ -5,7 +5,8 @@ title CapacityLimitOverride - install into Project Zomboid
 rem ===================================================================
 rem  Copies CapacityLimitOverride.jar and ProjectZomboid64-Override.bat
 rem  (sitting next to this file) into the Project Zomboid install folder,
-rem  replacing any existing copies.
+rem  replacing any existing copies. Memory settings (-Xms / -Xmx) that a
+rem  player changed in their existing launcher are carried over.
 rem ===================================================================
 
 set "JAR=CapacityLimitOverride.jar"
@@ -74,7 +75,7 @@ if "%FOUND%"=="0" (
 )
 
 rem --- The launcher must sit in the game's main folder -------------------
-call :copyTo "%LAUNCHERSRC%" "%PZ%\%LAUNCHER%"
+call :installLauncher
 
 echo.
 if "%FAILED%"=="1" goto :fail
@@ -92,6 +93,35 @@ rem  %1 = source file, %2 = destination file path
 set /a FOUND+=1
 echo Copying to "%~2"
 copy /y "%~1" "%~2" >nul
+if errorlevel 1 (
+    echo   [ERROR] Copy failed.
+    set "FAILED=1"
+) else (
+    echo   OK
+)
+exit /b
+
+:installLauncher
+rem  Writes the new launcher, keeping the memory settings from the old one.
+rem  Settings that would stop the game from starting (minimum above maximum)
+rem  are not kept.
+set "LAUNCHERDST=%PZ%\%LAUNCHER%"
+echo Copying to "%LAUNCHERDST%"
+powershell -NoProfile -Command ^
+ "$ErrorActionPreference = 'Stop'; try {" ^
+ "$new = [IO.File]::ReadAllText($env:LAUNCHERSRC); $out = $new; $dst = $env:LAUNCHERDST;" ^
+ "if (Test-Path -LiteralPath $dst) {" ^
+ "  $old = [IO.File]::ReadAllText($dst);" ^
+ "  $s = [regex]::Match($old, '-Xms(\d+[kmg])\b', 'IgnoreCase').Groups[1].Value;" ^
+ "  $x = [regex]::Match($old, '-Xmx(\d+[kmg])\b', 'IgnoreCase').Groups[1].Value;" ^
+ "  if ($s -and $x) {" ^
+ "    if ((($s + 'b') / 1) -le (($x + 'b') / 1)) {" ^
+ "      $out = $new -replace '-Xms\d+[kmg]\b', ('-Xms' + $s) -replace '-Xmx\d+[kmg]\b', ('-Xmx' + $x);" ^
+ "      if ($out -ne $new) { Write-Host ('  Kept your memory settings: -Xms' + $s + ' -Xmx' + $x) }" ^
+ "    } else { Write-Host '  Your old memory settings were not valid (-Xms was higher than -Xmx), so the defaults are used.' }" ^
+ "  }" ^
+ "}" ^
+ "[IO.File]::WriteAllText($dst, $out); exit 0 } catch { exit 1 }"
 if errorlevel 1 (
     echo   [ERROR] Copy failed.
     set "FAILED=1"

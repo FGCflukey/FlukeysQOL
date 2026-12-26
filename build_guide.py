@@ -216,8 +216,8 @@ story += [Spacer(1, 8), tip("Changing how much RAM the game can use",
     "The batch file lets the game start with 8 GB (<b>-Xms8192m</b>) and use up to 16 GB (<b>-Xmx16384m</b>). "
     "If your PC has less memory, right-click the batch file, choose <b>Edit</b> (or open it in Notepad), and "
     "change both values on <b>both</b> long <b>java.exe</b> lines, for example to <b>-Xms4g -Xmx8g</b>. "
-    "Save the file and start the game again. Running the installer again puts the original values back, "
-    "so you'd need to redo this change.")]
+    "Save the file and start the game again. If you ever run the installer again, "
+    "it keeps the values you set here.")]
 
 story += [Spacer(1, 8), tip("Check that it worked",
     "On the main menu, near the game's version number, you should see <b>CLB Client: Loaded</b>. "
