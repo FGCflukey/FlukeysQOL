@@ -1,5 +1,7 @@
 require "Items/Distributions"
 require "Items/ProceduralDistributions"
+require "Items/Distribution_BagsAndContainers"
+require "Vehicles/VehicleDistributions"
 
 ---------------------------------------------------------
 -- DEBUG TOGGLE
@@ -191,3 +193,76 @@ end
 for _, name in ipairs(sprayTargets) do
     safeInsert(name, qolSprayDistribTable)
 end
+
+---------------------------------------------------------
+-- Skill Books (additional_books.txt)
+--
+-- Weights are per volume, 1 to 5. The general spots use the
+-- same lists and weights as vanilla's BookLongBlade, the only
+-- melee weapon skill book the base game has. Themed spots use
+-- vanilla's usual specialist-shelf weights (10/8/6/4/2).
+---------------------------------------------------------
+
+local meleeBooks    = { "BookAxe", "BookBlunt", "BookSmallBlunt", "BookSmallBlade", "BookSpear" }
+local fitnessBooks  = { "BookSprinting", "BookNimble" }
+local stealthBooks  = { "BookSneaking", "BookLightfooted" }
+
+local allBooks = {}
+for _, group in ipairs({ meleeBooks, fitnessBooks, stealthBooks }) do
+    for _, book in ipairs(group) do
+        table.insert(allBooks, book)
+    end
+end
+
+local function insertBooks(target, label, books, weights)
+    if not target then
+        qolDebug("WARNING: Book loot list '" .. label .. "' does not exist!")
+        return
+    end
+
+    local added = 0
+    for _, book in ipairs(books) do
+        for volume, weight in ipairs(weights) do
+            table.insert(target, "Base." .. book .. volume)
+            table.insert(target, weight)
+            added = added + 1
+        end
+    end
+
+    qolDebug("Inserted into " .. label .. ": +" .. added .. " books")
+end
+
+local bookstoreWeights = { 1, 0.8, 0.6, 0.4, 0.2 }
+local crateWeights     = { 0.6, 0.4, 0.2, 0.1, 0.05 }
+local homeWeights      = { 0.005, 0.0025, 0.0001 }  -- homes only get volumes 1-3
+local themedWeights    = { 10, 8, 6, 4, 2 }
+
+local bookTargets = {
+    { list = "BookstoreBooks",           books = allBooks,     weights = bookstoreWeights },
+    { list = "CrateBooks",               books = allBooks,     weights = crateWeights },
+    { list = "PostOfficeBooks",          books = allBooks,     weights = crateWeights },
+    { list = "LivingRoomShelf",          books = allBooks,     weights = homeWeights },
+    { list = "LivingRoomShelfClassy",    books = allBooks,     weights = homeWeights },
+    { list = "LivingRoomShelfRedneck",   books = allBooks,     weights = homeWeights },
+    { list = "LivingRoomWardrobe",       books = allBooks,     weights = homeWeights },
+    { list = "RecRoomShelf",             books = allBooks,     weights = homeWeights },
+    { list = "ShelfGeneric",             books = allBooks,     weights = homeWeights },
+    { list = "SurvivalGear",             books = allBooks,     weights = { 2, 1, 0.5, 0.1, 0.01 } },
+    { list = "SafehouseBookShelf",       books = allBooks,     weights = { 1, 1, 1, 1, 0.5 } },
+    { list = "MedievalBooks",            books = meleeBooks,   weights = themedWeights },
+    { list = "BookstoreSports",          books = fitnessBooks, weights = themedWeights },
+    { list = "BookstoreMilitaryHistory", books = stealthBooks, weights = themedWeights },
+}
+
+for _, t in ipairs(bookTargets) do
+    local dist = ProceduralDistributions.list[t.list]
+    insertBooks(dist and dist.items, t.list, t.books, t.weights)
+end
+
+-- All survivor bags share this one table, so insert once. Half of
+-- vanilla's 8/8/8/8/4 so nine extra skills don't flood the bags.
+insertBooks(BagsAndContainers and BagsAndContainers.SurvivorItems, "SurvivorItems",
+    allBooks, { 4, 4, 4, 4, 2 })
+
+local libraryTruck = VehicleDistributions and VehicleDistributions.MobileLibraryTruckBed
+insertBooks(libraryTruck and libraryTruck.items, "MobileLibraryTruckBed", allBooks, bookstoreWeights)
