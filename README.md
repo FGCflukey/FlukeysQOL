@@ -8,7 +8,8 @@ the heater, etc.) are server-authoritative -- the server re-validates and applie
 itself rather than trusting the client, so this holds up correctly in multiplayer, not just solo.
 
 This mod pack is a bunch of QOL tweaks to the base game. This mod aims to fill in many gaps I feel are
-not in the game or implemented well or completely. Everything here is authored by me. I was inspired 
+not in the game or implemented well or completely. Everything here is authored by me, except the Capacity
+Limit Override (see [Server Tools & Setup](#server-tools--setup)). I was inspired 
 by many great mods, past and present. I wrote this with major help from AI to help me in lua. This is
 not cheaty mod. Everything you can do was made with some thought/experience behind it. 
 
@@ -25,7 +26,8 @@ List of current things this mod does...
 - Added Re-fuelling BlowTorch and Propane Tank at Gas Pumps -- requires power at the pump
 - Added "Chocolate Milk From Brown Cows", so brown (simmental) cows give chocolate milk
 - Lighter weights for everyday hauling stuff -- Logs, Planks, Firewood, Twigs, Nails, Screws, Hinges,
-  Doorknobs, Wallpaper rolls, Wrench, Pipe Wrench, Ratchet, Bolt Cutters and Animal Bones
+  Doorknobs, Wallpaper rolls, Wrench, Pipe Wrench, Ratchet, Bolt Cutters, Animal Bones
+  and Grass Tufts
 - Added Stop The Plant Rot - fully grown crops stay harvestable instead of rotting, forever or for a set
   number of in-game days (sandbox option). Watering and disease still matter.
 - Faster Tire Inflating - pumping up a tire is 3x faster, and your character crouches down and faces the
@@ -47,7 +49,7 @@ List of current things this mod does...
   else has claimed
 - Added Crafting Engine Parts, recipes for mechanic, welding and blacksmithing req.
 - Added Engine Rebuilding - bring an engine's quality back up to 100 using Spare Engine Parts (5x the
-  car's engine repair level) and a Wrench. Engine must be over 90% condition and you need the Mechanics
+  car's engine repair level) and a Wrench. Engine must be at least 90% condition and you need the Mechanics
   level that car requires
 - Added repair kits (Suspension, Brake, Muffler, Body, Gas Tank) to restore a worn car part's condition
   using a Blowtorch, Scrap Metal/Sheet Metal and the matching skill level, plus a Tire kit (screwdriver,
@@ -94,16 +96,19 @@ List of current things this mod does...
 
 - Added Lock picking for Doors & Vehicle Doors using a screwdriver (or multitool) & paperclip. Success
   based on Mechanics level. Picking any one vehicle door also unlocks the trunk. You have to be standing
-  at the door. Works from the right-click menu or the radial menu (V) at a house door or vehicle
+  at the door. Works from the right-click menu or the radial menu (V) at a house door or vehicle. You
+  can't pick a vehicle you're already carrying the key for
 - Added Security Gate cutting, rewards scrap. Think Gun Store security fence blocking the door. Welding 2 Req.
   You can't pick a door's lock while a security gate is still covering it -- cut the gate first
 
 ### Crafting & Recipes
 
-- Added extra skill books for Sprinting, Nimble, Sneaking  and Lightfooted, with their own boxed sets you
-  can pack/unpack just like vanilla's skill book sets
-- Added 10-pack boxing/unboxing for Engine Parts, Electronics Scrap, Electric Wire, Syringes, Test Tubes,
-  Hinges, Doorknobs, Nuts & Bolts and Fiberglass Tape, plus unpacking pre-boxed Alcohol Wipes
+- Added extra skill books (5 volumes each) for Running, Nimble, Sneaking and Lightfooted, plus the weapon
+  skills listed under Weapons. Each has its own boxed set you can pack/unpack just like vanilla's skill
+  book sets. Find them in bookstores, post offices, book crates, mobile library trucks, home shelves and
+  survivor bags, or buy the full sets at the Emergency Vendor
+- Added boxing/unboxing for Engine Parts, Electronics Scrap, Electric Wire, Syringes, Test Tubes, Hinges,
+  Doorknobs, Nuts & Bolts, Fiberglass Tape and Alcohol Wipes
 - Added 6-pack boxing/unboxing for all 9 colours of Light Bulb, matching vanilla's own box for the
   plain white ones
 - Added full metal-recycling chains - turn Unusable Metal, Scrap Metal, or Iron/Steel Scrap into Sheet
@@ -127,16 +132,18 @@ List of current things this mod does...
 
 ### Weapons
 
-- Added extra skill books for Axe, Blunt, Small Blunt, Small Blade, Spear,
+- Added extra skill books for Axe, Long Blunt, Short Blunt, Short Blade and Spear, with boxed sets too
 - Added Carbon Fibre Combat Axe and Long Reach Axe. Long Reach is weird, but works.
 - Added a Bastard Sword
-- Added Blade Repair - right-click a Bastard Sword, Carbon Fibre axe or any vanilla long blade (Katana,
-  Sword, Machete...) to Fully Restore it: condition and sharpness back to 100% and times-repaired reset.
+- Added Blade Repair - right-click a Bastard Sword, Carbon Fibre axe, Survivor Multitool or any vanilla long
+  blade (Katana, Sword, Machete...) to Fully Restore it: condition and sharpness back to 100% and times-repaired reset.
   Needs a Whetstone, 3 Scrap Metal, a Welding Torch and a Welder's Mask, plus level 8 in the weapon's
   skill, Maintenance and Welding. My own weapons can even be restored from fully broken
 - Added Bulk Weapon Magazine Reloading/Unloading. Right click your stack!
-- Added Ammo Conversions - break down loose or boxed rounds of one caliber and reload them into another,
-  covering all 9 vanilla calibers both ways
+- Added Ammo Conversions - turn loose rounds of any caliber into any other, one for one. Covers all 9
+  vanilla calibers plus 7.62x39mm (from the Vanilla Weapons Plus mod). Boxes convert too, but only into
+  boxes holding the same number of rounds: 9mm, .38, .45 and .357 (50 rounds), or .44, .308, 5.56, .30-30
+  and 7.62x39 (20 rounds). Shotgun shells convert loose only
 
 ### Economy & Trading
 
@@ -189,11 +196,13 @@ List of current things this mod does...
 - Fixed resuming a partly-read skill book -- no more getting stuck reading forever, missing the 100%
   bonus, or a doubled page sound
 - Fixed a vanilla crash when reloading magazines
+- Fixed clothing patches that seemed to do nothing in multiplayer -- fully restoring a hole on something
+  you're wearing now shows up right away
 
 ## Standalone Mods (same repo, separate mods)
 
 - **Better Tooltip** - a cleaner, more informative item tooltip: one compact card with the item's key
-  stats, condition/freshness bars, blood and dirt, comparison against your equipped weapon, what mod an
+  stats, condition/freshness bars, blood and dirt, weapon attachments, comparison against your equipped weapon, what mod an
   item comes from, and Shift for extra detail. Fluid bars show the liquid's real colour, bags and wallets
   show their contents as icons, and cooked dishes show their ingredients. Covers radios, TVs, VHS tapes
   and CDs, clocks and furniture too -- only animals still use the vanilla tooltip. Scalable and
@@ -226,17 +235,40 @@ List of current things this mod does...
   invisible rope, so it no longer rolls into the back of you when you brake. Works for any non-trailer
   vehicle, modded ones included, with nothing to craft. Cars towed by their rear bumper keep the normal
   rope. Bar length is a sandbox option
-- **Trait Respec** - remove a trait you have and get its real point value back to spend on another
-- **Working Bandsaw** - use the vanilla Metal Bandsaw to cut logs into planks in bulk. Needs power
+- **Trait Respec** - remove a trait you have and get its real point value back to spend on another.
+  Opens with F7 (you can change the key in Mod Options)
+- **Working Bandsaw** - use the vanilla Metal Bandsaw to cut logs into planks in bulk. Needs power. Pick
+  the saw up with a crowbar and place it anywhere, or buy one at the Emergency Vendor. Sandbox options for
+  speed, planks per log and how far away it looks for logs
+
+## Server Tools & Setup
+
+- **Capacity Limit Override** (`CapacityLimitOverride/`) - removes the game's built-in cap on container
+  capacity. It's a Java add-on, not a normal mod, so it has to be installed on the server and on every
+  player's PC. Players close the game, run `Install CapacityLimitOverride.bat`, then always start the game
+  with `ProjectZomboid64-Override.bat` instead of Steam's Play button. The installer finds the game folder
+  itself and keeps any memory settings you changed. The jar is dane's Capacity Limit Bypass, renamed --
+  not my work, all credit to them
+- **New Player Setup Guide** (`New Player Setup Guide.pdf`) - step-by-step setup for joining my server.
+  Generated by `build_guide.py`
+- **Server Manager** (`pzmanagement/`) - PowerShell script that runs the dedicated server: scheduled
+  restarts with countdown warnings, automatic relaunch after a crash, and welcome messages and tips over
+  RCON. Start it with `manage_server.cmd`; settings are at the top of `manage_server.ps1`
+- **Vehicle Part Scanner** (`tools/scan_vehicle_parts.py`) - lists parts from vehicle mods that the repair
+  kits don't cover yet
 
 ## Installation
 
-Make sure this is the last thing on your Mods= line. That's all.
+For Build 42.19 to 42.23 (Paint My W900 needs 42.20 or newer).
+
+Make sure the main pack (`mymod`) is the last thing on your Mods= line. That's all. The standalone mods are
+optional, each with its own mod ID, so only add the ones you want.
 
 
 # Disclaimer
 
-This mod and all of its code were authored by me, justanothersteamclient. 
+This mod and all of its code (apart from the Capacity Limit Override jar credited above) were authored by me,
+justanothersteamclient. 
 https://steamcommunity.com/id/justanothersteamclient. I am typically known as Starman and long time friends know
 me by Flukey. You are not welcome to take this mod or use anything in it without giving me credit. This work is 
 considered private and can only be used with my consent only. I would appreciate it if you reach out to me before 
