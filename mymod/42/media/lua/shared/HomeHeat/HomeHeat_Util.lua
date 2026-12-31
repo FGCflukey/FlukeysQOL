@@ -48,15 +48,19 @@ end
 
 -----------------------------------------------------
 -- WHICH TILES ARE HEATERS
--- Vanilla low wall vents (the game names them "Air Conditioner").
--- Each pair is the same vent facing east / south. They're ordinary
+-- Vanilla wall vents (the game names them "Air Conditioner").
+-- Each pair is the same vent facing east / south; to add another, the
+-- south sprite must be the one right after the east sprite. They're ordinary
 -- map moveables: take one off any wall with a hammer, place it in
 -- your safehouse and it can be used as a heater there.
 -----------------------------------------------------
 local VENT_PAIRS = {
-    { east = "rooftop_furniture_34", south = "rooftop_furniture_35" }, -- white slatted
-    { east = "rooftop_furniture_50", south = "rooftop_furniture_51" }, -- tan slatted
-    { east = "rooftop_furniture_54", south = "rooftop_furniture_55" }, -- brass patterned
+    { east = "rooftop_furniture_32", south = "rooftop_furniture_33" }, -- white slatted, high
+    { east = "rooftop_furniture_34", south = "rooftop_furniture_35" }, -- white slatted, low
+    { east = "rooftop_furniture_48", south = "rooftop_furniture_49" }, -- tan slatted, high
+    { east = "rooftop_furniture_50", south = "rooftop_furniture_51" }, -- tan slatted, low
+    { east = "rooftop_furniture_52", south = "rooftop_furniture_53" }, -- brass patterned, high
+    { east = "rooftop_furniture_54", south = "rooftop_furniture_55" }, -- brass patterned, low
 }
 
 local HEATER_SPRITES = {
@@ -114,8 +118,8 @@ end
 
 -----------------------------------------------------
 -- TRACKING HELPERS (client + server heat source registries)
--- The sprite is part of the key because one corner tile can hold two
--- vents, one per wall.
+-- The sprite is part of the key because one tile can hold several
+-- vents: high and low, and one per wall in a corner.
 -----------------------------------------------------
 function HomeHeat_Util.makeKey(isoObject)
     return isoObject:getX() .. "," .. isoObject:getY() .. "," .. isoObject:getZ()
