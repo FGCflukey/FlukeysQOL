@@ -33,7 +33,7 @@
     "UI_ServerRules_EditTimeLimit": "Seconds a player has to accept (0 = no limit, otherwise at least 30)",
     "UI_ServerRules_EditProtect": "Zombies ignore players while they read the rules on joining",
     "UI_ServerRules_EditBanner": "Banner picture (optional)",
-    "UI_ServerRules_EditBannerHint": "Path of a picture that every player has, such as media/textures/MyBanner.png from one of your server's mods. Leave empty for none.",
+    "UI_ServerRules_EditBannerHint": "Put ServerRules_Banner.png (up to 300 KB) in the server's Zomboid/Lua folder and players get it automatically. The box is only for a picture from a mod, such as media/textures/MyBanner.png.",
     "UI_ServerRules_EditExempt": "Players who skip the rules",
     "UI_ServerRules_EditExemptHint": "One Steam ID or username per line. A Steam ID is safer.",
     "UI_ServerRules_EditAskAgain": "Ask everyone to accept the rules again the next time they join",
@@ -43,5 +43,9 @@
     "UI_ServerRules_EditFailed": "The server couldn't save the files. Nothing you typed is lost, please try again.",
     "UI_ServerRules_EditNoPermission": "You need admin rights to change the rules.",
     "UI_ServerRules_EditTooLong": "The text is too long. Shorten the longest lines and save again.",
-    "UI_ServerRules_EditNoResponse": "No response from the server, please try Save again."
+    "UI_ServerRules_EditNoResponse": "No response from the server, please try Save again.",
+    "UI_ServerRules_BannerOk": "Picture found on the server. It will be used.",
+    "UI_ServerRules_BannerNone": "No picture on the server right now.",
+    "UI_ServerRules_BannerTooBig": "The picture on the server is larger than 300 KB, so it isn't used.",
+    "UI_ServerRules_BannerNotPng": "The picture on the server isn't a real PNG file, so it isn't used."
 }

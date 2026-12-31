@@ -124,7 +124,8 @@ You need a Welder's Mask for all torch jobs in the pack. Just carry one and it g
 - **Play Arcade Machines** - play arcade and pinball machines to relieve stress, unhappiness and boredom.
   Needs power
 - **Server Rules** - new players must accept your rules before they can play. Press F9 to see them again.
-  Admins write the rules, info page and settings right in the game: press F9, then Edit
+  Admins write the rules, info page and settings right in the game: press F9, then Edit.
+  Add your own banner picture too; example files are in `ServerRules/Examples/`
 - **Solid Tow Bar** - towed cars follow like a trailer instead of rolling into the back of you
 - **Trait Respec** - swap a trait you have for its point value and spend it on another. Press F7
 - **Working Bandsaw** - cut logs into planks in bulk with the vanilla Metal Bandsaw. Needs power

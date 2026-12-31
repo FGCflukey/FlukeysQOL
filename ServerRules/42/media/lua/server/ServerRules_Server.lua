@@ -222,6 +222,70 @@ local function loadInfo()
 end
 
 ---------------------------------------------------------
+-- Banner picture
+---------------------------------------------------------
+-- A ServerRules_Banner.png next to the override copies is sent to the players by the server, so
+-- nobody has to install it. Each player's game asks for it piece by piece the first time and
+-- keeps it (see ServerRules_Banner.lua). It wins over the config's "banner" path.
+local BANNER_NAME = "ServerRules_Banner.png"
+local BANNER_MAX  = 300 * 1024
+local BANNER_PART = 16000        -- bytes per message; a string can take twice that on the wire, limit 32767
+local PNG_START   = { 137, 80, 78, 71, 13, 10, 26, 10 }
+
+local bannerCache = nil          -- { size, file = { id, size, parts, w, h }, parts = { ... }, status }
+
+local function readBanner(input, size)
+    if size > BANNER_MAX then return { size = size, status = "toobig" } end
+    local parts, chars, head, sum = {}, {}, {}, 0
+    for i = 1, size do
+        local b = input:readUnsignedByte()
+        if i <= 24 then head[i] = b end
+        if i <= #PNG_START and b ~= PNG_START[i] then return { size = size, status = "notpng" } end
+        sum = (sum * 31 + b) % 16777213
+        chars[#chars + 1] = string.char(b)
+        if #chars == BANNER_PART or i == size then
+            parts[#parts + 1] = table.concat(chars)
+            chars = {}
+        end
+    end
+    if size < 24 then return { size = size, status = "notpng" } end
+    -- Width and height are always bytes 17-24 of a PNG
+    local w = ((head[17] * 256 + head[18]) * 256 + head[19]) * 256 + head[20]
+    local h = ((head[21] * 256 + head[22]) * 256 + head[23]) * 256 + head[24]
+    if w < 1 or h < 1 then return { size = size, status = "notpng" } end
+    local id = string.format("%d_%d", size, sum)
+    return { size = size, status = "ok", parts = parts, file = { id = id, size = size, parts = #parts, w = w, h = h } }
+end
+
+-- Checked on every use, but only read again when the file's size has changed
+local function loadBanner()
+    local storage = modStorage()
+    local ok, input = pcall(function()
+        if storage then return storage:dataInput(BANNER_NAME) end
+        return getFileInput(BANNER_NAME)
+    end)
+    if not ok or not input then
+        bannerCache = nil
+        return { status = "none" }
+    end
+    local read, result = pcall(function()
+        local size = input:available()
+        if bannerCache and bannerCache.size == size then return bannerCache end
+        return readBanner(input, size)
+    end)
+    pcall(function() input:close() end)
+    if not read then
+        print("[ServerRules] WARNING: could not read " .. BANNER_NAME .. ": " .. tostring(result))
+        return { status = "none" }
+    end
+    if result ~= bannerCache and result.status ~= "ok" then
+        print("[ServerRules] WARNING: " .. BANNER_NAME .. " not used, it must be a PNG of at most 300 KB (" .. result.status .. ")")
+    end
+    bannerCache = result
+    return result
+end
+
+---------------------------------------------------------
 -- Records
 ---------------------------------------------------------
 local function getData()
@@ -413,6 +477,7 @@ local function sendEditData(player, cfg)
         rules     = cfg.rules or {},
         exempt    = cfg.exemptList or {},
         info      = loadInfoLines(),
+        bannerStatus = loadBanner().status,
     })
 end
 
@@ -451,6 +516,7 @@ local function sendShow(player, cfg, previousVersion)
         previousVersion = previousVersion,
         title     = cfg.title,
         banner    = cfg.banner,
+        bannerFile = loadBanner().file,
         welcome   = cfg.welcome,
         rules     = cfg.rules,
         timeLimit = cfg.timeLimit,
@@ -510,6 +576,7 @@ Commands[ServerRules.CMD_VIEW] = function(player, args)
             version  = cfg.version,
             title    = cfg.title,
             banner   = cfg.banner,
+            bannerFile = loadBanner().file,
             welcome  = cfg.welcome,
             rules    = cfg.rules,
             readOnly = true,
@@ -524,6 +591,14 @@ end
 -- Info-News button (only shown in the read-only view)
 Commands[ServerRules.CMD_INFO] = function(player, args)
     sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_INFOSHOW, { sections = loadInfo() })
+end
+
+Commands[ServerRules.CMD_BANNER] = function(player, args)
+    local banner = loadBanner()
+    local part = tonumber(args and args.part)
+    if not banner.file or not part or args.id ~= banner.file.id or not banner.parts[part] then return end
+    sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_BANNERPART,
+        { id = banner.file.id, part = part, data = banner.parts[part] })
 end
 
 -- Edit button (admins only)

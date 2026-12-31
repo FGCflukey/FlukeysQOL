@@ -7,6 +7,7 @@
 
 require "ServerRules_Shared"
 require "ServerRules_Editor"
+require "ServerRules_Banner"
 require "ISUI/ISPanel"
 require "ISUI/ISRichTextPanel"
 require "ISUI/ISTickBox"
@@ -154,18 +155,24 @@ function ServerRules_Window:createChildren()
     local y = PAD
 
     -- Banner picture, scaled to the window width keeping its shape (drawn in prerender)
-    if self.data.banner and self.data.banner ~= "" then
-        local tex = getTexture(self.data.banner)
-        if tex and tex:getWidth() > 0 then
+    -- A picture sent by the server may still be on its way: its size is already known, so the
+    -- space is kept and it's drawn as soon as it arrives.
+    local file = self.data.bannerFile
+    if file or (self.data.banner and self.data.banner ~= "") then
+        local tex = nil
+        if not file then tex = getTexture(self.data.banner) end
+        local texW = file and file.w or (tex and tex:getWidth()) or 0
+        local texH = file and file.h or (tex and tex:getHeight()) or 0
+        if texW > 0 and texH > 0 then
             local w = innerW
-            local h = w * tex:getHeight() / tex:getWidth()
+            local h = w * texH / texW
             -- At most a quarter of the screen height, so the rules still fit on smaller screens
             local maxH = math.min(MAX_BANNER_HEIGHT, getCore():getScreenHeight() * 0.25)
             if h > maxH then
                 h = maxH
-                w = h * tex:getWidth() / tex:getHeight()
+                w = h * texW / texH
             end
-            self.banner = { tex = tex, x = (self.width - w) / 2, y = y, w = w, h = h }
+            self.banner = { tex = tex, file = file, x = (self.width - w) / 2, y = y, w = w, h = h }
             y = y + h + PAD
         else
             dbg("banner not found: " .. tostring(self.data.banner))
@@ -457,7 +464,8 @@ function ServerRules_Window:prerender()
     ISPanel.prerender(self)
     if self.banner then
         local b = self.banner
-        self:drawTextureScaled(b.tex, b.x, b.y, b.w, b.h, 1, 1, 1, 1)
+        if not b.tex then b.tex = ServerRules.getBannerTexture(b.file) end
+        if b.tex then self:drawTextureScaled(b.tex, b.x, b.y, b.w, b.h, 1, 1, 1, 1) end
     end
     local title = (self.data.title and self.data.title ~= "") and self.data.title or getText("UI_ServerRules_DefaultTitle")
     self:drawTextCentre(title, self.width / 2, self.titleY, 1, 1, 1, 1, UIFont.Large)
@@ -637,6 +645,8 @@ local function onServerCommand(module, command, args)
         if w and w.readOnly then
             showWindow(w.data, "info", (args and args.sections) or {})
         end
+    elseif command == ServerRules.CMD_BANNERPART then
+        ServerRules.onBannerPart(args or {})
     elseif command == ServerRules.CMD_EDITDATA then
         viewRequested = false
         ServerRules.openEditor(args or {})

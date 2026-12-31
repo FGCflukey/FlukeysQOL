@@ -13,7 +13,7 @@ require "ISUI/ISLabel"
 
 local PAD = 15
 local GAP = 6
-local MAX_WIDTH, MAX_HEIGHT = 860, 820
+local MAX_WIDTH, MAX_HEIGHT = 860, 820      -- at the normal font size, bigger with bigger fonts
 local MAX_BOX_LINES = 5000          -- on-screen lines a text box accepts (the default is 1)
 local SAVE_TIMEOUT_MS = 10000
 
@@ -21,6 +21,14 @@ local PAGES = {
     { id = "rules",    label = "UI_ServerRules_EditTabRules" },
     { id = "info",     label = "UI_ServerRules_EditTabInfo" },
     { id = "settings", label = "UI_ServerRules_EditTabSettings" },
+}
+
+-- What the server found when it looked for ServerRules_Banner.png
+local BANNER_STATUS = {
+    ok     = "UI_ServerRules_BannerOk",
+    none   = "UI_ServerRules_BannerNone",
+    toobig = "UI_ServerRules_BannerTooBig",
+    notpng = "UI_ServerRules_BannerNotPng",
 }
 
 local function fontH(font) return getTextManager():getFontHeight(font) end
@@ -176,6 +184,7 @@ function ServerRules_Editor:createChildren()
     self:addToPage("settings", protectTick)
     y = self:addHeading("settings", y, "UI_ServerRules_EditBanner")
     y = self:addHint("settings", y, "UI_ServerRules_EditBannerHint")
+    y = self:addHint("settings", y, BANNER_STATUS[d.bannerStatus] or BANNER_STATUS.none)
     y = self:addEntry("settings", y, "bannerEntry", d.banner)
     y = self:addHeading("settings", y, "UI_ServerRules_EditExempt")
     y = self:addHint("settings", y, "UI_ServerRules_EditExemptHint")
@@ -285,7 +294,8 @@ end
 
 function ServerRules_Editor:new(player, data)
     local sw, sh = getCore():getScreenWidth(), getCore():getScreenHeight()
-    local w, h = math.min(MAX_WIDTH, sw - 40), math.min(MAX_HEIGHT, sh - 20)
+    local scale = math.max(1, fontH(UIFont.Small) / 18)
+    local w, h = math.min(MAX_WIDTH * scale, sw - 40), math.min(MAX_HEIGHT * scale, sh - 20)
     local o = ISPanel:new((sw - w) / 2, (sh - h) / 2, w, h)
     setmetatable(o, self)
     self.__index = self

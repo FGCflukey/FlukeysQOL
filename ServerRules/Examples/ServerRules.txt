@@ -15,9 +15,8 @@
 version = 1.32
 title = Welcome to Starman's Server!
 
-# Picture shown at the top of the rules window. Leave blank for none.
-# Put the image in the mod's 42/media/textures/ folder (every player's copy of the mod needs it).
-banner = media/textures/ServerRules_Banner.png
+# The picture at the top is ServerRules_Banner.png, placed next to this file on the server.
+banner =
 
 # Seconds a new player has to accept before being disconnected. 0 = no limit.
 timeLimitSeconds = 300

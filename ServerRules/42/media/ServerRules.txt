@@ -16,7 +16,9 @@
 version = 1
 title =
 
-# Picture at the top of the rules window. Leave empty for none.
+# Picture at the top of the rules window: put a ServerRules_Banner.png (PNG, up to 300 KB) next
+# to your copy of this file and it's sent to players automatically. This line is only for using
+# a picture from a mod instead, such as media/textures/MyBanner.png.
 banner =
 
 # Seconds a new player has to accept before being disconnected. 0 = no limit.
