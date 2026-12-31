@@ -1,6 +1,6 @@
 module Base
 {
-    sound PAMGArcadianplay
+    sound ArcadeMachinePlay
     {
         category = Object,
         volume = 3.0,
@@ -8,21 +8,21 @@ module Base
 
         clip
         {
-            file = media/sound/PAMGArcadianplay.ogg,
+            file = media/sound/ArcadeMachinePlay.ogg,
             distanceMin = 1,
             distanceMax = 20,
             priority = 5,
         }
     }
 
-    sound PAMGArcadianend
+    sound ArcadeMachineEnd
     {
         category = Object,
         volume = 3.0,
 
         clip
         {
-            file = media/sound/PAMGArcadianend.ogg,
+            file = media/sound/ArcadeMachineEnd.ogg,
             distanceMin = 1,
             distanceMax = 20,
             priority = 5,

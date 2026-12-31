@@ -1,0 +1,33 @@
+module Base
+{
+
+    item HCToywagon
+    {
+        WeightReduction             = 100,
+        Weight                      = 6,
+        Type                        = Normal,
+        ItemType                    = Container,
+        Capacity                    = 100,
+        Icon                        = QOL_ToyWagon,
+        DisplayCategory             = Container,
+        StaticModel                 = QOL_ToyWagon,
+        WorldStaticModel            = QOL_ToyWagonFolded,
+        RequiresEquippedBothHands   = FALSE,
+        CanBeEquipped               = Secondary,
+    }
+
+    item HCHanddolly
+    {
+        WeightReduction             = 100,
+        Weight                      = 7,
+        Type                        = Normal,
+        ItemType                    = Container,
+        Capacity                    = 150,
+        Icon                        = QOL_HandDolly,
+        DisplayCategory             = Container,
+        StaticModel                 = QOL_HandDolly,
+        WorldStaticModel            = QOL_HandDolly,
+        RequiresEquippedBothHands   = FALSE,
+        CanBeEquipped               = Secondary,
+    }
+}

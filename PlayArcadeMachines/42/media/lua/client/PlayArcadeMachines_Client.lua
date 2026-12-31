@@ -40,8 +40,8 @@ end
 -- Per-machine sounds: a looping "playing" sound, plus a one-shot "end" sound
 -- on full completion. Pinball has a single loop and no end sound.
 local MACHINE_SOUNDS = {
-    ArcadeMachine1 = { play = "PAMGArcadianplay", finish = "PAMGArcadianend" },
-    ArcadeMachine2 = { play = "PAMGArcadianplay", finish = "PAMGArcadianend" },
+    ArcadeMachine1 = { play = "ArcadeMachinePlay", finish = "ArcadeMachineEnd" },
+    ArcadeMachine2 = { play = "ArcadeMachinePlay", finish = "ArcadeMachineEnd" },
     PinballMachine = { play = "PinballMachine", finish = nil },
 }
 
@@ -116,7 +116,7 @@ function PlayArcadeTimedAction:update()
     if self.object then
         self.character:faceThisObject(self.object)
     end
-    self:setActionAnim("PlayArcadian")
+    self:setActionAnim("PlayArcadeMachine")
 
     if not self.gameSound then
         local soundRadius = 20

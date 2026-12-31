@@ -1,0 +1,259 @@
+module Base
+{
+
+    item SpraycanWhite
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_White,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanWhite,
+        WorldStaticModel    = QOL_SpraycanWhite,
+    }
+
+    item SpraycanBlack
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Black,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanBlack,
+        WorldStaticModel    = QOL_SpraycanBlack,
+    }
+
+    item SpraycanGray
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Gray,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanGray,
+        WorldStaticModel    = QOL_SpraycanGray,
+    }
+
+    item SpraycanDarkGray
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_DarkGray,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanDarkGray,
+        WorldStaticModel    = QOL_SpraycanDarkGray,
+    }
+
+    item SpraycanRed
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Red,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanRed,
+        WorldStaticModel    = QOL_SpraycanRed,
+    }
+
+    item SpraycanBlue
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Blue,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanBlue,
+        WorldStaticModel    = QOL_SpraycanBlue,
+    }
+
+    item SpraycanGreen
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Green,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanGreen,
+        WorldStaticModel    = QOL_SpraycanGreen,
+    }
+
+    item SpraycanYellow
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Yellow,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanYellow,
+        WorldStaticModel    = QOL_SpraycanYellow,
+    }
+
+    item SpraycanOrange
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Orange,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanOrange,
+        WorldStaticModel    = QOL_SpraycanOrange,
+    }
+
+    item SpraycanPurple
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Purple,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPurple,
+        WorldStaticModel    = QOL_SpraycanPurple,
+    }
+
+    item SpraycanPastelBlue
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_PastelBlue,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPastelBlue,
+        WorldStaticModel    = QOL_SpraycanPastelBlue,
+    }
+
+    item SpraycanPastelPink
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_PastelPink,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPastelPink,
+        WorldStaticModel    = QOL_SpraycanPastelPink,
+    }
+
+    item SpraycanPastelGreen
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_PastelGreen,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPastelGreen,
+        WorldStaticModel    = QOL_SpraycanPastelGreen,
+    }
+
+    item SpraycanPastelYellow
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_PastelYellow,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPastelYellow,
+        WorldStaticModel    = QOL_SpraycanPastelYellow,
+    }
+
+    item SpraycanMauve
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Mauve,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanMauve,
+        WorldStaticModel    = QOL_SpraycanMauve,
+    }
+
+    item SpraycanBrown
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Brown,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanBrown,
+        WorldStaticModel    = QOL_SpraycanBrown,
+    }
+
+    item SpraycanTan
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Tan,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanTan,
+        WorldStaticModel    = QOL_SpraycanTan,
+    }
+
+    item SpraycanOlive
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Olive,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanOlive,
+        WorldStaticModel    = QOL_SpraycanOlive,
+    }
+
+    item SpraycanForestGreen
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_ForestGreen,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanForestGreen,
+        WorldStaticModel    = QOL_SpraycanForestGreen,
+    }
+
+    item SpraycanPink
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Pink,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanPink,
+        WorldStaticModel    = QOL_SpraycanPink,
+    }
+
+    item SpraycanCyan
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Cyan,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayPaintCan,
+        StaticModel         = QOL_SpraycanCyan,
+        WorldStaticModel    = QOL_SpraycanCyan,
+    }
+
+    item SpraycanVinylCoat
+    {
+        ItemType            = base:normal,
+        Icon                = QOL_Spraycan_Vinyl,
+        UseWhileEquipped    = false,
+        Weight              = 0.5,
+        Tooltip             = Tooltip_SprayVinylCan,
+        StaticModel         = QOL_SpraycanDarkGray,
+        WorldStaticModel    = QOL_SpraycanDarkGray,
+    }
+
+    item SandingBlock
+    {
+        ItemType            = base:normal,
+        DisplayCategory     = Tool,
+        Weight              = 1.0,
+        Icon                = SandingBlock,
+        Tooltip             = Tooltip_SandingBlock,
+        ConditionMax        = 10,
+        Tags                = base:showcondition,
+        StaticModel         = SandingBlock,
+        WorldStaticModel    = SandingBlock,
+    }
+
+}

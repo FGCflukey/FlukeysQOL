@@ -27,8 +27,8 @@ import os, re, sys, collections
 GAME = r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\scripts"
 WORKSHOP = r"C:\Program Files (x86)\Steam\steamapps\workshop\content\108600"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OURS = os.path.join(HERE, "..", "mymod", "42", "media", "scripts")
-PARTLIST = os.path.join(HERE, "..", "mymod", "42", "media", "lua", "shared", "CarPartRepair", "CarPartRepair_PartList.lua")
+OURS = os.path.join(HERE, "..", "FlukeysQOL", "42", "media", "scripts")
+PARTLIST = os.path.join(HERE, "..", "FlukeysQOL", "42", "media", "lua", "shared", "CarPartRepair", "CarPartRepair_PartList.lua")
 
 # Must match the keyword rules in CarPartRepair_Util.lua.
 KEYWORDS = {

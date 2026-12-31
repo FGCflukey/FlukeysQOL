@@ -123,7 +123,8 @@ You need a Welder's Mask for all torch jobs in the pack. Just carry one and it g
 - **Paint My W900** - repaint the W900 Semi-Truck (required) and its trailers with vanilla paint
 - **Play Arcade Machines** - play arcade and pinball machines to relieve stress, unhappiness and boredom.
   Needs power
-- **Server Rules** - new players must accept your rules before they can play. Press F9 to see them again
+- **Server Rules** - new players must accept your rules before they can play. Press F9 to see them again.
+  Admins write the rules, info page and settings right in the game: press F9, then Edit
 - **Solid Tow Bar** - towed cars follow like a trailer instead of rolling into the back of you
 - **Trait Respec** - swap a trait you have for its point value and spend it on another. Press F7
 - **Working Bandsaw** - cut logs into planks in bulk with the vanilla Metal Bandsaw. Needs power
@@ -141,15 +142,20 @@ You need a Welder's Mask for all torch jobs in the pack. Just carry one and it g
 
 For Build 42.19 to 42.23 (Paint My W900 needs 42.20 or newer).
 
-Make sure the main pack (`mymod`) is the last thing on your Mods= line. The standalone mods are optional, so
+Make sure the main pack (`FlukeysQOL`) is the last thing on your Mods= line. The standalone mods are optional, so
 only add the ones you want.
 
-# Disclaimer
+# Copyright
 
-This mod and all of its code (apart from dane's original Capacity Limit Bypass, credited above) were
-authored by me, justanothersteamclient. https://steamcommunity.com/id/justanothersteamclient. I am
-typically known as Starman and long time friends know me by Flukey. You are not welcome to take this mod
-or use anything in it without giving me credit. This work is considered private and can only be used with
-my consent only. I would appreciate it if you reach out to me before trying to use/take this. Please show
-respect towards the people who took the time/patience and testing to make this work. Don't be a fraud. I
-don't ask for money or donations. Just appreciate the respect and kudos. Peace.
+Copyright (c) 2026 justanothersteamclient (https://steamcommunity.com/id/justanothersteamclient). All rights
+reserved. I'm typically known as Starman, and long time friends know me by Flukey.
+
+- **You can** play with these mods and use them on your own server, public or private.
+- **You can't** re-upload, repack or redistribute any of it, whole or in part, on the Steam Workshop or
+  anywhere else, without my written consent. That covers the code, art, sounds and text.
+- **Want to use something in your own mod?** Ask me first, and give credit if I say yes.
+
+This doesn't cover dane's original Capacity Limit Bypass, which belongs to dane.
+
+I don't ask for money or donations. Please just respect the time, patience and testing that went into making
+this work. Peace.

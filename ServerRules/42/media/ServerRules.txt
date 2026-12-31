@@ -1,57 +1,34 @@
 # ===================================================================
-#  Server Rules config
+#  Server Rules config (the defaults that ship with the mod)
 # ===================================================================
-#  Lines starting with # are comments and are ignored.
+#  The easy way: join your server as an admin and press F9. The
+#  in-game editor saves everything on the server for you.
 #
-#  To edit the rules WITHOUT touching the mod, copy this file to the
-#  server's  Zomboid/Lua/ServerRules.txt  -- that copy wins if it exists.
-#  (Game 42.23+ also checks  Zomboid/mod_storage/serverrules/ServerRules.txt
-#  first; the Zomboid/Lua/ copy keeps working on both versions.)
+#  By hand: copy this file to the server's Zomboid/Lua/ServerRules.txt
+#  and edit the copy. On game 42.23+ the editor saves to
+#  Zomboid/mod_storage/serverrules/ instead, and that copy wins.
 #
-#  Bump "version" whenever you change the rules: every player is
-#  asked to accept again on their next join.
+#  Lines starting with # are comments and are ignored. Raise "version"
+#  to ask every player to accept the rules again on their next join.
+#  Players see nothing until there is at least one rule.
 # ===================================================================
 
-version = 1.32
-title = Welcome to Starman's Server!
+version = 1
+title =
 
-# Picture shown at the top of the rules window. Leave blank for none.
-# Put the image in the mod's 42/media/textures/ folder (every player's copy of the mod needs it).
-banner = media/textures/ServerRules_Banner.png
+# Picture at the top of the rules window. Leave empty for none.
+banner =
 
 # Seconds a new player has to accept before being disconnected. 0 = no limit.
 timeLimitSeconds = 300
 
-# true = zombies can't see the player and drop them as a target while the rules window is open.
-# Other players can still see them.
+# true = zombies ignore the player while the rules window is open on joining.
 protectWhileReading = true
 
 [exempt]
-# Players who skip the rules window entirely (e.g. someone who can't use it because of a
-# large font / eyesight). One per line: their Steam ID (the long number) or their username.
-# Steam ID is safer: a username can be re-used by someone else on a fresh character.
-# Edits apply the next time that player joins, no restart needed.
+# Players who skip the rules window. One Steam ID or username per line.
 
 [welcome]
-Thanks for joining! This is a small private server for friends, so please take a minute to read the rules below.
 
 [rules]
-# One rule per line. A leading "-" is optional.
-- Be respectful to other players. No harassment, hate speech or slurs.
-- Cursing is fine in moderation, just don't overdo it in chat.
-- No cheating, exploiting bugs or using hacked clients.
-- If you find a bug or exploit, report it to an admin instead of using it.
-- No alt accounts, and don't share your account with anyone.
-- Don't grief, steal from or disturb other players' bases.
-- Don't lockpick, hotwire or take other players' vehicles, or pick the locks on their bases.
-- Don't spam chat or advertise other servers.
-- Don't claim POIs or build or block roads in a way that prevents other players from using them.
-- Don't destroy loot crates as they don't spawn back and are a valuable resource for other players.
-- Don't leave vehicles, junk or trash blocking shared areas.
-- If you have a problem, take it to Discord or an admin, not in-game chat.
-- Don't ask for admin powers or special treatment.
-- Any location deemed to break rules will be reset by admin, so your efforts will be lost. Ask an admin if you're unsure about a location.
-- We welcome suggestions for mods and rules, but don't demand them or complain if we don't use them.
-- My modpack is designed for my server, it's not free to distribute or use on other servers. Please don't ask for it or share it.
-- People who keep breaking the rules will be warned, then kicked, and eventually banned. Admins have the final say on all matters.
-- Have fun, don't be afraid to ask an admin or others if you're unsure about anything.
+# One rule per line.

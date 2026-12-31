@@ -6,6 +6,7 @@
 -- "Exit" button does (getCore():quit()).
 
 require "ServerRules_Shared"
+require "ServerRules_Editor"
 require "ISUI/ISPanel"
 require "ISUI/ISRichTextPanel"
 require "ISUI/ISTickBox"
@@ -32,6 +33,13 @@ local function buttonW(text)
 end
 local LEAVE_DELAY_MS = 1500        -- give the Decline log message time to reach the server
 local ACCEPT_TIMEOUT_MS = 10000    -- server should answer Accept well within this
+
+-- Rules and info text is shown through ISRichTextPanel, which treats <...> as a formatting command
+local function escapeRichText(t)
+    t = t:gsub("<", "&lt;")
+    t = t:gsub(">", "&gt;")
+    return t
+end
 
 local function nowMs() return getTimestampMs() end
 
@@ -276,7 +284,7 @@ function ServerRules_Window:createChildren()
         text.autosetheight = true
         text.marginTop = 2
         text.blockMouseWheel = true   -- let the wheel scroll the rules box, not this one line
-        text.text = tostring(i) .. ". " .. ruleText
+        text.text = tostring(i) .. ". " .. escapeRichText(ruleText)
         box:addChild(text)
         text:paginate()
 
@@ -298,12 +306,15 @@ function ServerRules_Window:createChildren()
         y = y + hintH
     end
 
-    -- Read-only view: Info-News (if the server has an info file) + Close, and done
+    -- Read-only view: Edit (admins), Info-News (if the server has an info file) + Close, and done
     if self.readOnly then
         y = y + PAD
         local buttons = {}
         if self.data.hasInfo then
             table.insert(buttons, { "UI_ServerRules_InfoNews", ServerRules_Window.onInfoNews, "infoButton" })
+        end
+        if self.data.canEdit then
+            table.insert(buttons, { "UI_ServerRules_Edit", ServerRules_Window.onEdit, "editButton" })
         end
         table.insert(buttons, { "UI_ServerRules_Close", ServerRules_Window.close, "closeButton" })
         y = self:addButtonRow(y, buttons)
@@ -380,7 +391,7 @@ local function buildInfoText(sections)
     for i, s in ipairs(sections or {}) do
         if i > 1 then table.insert(parts, " <BR> ") end
         if s.title and s.title ~= "" then
-            table.insert(parts, (s.alert and INFO_ALERT or INFO_HEADING) .. s.title .. " <LINE> ")
+            table.insert(parts, (s.alert and INFO_ALERT or INFO_HEADING) .. escapeRichText(s.title) .. " <LINE> ")
         end
         table.insert(parts, INFO_BODY)
         for _, line in ipairs(s.lines or {}) do
@@ -388,9 +399,9 @@ local function buildInfoText(sections)
                 table.insert(parts, " <LINE> ")
             elseif line:sub(1, 1) == ">" then
                 local text = line:sub(2):gsub("^%s+", "")
-                table.insert(parts, INFO_HIGHLIGHT .. text .. " <LINE> " .. INFO_BODY)
+                table.insert(parts, INFO_HIGHLIGHT .. escapeRichText(text) .. " <LINE> " .. INFO_BODY)
             else
-                table.insert(parts, line .. " <LINE> ")
+                table.insert(parts, escapeRichText(line) .. " <LINE> ")
             end
         end
     end
@@ -431,6 +442,11 @@ end
 function ServerRules_Window:onInfoNews()
     if self.infoButton then self.infoButton:setEnable(false) end   -- until the server answers
     sendClientCommand(self.player, ServerRules.MODULE, ServerRules.CMD_INFO, {})
+end
+
+function ServerRules_Window:onEdit()
+    self.editButton:setEnable(false)   -- until the server answers with the text to edit
+    sendClientCommand(self.player, ServerRules.MODULE, ServerRules.CMD_EDIT, {})
 end
 
 function ServerRules_Window:onBackToRules()
@@ -621,12 +637,19 @@ local function onServerCommand(module, command, args)
         if w and w.readOnly then
             showWindow(w.data, "info", (args and args.sections) or {})
         end
+    elseif command == ServerRules.CMD_EDITDATA then
+        viewRequested = false
+        ServerRules.openEditor(args or {})
+    elseif command == ServerRules.CMD_SAVED then
+        if ServerRules.editor then ServerRules.editor:onSaved(args or {}) end
     elseif command == ServerRules.CMD_SHOW then
         viewRequested = false
         showWindow(args or {})
     elseif command == ServerRules.CMD_RECORDED or command == ServerRules.CMD_ACCEPTED or command == ServerRules.CMD_NONE then
         if command == ServerRules.CMD_NONE and viewRequested and getPlayer() then
             getPlayer():Say(getText("UI_ServerRules_NoRules"))
+        elseif command == ServerRules.CMD_NONE and args and args.canSetup and getPlayer() then
+            HaloTextHelper.addGoodText(getPlayer(), getText("UI_ServerRules_SetupHint", ServerRules.viewKeyName()))
         end
         viewRequested = false
         if ServerRules.window then ServerRules.window:close() end
@@ -644,9 +667,13 @@ Events.OnServerCommand.Add(onServerCommand)
 local modOptions = PZAPI.ModOptions:create("ServerRules", "UI_ServerRules_ModOptionsTitle")
 local viewKey = modOptions:addKeyBind("ViewRules", "UI_ServerRules_ViewKeybind", Keyboard.KEY_F9)
 
+function ServerRules.viewKeyName() return getKeyName(viewKey:getValue()) end
+
 local function onKeyStartPressed(key)
     if key ~= viewKey:getValue() then return end
     if not isClient() or not getPlayer() then return end
+
+    if ServerRules.editor then return end   -- typing; closed with its own buttons
 
     local w = ServerRules.window
     if w then

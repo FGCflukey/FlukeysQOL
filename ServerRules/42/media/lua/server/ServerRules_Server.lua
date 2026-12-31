@@ -10,6 +10,8 @@
 --   * 42.23+ (ModStorage): Zomboid/mod_storage/serverrules/. Reads still fall back to
 --     Zomboid/Lua/ when the file isn't in mod_storage yet, so an existing override copy keeps
 --     working; the log is always written to mod_storage.
+--   * lets admins edit the rules, info page and settings in-game (F9 > Edit). Saving writes the
+--     override copies described above, so the mod's own files are never changed
 --   * tells the client whether to protect the player while the rules window is open
 --     (the protection itself runs on the client, see ServerRules_UI.lua)
 --
@@ -49,6 +51,23 @@ local function modStorage()
     return nil
 end
 
+-- Opens a file in the same place the override copies are read from
+local function openWriter(fileName, append)
+    local storage = modStorage()
+    local ok, writer
+    if storage then
+        ok, writer = pcall(function()
+            if append then return storage:appender(fileName) end
+            return storage:writer(fileName)
+        end)
+    else
+        ok, writer = pcall(getFileWriter, fileName, true, append)
+    end
+    if ok and writer then return writer end
+    print("[ServerRules] WARNING: could not open " .. fileName .. " for writing")
+    return nil
+end
+
 local function openOverrideReader(fileName)
     local storage = modStorage()
     if storage then
@@ -84,6 +103,20 @@ local function toBool(v, default)
     return default
 end
 
+-- Text typed in the in-game editor can start with a character the file format treats specially
+-- ("#" comment, "[" section). Those lines are saved with a "\\" in front, dropped again here.
+local function unescapeLine(t)
+    if t:sub(1, 1) == "\\" then return t:sub(2) end
+    return t
+end
+
+-- Shown through ISRichTextPanel, which would treat <...> as a formatting command
+local function escapeRichText(t)
+    t = t:gsub("<", "&lt;")
+    t = t:gsub(">", "&gt;")
+    return t
+end
+
 local function loadConfig()
     local reader, source = openConfigReader()
     if not reader then
@@ -91,7 +124,7 @@ local function loadConfig()
         return nil
     end
 
-    local keys, welcome, rules, exempt = {}, {}, {}, {}
+    local keys, welcome, rules, exempt, exemptList = {}, {}, {}, {}, {}
     local section = nil
     local line = reader:readLine()
     while line ~= nil do
@@ -101,7 +134,7 @@ local function loadConfig()
         elseif t:match("^%[(%w+)%]$") then
             section = string.lower(t:match("^%[(%w+)%]$"))
         elseif section == "welcome" then
-            table.insert(welcome, t)
+            table.insert(welcome, unescapeLine(t))
         elseif section == "rules" then
             if t ~= "" then
                 table.insert(rules, trim((t:gsub("^[-*]%s*", ""))))
@@ -109,7 +142,10 @@ local function loadConfig()
         elseif section == "exempt" then
             -- Steam ID or username, matched case-insensitively
             local entry = trim((t:gsub("^[-*]%s*", "")))
-            if entry ~= "" then exempt[string.lower(entry)] = true end
+            if entry ~= "" then
+                exempt[string.lower(entry)] = true
+                table.insert(exemptList, entry)
+            end
         elseif t ~= "" then
             local k, v = t:match("^([%w_]+)%s*=%s*(.-)$")
             if k then keys[string.lower(k)] = v end
@@ -122,15 +158,20 @@ local function loadConfig()
     while #welcome > 0 and welcome[1] == "" do table.remove(welcome, 1) end
     while #welcome > 0 and welcome[#welcome] == "" do table.remove(welcome) end
 
+    local welcomeText = {}
+    for i, t in ipairs(welcome) do welcomeText[i] = escapeRichText(t) end
+
     local cfg = {
         version   = tonumber(keys.version) or 1,
         title     = keys.title,
         banner    = keys.banner,
         timeLimit = math.max(0, math.floor(tonumber(keys.timelimitseconds) or 300)),
         protect   = toBool(keys.protectwhilereading, true),
-        welcome   = table.concat(welcome, " <LINE> "),   -- ISRichTextPanel line-break tag
+        welcome   = table.concat(welcomeText, " <LINE> "),   -- ISRichTextPanel line-break tag
+        welcomeLines = welcome,
         rules     = rules,
         exempt    = exempt,
+        exemptList = exemptList,
     }
     dbg("config from " .. tostring(source) .. ": version=" .. cfg.version .. " rules=" .. #rules)
     return cfg
@@ -163,7 +204,7 @@ local function loadInfo()
                 current = { title = "", alert = false, lines = {} }
                 table.insert(sections, current)
             end
-            table.insert(current.lines, t)
+            table.insert(current.lines, unescapeLine(t))
         end
         line = reader:readLine()
     end
@@ -218,17 +259,8 @@ local function nowString()
 end
 
 local function writeLog(text)
-    local ok, writer
-    local storage = modStorage()
-    if storage then
-        ok, writer = pcall(function() return storage:appender(LOG_NAME) end)
-    else
-        ok, writer = pcall(getFileWriter, LOG_NAME, true, true)
-    end
-    if not ok or not writer then
-        print("[ServerRules] WARNING: could not open " .. LOG_NAME)
-        return
-    end
+    local writer = openWriter(LOG_NAME, true)
+    if not writer then return end
     writer:write(nowString() .. "  " .. text .. "\r\n")
     writer:close()
 end
@@ -236,6 +268,157 @@ end
 local function describe(player, args)
     local steamText = args and type(args.steamId) == "string" and args.steamId ~= "" and args.steamId or "?"
     return tostring(player:getUsername()) .. " (steam " .. steamText .. ")"
+end
+
+---------------------------------------------------------
+-- In-game editor
+---------------------------------------------------------
+-- Same permission vanilla asks for to change the server's options. Always checked here on the
+-- server's own player object; the client only hides the button.
+local function canEdit(player)
+    local ok, allowed = pcall(function()
+        local role = player:getRole()
+        return role ~= nil and role:hasCapability(Capability.ChangeAndReloadServerOptions)
+    end)
+    return ok and allowed == true
+end
+
+local MAX_LINES     = 1000
+local MAX_LINE_LEN  = 4000
+local MIN_TIMELIMIT = 30     -- seconds; anything shorter (except 0 = off) would kick people before they can read
+
+local function cleanLine(v)
+    if type(v) ~= "string" then return nil end
+    v = trim((v:gsub("[\r\n]", " ")))
+    if #v > MAX_LINE_LEN then return nil end
+    return v
+end
+
+-- A list of lines from the client -> cleaned list, or nil if it isn't one / is too long.
+-- dropBlank: one entry per line (rules, exempt list), so blank lines and a leading "-" go
+local function cleanLines(list, dropBlank)
+    if type(list) ~= "table" then return nil end
+    local result = {}
+    local i = 1
+    while list[i] ~= nil do
+        local t = cleanLine(list[i])
+        if not t or i > MAX_LINES then return nil end
+        if dropBlank then t = trim((t:gsub("^[-*]%s*", ""))) end
+        if not dropBlank or t ~= "" then table.insert(result, t) end
+        i = i + 1
+    end
+    return result
+end
+
+local function escapeLine(t, pattern)
+    if t:match(pattern) then return "\\" .. t end
+    return t
+end
+
+local function rulesFileLines(d)
+    local out = {
+        "# Server Rules config, written by the in-game editor (F9 > Edit).",
+        "# You can also edit it by hand: lines starting with # are ignored, and raising the",
+        "# version asks every player to accept the rules again on their next join.",
+        "",
+        "version = " .. tostring(d.version),
+        "title = " .. d.title,
+        "banner = " .. d.banner,
+        "timeLimitSeconds = " .. tostring(d.timeLimit),
+        "protectWhileReading = " .. tostring(d.protect),
+        "",
+        "[exempt]",
+    }
+    for _, t in ipairs(d.exempt) do table.insert(out, "- " .. t) end
+    table.insert(out, "")
+    table.insert(out, "[welcome]")
+    for _, t in ipairs(d.welcome) do table.insert(out, escapeLine(t, "^[#%[\\]")) end
+    table.insert(out, "")
+    table.insert(out, "[rules]")
+    for _, t in ipairs(d.rules) do table.insert(out, "- " .. t) end
+    return out
+end
+
+local function infoFileLines(info)
+    local out = {
+        "# Server Info & News, written by the in-game editor (F9 > Edit).",
+        "# [Heading] = yellow heading, [!Heading] = red heading, > text = highlighted line.",
+        "",
+    }
+    for _, t in ipairs(info) do table.insert(out, escapeLine(t, "^[#\\]")) end
+    return out
+end
+
+local function writeLines(fileName, lines)
+    local writer = openWriter(fileName, false)
+    if not writer then return false end
+    local ok = pcall(function() writer:write(table.concat(lines, "\r\n") .. "\r\n") end)
+    writer:close()
+    return ok
+end
+
+-- Every line of the override copy exactly as it is in the file, nil if there is none
+local function readOverrideLines(fileName)
+    local reader = openOverrideReader(fileName)
+    if not reader then return nil end
+    local lines = {}
+    local line = reader:readLine()
+    while line ~= nil do
+        table.insert(lines, line)
+        line = reader:readLine()
+    end
+    reader:close()
+    return lines
+end
+
+-- Replaces an override copy, keeping the previous one as <name>_backup.txt, and reads it back
+-- to be sure it's really on disk.
+local function replaceFile(fileName, lines)
+    local old = readOverrideLines(fileName)
+    if old and not writeLines((fileName:gsub("%.txt$", "_backup.txt")), old) then return false end
+    if not writeLines(fileName, lines) then return false end
+    local now = readOverrideLines(fileName)
+    if not now or #now ~= #lines then return false end
+    for i = 1, #lines do
+        if now[i] ~= lines[i] then return false end
+    end
+    return true
+end
+
+-- The info page as editable lines: comments left out, blank lines trimmed off both ends
+local function loadInfoLines()
+    local reader = openConfigReader(INFO_NAME)
+    if not reader then return {} end
+    local lines = {}
+    local line = reader:readLine()
+    while line ~= nil do
+        local t = trim(line)
+        if t:sub(1, 1) ~= "#" then table.insert(lines, unescapeLine(t)) end
+        line = reader:readLine()
+    end
+    reader:close()
+    while #lines > 0 and lines[1] == "" do table.remove(lines, 1) end
+    while #lines > 0 and lines[#lines] == "" do table.remove(lines) end
+    return lines
+end
+
+local function sendEditData(player, cfg)
+    cfg = cfg or {}
+    sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_EDITDATA, {
+        title     = cfg.title or "",
+        banner    = cfg.banner or "",
+        timeLimit = cfg.timeLimit or 300,
+        protect   = cfg.protect ~= false,
+        welcome   = cfg.welcomeLines or {},
+        rules     = cfg.rules or {},
+        exempt    = cfg.exemptList or {},
+        info      = loadInfoLines(),
+    })
+end
+
+-- Next version up, in steps of 0.01 (1.32 -> 1.33)
+local function nextVersion(version)
+    return (math.floor(version * 100 + 0.5) + 1) / 100
 end
 
 ---------------------------------------------------------
@@ -284,7 +467,8 @@ Commands[ServerRules.CMD_CHECK] = function(player, args)
 
     if not cfg or #cfg.rules == 0 then
         unprotect(player, key, data)
-        sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_NONE, {})
+        -- canSetup: tells an admin on a fresh server how to write the rules
+        sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_NONE, { canSetup = canEdit(player) })
         return
     end
 
@@ -316,6 +500,10 @@ Commands[ServerRules.CMD_VIEW] = function(player, args)
     local key = getPlayerKey(player)
     local cfg = loadConfig()
     local rec = data.players[key]
+    if (not cfg or #cfg.rules == 0) and canEdit(player) then   -- nothing set up yet: straight to the editor
+        sendEditData(player, cfg)
+        return
+    end
     local accepted = cfg ~= nil and rec ~= nil and tonumber(rec.version) == cfg.version
     if cfg and #cfg.rules > 0 and (accepted or isExempt(player, cfg)) then
         sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_SHOW, {
@@ -325,6 +513,7 @@ Commands[ServerRules.CMD_VIEW] = function(player, args)
             welcome  = cfg.welcome,
             rules    = cfg.rules,
             readOnly = true,
+            canEdit  = canEdit(player),
             hasInfo  = #loadInfo() > 0,   -- only offer the Info-News button when there's something to show
         })
         return
@@ -335,6 +524,58 @@ end
 -- Info-News button (only shown in the read-only view)
 Commands[ServerRules.CMD_INFO] = function(player, args)
     sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_INFOSHOW, { sections = loadInfo() })
+end
+
+-- Edit button (admins only)
+Commands[ServerRules.CMD_EDIT] = function(player, args)
+    if not canEdit(player) then return end
+    sendEditData(player, loadConfig())
+end
+
+Commands[ServerRules.CMD_SAVE] = function(player, args)
+    local function answer(reason)
+        sendServerCommand(player, ServerRules.MODULE, ServerRules.CMD_SAVED, { ok = reason == nil, reason = reason })
+    end
+    if not canEdit(player) then
+        writeLog("REFUSED   edit by " .. describe(player, args) .. " (not an admin)")
+        return answer("permission")
+    end
+
+    args = args or {}
+    local timeLimit = math.floor(tonumber(args.timeLimit) or 0)
+    if timeLimit <= 0 then timeLimit = 0 else timeLimit = math.max(MIN_TIMELIMIT, timeLimit) end
+    local d = {
+        title     = cleanLine(args.title),
+        banner    = cleanLine(args.banner),
+        timeLimit = timeLimit,
+        protect   = args.protect == true,
+        welcome   = cleanLines(args.welcome),
+        rules     = cleanLines(args.rules, true),
+        exempt    = cleanLines(args.exempt, true),
+    }
+    local info = cleanLines(args.info)
+    if not (d.title and d.banner and d.welcome and d.rules and d.exempt and info) then return answer("toolong") end
+
+    local old = loadConfig()
+    d.version = old and old.version or 1
+    if args.askAgain == true then d.version = nextVersion(d.version) end
+
+    if not replaceFile(CONFIG_NAME, rulesFileLines(d)) or not replaceFile(INFO_NAME, infoFileLines(info)) then
+        writeLog("FAILED    saving an edit by " .. describe(player, args))
+        return answer("write")
+    end
+    writeLog("EDITED    v" .. d.version .. "  " .. describe(player, args))
+    answer(nil)
+
+    if #d.rules > 0 then
+        -- Whoever wrote the rules has read them, so they aren't asked to accept their own change
+        getData().players[getPlayerKey(player)] = {
+            version  = d.version,
+            username = tostring(player:getUsername()),
+            accepted = nowString(),
+        }
+        Commands[ServerRules.CMD_VIEW](player, args)   -- show the result
+    end
 end
 
 Commands[ServerRules.CMD_ACCEPT] = function(player, args)

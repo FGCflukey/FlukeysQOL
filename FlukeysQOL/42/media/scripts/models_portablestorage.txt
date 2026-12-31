@@ -1,0 +1,31 @@
+module Base
+{
+    model QOL_HandDolly
+    {
+        mesh = weapons/QOL_HandDolly,
+        texture = weapons/QOL_HandDolly,
+
+        attachment world
+        {
+            offset = 0.0000 0.0020 -0.4020,
+            rotate = 90.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_ToyWagon
+    {
+        mesh = weapons/QOL_ToyWagon,
+        texture = weapons/QOL_ToyWagon,
+        }
+        model QOL_ToyWagonFolded
+        {
+            mesh = weapons/QOL_ToyWagonFolded,
+            texture = weapons/QOL_ToyWagon,
+
+            attachment world
+            {
+                offset = 0.0000 0.0020 -0.2500,
+                rotate = 90.0000 0.0000 0.0000,
+            }
+        }
+}

@@ -1,0 +1,305 @@
+module Base
+{
+
+    model QOL_SpraycanWhite
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanWhite,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanBlack
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanBlack,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanGray
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanGray,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanDarkGray
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanDarkGray,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanRed
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanRed,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+    
+    model QOL_SpraycanBlue
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanBlue,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanGreen
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanGreen,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanYellow
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanYellow,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanOrange
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanOrange,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPurple
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPurple,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPastelBlue
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPastelBlue,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPastelPink
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPastelPink,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPastelGreen
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPastelGreen,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPastelYellow
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPastelYellow,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanMauve
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanMauve,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanBrown
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanBrown,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanTan
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanTan,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanOlive
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanOlive,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanForestGreen
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanForestGreen,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanPink
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanPink,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model QOL_SpraycanCyan
+    {
+        mesh    = WorldItems/QOL_Spraycan,
+        texture = WorldItems/QOL_SpraycanCyan,
+        scale   = 0.425,
+
+        attachment world 
+        {
+            /* [X] [Y] [Z] - Adjust Y for height above floor */
+            offset = 0.0000 -0.2000 0.0000,
+            rotate = 0.0000 0.0000 0.0000,
+        }
+    }
+
+    model SandingBlock
+    {
+        mesh    = WorldItems/SandingBlock,
+        texture = WorldItems/SandingBlock,
+        scale   = 0.4,
+    }
+
+}
