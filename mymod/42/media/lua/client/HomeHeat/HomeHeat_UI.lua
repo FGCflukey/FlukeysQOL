@@ -1,5 +1,5 @@
 -- HomeHeat_UI.lua
--- Right-click settings dialog for a placed HomeHeat radiator:
+-- Right-click settings dialog for a heater vent:
 -- on/off and 3 presets (Cool/Normal/Hot).
 
 require "ISUI/ISCollapsableWindow"
@@ -133,7 +133,10 @@ end
 function HomeHeatWindow:update()
     ISCollapsableWindow.update(self)
 
-    if not self.isoObject or not self.isoObject:getSquare() then
+    -- getObjectIndex is -1 once it's been picked up; mayUse covers the
+    -- safehouse being released while the window is open.
+    if not self.isoObject or self.isoObject:getObjectIndex() == -1
+        or not HomeHeat_Util.mayUse(self.player, self.isoObject:getSquare()) then
         self:close()
         return
     end
@@ -156,6 +159,7 @@ function HomeHeatWindow:sendSetState(on, presetKey)
         x = self.isoObject:getX(),
         y = self.isoObject:getY(),
         z = self.isoObject:getZ(),
+        sprite = HomeHeat_Util.spriteName(self.isoObject),
         on = on,
         presetKey = presetKey,
     })
@@ -183,7 +187,7 @@ function HomeHeatWindow:new(x, y, width, height, player, isoObject)
     local o = ISCollapsableWindow.new(self, x, y, width, height)
     o.player = player
     o.isoObject = isoObject
-    o.title = "Home Heat Radiator"
+    o.title = "Home Heat"
     o.resizable = false
     o.moveWithMouse = true
     return o
@@ -205,10 +209,12 @@ local function OnServerCommand_HomeHeat(module, command, args)
             player:Say("There's no power here.")
         elseif args.reason == "outside" then
             player:Say("This won't work outdoors.")
+        elseif args.reason == "safehouse" then
+            player:Say("This only works in my own safehouse.")
         elseif args.reason == "missing" then
-            player:Say("That radiator isn't there anymore.")
+            player:Say("I can't reach that heater.")
         else
-            player:Say("Something went wrong with the radiator.")
+            player:Say("Something went wrong with the heater.")
         end
     end
 end

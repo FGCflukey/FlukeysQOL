@@ -37,17 +37,25 @@ if isClient() then return end
 local DEBUG = false
 local function dbg(msg) if DEBUG then print("[HomeHeat:HeatSourceServer] " .. tostring(msg)) end end
 
-local knownRadiators = {} -- key "x,y,z" -> { isoObject = ..., heatsrc = nil }
+local knownRadiators = {} -- HomeHeat_Util.makeKey(obj) -> { isoObject, key, heatsrc }
 local heartbeatCounter = 0
 
-local function makeKey(x, y, z)
-    return x .. "," .. y .. "," .. z
+local function dropHeat(entry, why)
+    if entry.heatsrc then
+        dbg("REMOVED heat source for " .. tostring(entry.key) .. " -- " .. why)
+        getCell():removeHeatSource(entry.heatsrc)
+        entry.heatsrc = nil
+    end
 end
 
 local function register(isoObject)
-    if not HomeHeat_Util.isRadiator(isoObject) then return end
-    local k = makeKey(isoObject:getX(), isoObject:getY(), isoObject:getZ())
-    if knownRadiators[k] then return end
+    if not HomeHeat_Util.isHeater(isoObject) then return end
+    local k = HomeHeat_Util.makeKey(isoObject)
+    local existing = knownRadiators[k]
+    if existing then
+        if existing.isoObject == isoObject then return end
+        dropHeat(existing, "replaced by a new object on the same spot")
+    end
     knownRadiators[k] = { isoObject = isoObject, key = k }
     dbg("Registered new radiator at " .. k)
 end
@@ -94,23 +102,18 @@ end
 -- entry is stale and should be dropped from the registry.
 -----------------------------------------------------
 local function updateOne(entry)
-    local isoObject = entry.isoObject
-    local square = isoObject and isoObject:getSquare()
-
-    if not isoObject or not square then
-        if entry.heatsrc then
-            dbg("DROPPING radiator " .. tostring(entry.key) .. " -- isoObject/square gone, removing heat source")
-            getCell():removeHeatSource(entry.heatsrc)
-            entry.heatsrc = nil
-        end
+    if HomeHeat_Util.isStale(entry) then
+        dropHeat(entry, "picked up, rotated or unloaded")
         return false
     end
 
+    local isoObject = entry.isoObject
+    local square = isoObject:getSquare()
+
     local modData = isoObject:getModData()
     local on = modData.on == true
-    local power = HomeHeat_Util.hasPower(square)
-    local outside = square:isOutside()
-    local active = on and power and not outside
+    -- Only heats indoors, with power, in a claimed safehouse.
+    local active = on and HomeHeat_Util.canHeat(square)
 
     if active then
         local preset = HomeHeat_Util.presetByKey(modData.presetKey) or HomeHeat_Util.presetByKey(HomeHeat_Util.DEFAULT_PRESET)
@@ -125,10 +128,9 @@ local function updateOne(entry)
             entry.heatsrc:setTemperature(temp)
             entry.heatsrc:setRadius(radius)
         end
-    elseif entry.heatsrc then
-        dbg("REMOVED heat source for " .. tostring(entry.key) .. " -- on=" .. tostring(on) .. " power=" .. tostring(power) .. " outside=" .. tostring(outside))
-        getCell():removeHeatSource(entry.heatsrc)
-        entry.heatsrc = nil
+    else
+        dropHeat(entry, "on=" .. tostring(on) .. " power=" .. tostring(HomeHeat_Util.hasPower(square))
+            .. " outside=" .. tostring(square:isOutside()) .. " claimed=" .. tostring(HomeHeat_Util.isClaimed(square)))
     end
 
     return true

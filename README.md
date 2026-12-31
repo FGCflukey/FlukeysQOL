@@ -92,7 +92,7 @@ You need a Welder's Mask for all torch jobs in the pack. Just carry one and it g
 - **Bloodcure** - a multi-stage infection cure made from butchered zombies. Needs the magazine
 - **Visual Learner** - a trait that gives you XP from reading instead of the usual boost
 - **Clothing Repair** - patch any clothing, modded included, using materials from nearby containers
-- **HomeHeat** - a wall-mounted radiator to keep your safehouse warm without a fire
+- **HomeHeat** - turn the wall vents found around the map into heaters for your safehouse. Needs power
 - **Stop The Drop** - keep your hat and other items when you fall down
 - **Boulder Breaking** - smash big boulders into stone and flint with a pickaxe or sledgehammer
 

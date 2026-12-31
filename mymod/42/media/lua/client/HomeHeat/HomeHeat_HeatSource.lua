@@ -5,17 +5,24 @@
 -- placed or set the radiator) -- that's what makes anyone visiting a
 -- heated house actually get warm, not just the owner.
 
-local knownRadiators = {} -- key "x,y,z" -> { isoObject = ..., heatsrc = nil }
+local knownRadiators = {} -- HomeHeat_Util.makeKey(obj) -> { isoObject, key, heatsrc }
 
-local function makeKey(x, y, z)
-    return x .. "," .. y .. "," .. z
+local function dropHeat(entry)
+    if entry.heatsrc then
+        getCell():removeHeatSource(entry.heatsrc)
+        entry.heatsrc = nil
+    end
 end
 
 local function register(isoObject)
-    if not HomeHeat_Util.isRadiator(isoObject) then return end
-    local k = makeKey(isoObject:getX(), isoObject:getY(), isoObject:getZ())
-    if knownRadiators[k] then return end
-    knownRadiators[k] = { isoObject = isoObject }
+    if not HomeHeat_Util.isHeater(isoObject) then return end
+    local k = HomeHeat_Util.makeKey(isoObject)
+    local existing = knownRadiators[k]
+    if existing then
+        if existing.isoObject == isoObject then return end
+        dropHeat(existing) -- picked up and put back on the same spot
+    end
+    knownRadiators[k] = { isoObject = isoObject, key = k }
 end
 
 Events.OnObjectAdded.Add(register)
@@ -58,23 +65,17 @@ end
 -- the entry is stale and should be dropped from the registry.
 -----------------------------------------------------
 local function updateOne(entry)
-    local isoObject = entry.isoObject
-    local square = isoObject and isoObject:getSquare()
-
-    if not isoObject or not square then
-        if entry.heatsrc then
-            getCell():removeHeatSource(entry.heatsrc)
-            entry.heatsrc = nil
-        end
+    if HomeHeat_Util.isStale(entry) then
+        dropHeat(entry)
         return false
     end
 
+    local isoObject = entry.isoObject
+    local square = isoObject:getSquare()
+
     local modData = isoObject:getModData()
-    local on = modData.on == true
-    local power = HomeHeat_Util.hasPower(square)
-    -- Indoor-only by design: doesn't heat at all if the square it's on
-    -- is outside, rather than just placement being restricted.
-    local active = on and power and not square:isOutside()
+    -- Only heats indoors, with power, in a claimed safehouse.
+    local active = modData.on == true and HomeHeat_Util.canHeat(square)
 
     if active then
         local preset = HomeHeat_Util.presetByKey(modData.presetKey) or HomeHeat_Util.presetByKey(HomeHeat_Util.DEFAULT_PRESET)
@@ -88,9 +89,8 @@ local function updateOne(entry)
             entry.heatsrc:setTemperature(temp)
             entry.heatsrc:setRadius(radius)
         end
-    elseif entry.heatsrc then
-        getCell():removeHeatSource(entry.heatsrc)
-        entry.heatsrc = nil
+    else
+        dropHeat(entry)
     end
 
     return true

@@ -1,39 +1,43 @@
 -- HomeHeat_Context.lua
--- Right-click menu entry for placed HomeHeat radiators.
+-- Right-click menu entry for heater vents in your safehouse.
 --
 -- Doesn't rely on `worldobjects` (vanilla's own right-click candidate
 -- list) at all -- confirmed by testing that vanilla's hit-testing for
--- this wall-mounted, directional moveable only offers it as a click
--- candidate from the one tile its sprite visually projects into (its
--- "front"), not from tiles beside it along the same wall. Scanning
--- for a nearby radiator directly (same approach already proven in
--- HomeHeat_HeatSource.lua's scanForRadiators) works from any of the
--- 8 surrounding tiles regardless of which way the sprite is facing.
+-- wall-mounted, directional moveables only offers them as a click
+-- candidate from the one tile the sprite visually projects into (its
+-- "front"), not from tiles beside it along the same wall. Scanning the
+-- surrounding tiles directly works from any of them.
 
 local SCAN_RADIUS = 1
 
-local function findNearbyRadiator(player)
+-- Nearest heater this player may use. Vents in unclaimed buildings or
+-- someone else's safehouse are ignored, and so are ones on the outside
+-- of a wall, since they can't heat anything.
+local function findNearbyHeater(player)
     local cell = getCell()
-    local px = math.floor(player:getX())
-    local py = math.floor(player:getY())
-    local pz = player:getZ()
+    local px, py, pz = player:getX(), player:getY(), math.floor(player:getZ())
+    local best, bestDist
 
     for dx = -SCAN_RADIUS, SCAN_RADIUS do
         for dy = -SCAN_RADIUS, SCAN_RADIUS do
-            local sq = cell:getGridSquare(px + dx, py + dy, pz)
-            if sq then
+            local x, y = math.floor(px) + dx, math.floor(py) + dy
+            local sq = cell:getGridSquare(x, y, pz)
+            if sq and not sq:isOutside() then
                 local objs = sq:getObjects()
                 for i = 0, objs:size() - 1 do
                     local obj = objs:get(i)
-                    if HomeHeat_Util.isRadiator(obj) then
-                        return obj
+                    if HomeHeat_Util.isHeater(obj) and HomeHeat_Util.mayUse(player, sq) then
+                        local dist = (x + 0.5 - px) ^ 2 + (y + 0.5 - py) ^ 2
+                        if not best or dist < bestDist then
+                            best, bestDist = obj, dist
+                        end
                     end
                 end
             end
         end
     end
 
-    return nil
+    return best
 end
 
 local function OnFillWorldObjectContextMenu(playerNum, context, worldobjects, test)
@@ -42,12 +46,19 @@ local function OnFillWorldObjectContextMenu(playerNum, context, worldobjects, te
     local player = getSpecificPlayer(playerNum)
     if not player then return end
 
-    local isoObject = findNearbyRadiator(player)
+    local isoObject = findNearbyHeater(player)
     if not isoObject then return end
 
-    context:addOption("Home Heat Settings", worldobjects, function()
+    local option = context:addOption("Home Heat Settings", worldobjects, function()
         HomeHeat_UI.open(player, isoObject)
     end)
+
+    if not HomeHeat_Util.hasPower(isoObject:getSquare()) then
+        option.notAvailable = true
+        local tip = ISWorldObjectContextMenu.addToolTip()
+        tip.description = "This vent needs power to work as a heater."
+        option.toolTip = tip
+    end
 end
 
 Events.OnFillWorldObjectContextMenu.Add(OnFillWorldObjectContextMenu)

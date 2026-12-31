@@ -108,8 +108,9 @@ Right-click a vending machine to buy and sell items for cash.
 > Zombie Infection Cure
 - A cure exists! It's a multi-stage crafting chain that uses butchered zombie parts. Find the magazine to learn it, then right-click the finished cure and pick "Inject Cure".
 
-> Home Heat Radiator
-- Place a wall-mounted radiator in your base and right-click it for "Home Heat Settings" to switch it on and choose Cool, Normal or Hot.
+> Home Heating
+- Low wall vents work as heaters in your claimed safehouse, as long as it has power. Right-click one for "Home Heat Settings" to switch it on and choose Cool, Normal or Hot.
+- No vent at home? Take one off a wall in any house with a hammer (the game calls it "Air Conditioner") and place it in your safehouse.
 
 > Weapons & Ammo
 - Right-click a stack of magazines to load or unload them all at once. Works for magazines in your bags too.
