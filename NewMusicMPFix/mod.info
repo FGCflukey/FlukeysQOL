@@ -1,8 +1,8 @@
 name=New Music MP Fix
-description=Hotfix for Tali's New Music in multiplayer. Mood music now really lowers boredom, unhappiness and stress (the server applies it, so it no longer snaps back a second later), and clients no longer create their own copies of zombie music loot. Uses New Music's own sandbox options. Remove once New Music fixes these itself. Requires Tali's New Music.
+description=Hotfix for Tali's New Music in multiplayer. Stops players' games from creating their own copies of zombie music loot, so only the server does. Remove once New Music fixes this itself. Requires Tali's New Music.
 id=NewMusicMPFix
 author=justanothersteamclient
-modversion=1.0
+modversion=1.1
 versionMax=42.23
 versionMin=42.19
 require=\NewMusic

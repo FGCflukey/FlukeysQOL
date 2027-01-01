@@ -119,7 +119,7 @@ You need a Welder's Mask for all torch jobs in the pack. Just carry one and it g
   options
 - **Flip This Car** - heave a flipped vehicle back onto its wheels. Needs Strength 5 by default
 - **My Personal Bank Safe** - pry up a bank vault, take it home and use it as a safe only you can open
-- **New Music MP Fix** - temporary multiplayer fixes for Tali's New Music (required)
+- **New Music MP Fix** - temporary multiplayer fix for zombie loot in Tali's New Music (required)
 - **Paint My W900** - repaint the W900 Semi-Truck (required) and its trailers with vanilla paint
 - **Play Arcade Machines** - play arcade and pinball machines to relieve stress, unhappiness and boredom.
   Needs power
