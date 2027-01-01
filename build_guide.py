@@ -42,6 +42,12 @@ def P(t, s=body):
 def bullets(items):
     return [Paragraph(i, bullet, bulletText="\u2022") for i in items]
 
+indented = ParagraphStyle("indented", parent=body, leftIndent=20)
+
+def numbered(items, start=1):
+    st = ParagraphStyle("numbered", parent=bullet, leftIndent=20)
+    return [Paragraph(t, st, bulletText=f"{n}.") for n, t in enumerate(items, start)]
+
 def code_block(text):
     t = Table([[Paragraph(text, code)]], colWidths=[6.5 * inch])
     t.setStyle(TableStyle([
@@ -58,17 +64,35 @@ code_small = ParagraphStyle("code_small", parent=code, fontSize=7.5, leading=10.
 HL_AGENT = "#f2c14e"   # the line that loads the override
 HL_RAM = "#8fd18f"     # the RAM settings
 
-def bat_block(filename):
-    # Reads the real batch file so the sample in the guide always matches what ships.
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CapacityLimitOverride", filename)
-    with open(src, encoding="utf-8") as f:
-        lines = [l.rstrip("\r\n") for l in f]
+# The game's own ProjectZomboid64.bat after the two edits from Step 2.
+# If a game update changes the default file, copy the new one here and make the same edits.
+JAVA_LINE = (r'".\jre64\bin\java.exe" -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED '
+             r'--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED -Dzomboid.steam=1 -Dzomboid.znetlog=1 '
+             r'-XX:-CreateCoredumpOnCrash -XX:-OmitStackTraceInFastThrow{gc} -Xms4g -Xmx8g '
+             r'-Djava.library.path=./win64/;./ -cp %PZ_CLASSPATH% zombie.gameStates.MainScreenState %1 %2')
+EDITED_BAT = [
+    '@setlocal enableextensions',
+    '@cd /d "%~dp0"',
+    'SET _JAVA_OPTIONS=-javaagent:CapacityLimitOverride.jar',
+    '',
+    'SET PZ_CLASSPATH=./;projectzomboid.jar',
+    JAVA_LINE.replace("{gc}", " -XX:+UseZGC"),
+    '',
+    'IF %ERRORLEVEL% NEQ 0 (',
+    JAVA_LINE.replace("{gc}", ""),
+    '',
+    ')',
+    '',
+    'PAUSE',
+]
+
+def bat_block(lines):
     paras = []
     for line in lines:
         t = escape(line) if line else "&nbsp;"
         if "-javaagent:" in line:
             t = f'<font color="{HL_AGENT}"><b>{t}</b></font>'
-        for ram in ("-Xms8192m", "-Xmx16384m"):
+        for ram in ("-Xms4g", "-Xmx8g"):
             t = t.replace(ram, f'<font color="{HL_RAM}"><b>{ram}</b></font>')
         paras.append(Paragraph(t, code_small))
     t = Table([[paras]], colWidths=[6.5 * inch])
@@ -140,14 +164,14 @@ story = []
 story += [P("Why is there setup?", h2), Spacer(1, 6),
           P("Project Zomboid caps container capacity at <b>50 to 100</b>, and server admins can't change it. "
             "This server uses an override to remove that cap, and it has to be installed on <b>your</b> computer too.<br/><br/>"
-            "<b>To join my server you must start Project Zomboid with the batch file from this guide.</b> "
-            "Steam's <b>Play</b> button no longer works for joining."),
+            "<b>To play on my server, start Project Zomboid with the batch file you make in Step 2</b>, "
+            "not with Steam's <b>Play</b> button."),
           Spacer(1, 12)]
 
 # Overview
 ov = [[P(f'<font name="Body-Bold" color="#a3241c">{n}</font>'), P(t)] for n, t in [
     ("1", "Install the Capacity Limit Override"),
-    ("2", "Start the game with the batch file"),
+    ("2", "Make your own batch file and start the game with it"),
     ("3", "Subscribe to the required mods on the Steam Workshop"),
     ("4", "Turn on the right mods in the game"),
     ("5", "Restart the game and connect"),
@@ -165,64 +189,77 @@ story.append(ovt)
 # Step 1
 story += step(1, "Install the Capacity Limit Override")
 story += [tip("Returning player? Read this first.",
-    "<b>You will no longer launch Project Zomboid from Steam.</b> To join my server you must start the game "
-    "with the batch file from Step 2, every time. Steam's <b>Play</b> button won't load the override, so the "
-    "server won't work properly for you if you use it.<br/><br/>"
-    "Clean up your old setup before you install anything. <b>Close Project Zomboid first</b>, because Windows "
-    "won't let you change the files while the game is running.<br/>"
+    "<b>Close Project Zomboid</b>, then clean up your old setup before you install anything.<br/>"
     f"<b>1. Delete your old modpack.</b> Open {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')} and delete "
-    "<b>everything</b> in it, every folder and file, not just the old capacity bypass. Don't extract the new "
-    "modpack on top of the old one: old mod folders left behind will conflict with the new pack.<br/>"
-    f"<b>2. Delete the old bypass from your game folder:</b> {path('CapacityLimitBypass.dll')} and "
-    f"{path('CapacityLimitBypass.jar')}. The override below replaces them, and there is no DLL anymore.<br/>"
+    "<b>everything</b> in it. Don't extract the new modpack on top of the old one: old mod folders left "
+    "behind will conflict with the new pack.<br/>"
+    f"<b>2. Delete the old bypass from your game folder</b>, if it's there: {path('CapacityLimitBypass.dll')} and "
+    f"{path('CapacityLimitBypass.jar')}. There is no DLL anymore.<br/>"
     "<b>3. Clear your Steam launch options:</b> in your Steam Library, right-click "
-    "<b>Project Zomboid</b> \u2192 <b>Properties</b> \u2192 <b>General</b>, and delete everything in the "
-    f"<b>Launch Options</b> box (the old {path('-agentpath:CapacityLimitBypass.dll')} line)."),
+    "<b>Project Zomboid</b> \u2192 <b>Properties</b> \u2192 <b>General</b>, and delete the old "
+    f"{path('-agentpath:CapacityLimitBypass.dll')} line from <b>Launch Options</b>.<br/><br/>"
+    f"Already have a working {path('ProjectZomboid64-Override.bat')} from the old installer? You can keep using it. "
+    "Do Step 1 to get the latest jar, then skip to Step 3."),
     Spacer(1, 8)]
-story += bullets([
-    f"Extract the new modpack into {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')}. "
-    "Returning players: that folder must be empty first (see the box above).",
+story += [P("The override is one file, and you copy it into your game folder by hand.", body), Spacer(1, 6)]
+story += numbered([
+    f"Extract the new modpack into {path('C:\\Users\\&lt;YourName&gt;\\Zomboid\\mods')}.",
     "<b>Close Project Zomboid</b> if it's running.",
-    f"Open the <b>CapacityLimitOverride</b> folder in that mods folder and double-click "
-    f"{path('Install CapacityLimitOverride.bat')}. When Windows asks for permission, choose <b>Yes</b>. "
-    "It needs this because the game is usually installed under Program Files.",
-    f"The installer finds your game folder and copies in {path('CapacityLimitOverride.jar')} (the override itself) "
-    f"and {path('ProjectZomboid64-Override.bat')} (the batch file that starts the game with the override loaded), "
-    "replacing any older copies. Wait for <b>Done!</b>, then press any key to close the window.",
-    "Don't rename or move any of the files in that folder. The installer needs them together, with these exact names.",
+    f"Open the <b>CapacityLimitOverride</b> folder in that mods folder and copy {path('CapacityLimitOverride.jar')}.",
+    "Open your game folder: in your Steam Library, right-click <b>Project Zomboid</b> and choose <b>Manage</b> \u2192 "
+    "<b>Browse local files</b>.",
+    f"Paste the jar there, next to {path('ProjectZomboid64.exe')}. If Windows asks, replace the old one. "
+    "Don't rename it, unzip it or double-click it.",
 ])
-story += [Spacer(1, 6), tip("Installer couldn't find your game?",
-    f"Copy {path('CapacityLimitOverride.jar')} and {path('ProjectZomboid64-Override.bat')} into your installation "
-    "folder yourself. To find it, in your Steam Library, right-click <b>Project Zomboid</b> and choose <b>Manage</b> \u2192 "
-    "<b>Browse local files</b>. The folder that opens is the one you want, and it's also "
-    "where you'll find the batch file for Step 2.")]
 
 # Step 2
-s2 = step(2, "Start the game with the batch file")
-s2 += [P("<b>The batch file is required to join my server.</b> It's the only way the game loads the override, "
-         "so from now on you start Project Zomboid with the batch file every time, and <b>never</b> with "
-         "Steam's <b>Play</b> button. Steam's Play button starts the game without the override.", body), Spacer(1, 6)]
-s2 += bullets([
-    f"Make sure Steam is running, then double-click {path('ProjectZomboid64-Override.bat')} in your "
-    "Project Zomboid installation folder. A black window opens first, then the game.",
-    "For an easy way to start it, right-click the batch file and choose <b>Show more options</b> \u2192 "
-    "<b>Send to</b> \u2192 <b>Desktop (create shortcut)</b>. Then use that desktop shortcut every time.",
-    "Leave the black window open while you play. It closes by itself when you quit the game.",
-    "Curious what's in it? The full contents are shown under <b>Batch file contents</b> at the end of this guide.",
+s2 = step(2, "Make your own batch file and start the game with it")
+s2 += [P("The game comes with a batch file that starts it. You'll make a copy of that file and add the line that loads "
+         "the override. Leave the original alone, because game updates can overwrite it.", body), Spacer(1, 6)]
+s2 += numbered([
+    f"In your game folder, find {path('ProjectZomboid64.bat')}. Windows may hide the {path('.bat')} ending, so look for "
+    f"{path('ProjectZomboid64')} with <b>Windows Batch File</b> in the <b>Type</b> column.",
+    f"Copy it and paste it in the same folder. Rename the copy to {path('ProjectZomboid64-Override')}, and keep "
+    f"{path('.bat')} on the end if you can see it.",
+    "Right-click your copy and choose <b>Edit</b> (on Windows 11 it may be under <b>Show more options</b>). "
+    "It opens in Notepad.",
+    "Find this line near the top:",
 ])
 story.append(KeepTogether(s2))
+story += [code_block("SET _JAVA_OPTIONS="), Spacer(1, 6),
+          P("Change it to this, with no spaces around the <b>=</b> sign:", indented), Spacer(1, 4),
+          code_block(f'SET _JAVA_OPTIONS=<font color="{HL_AGENT}">-javaagent:CapacityLimitOverride.jar</font>'),
+          Spacer(1, 6)]
+story += numbered([
+    "Change the memory settings too if you want (see the box below), then save the file and close Notepad.",
+    f"Make sure Steam is running, then double-click {path('ProjectZomboid64-Override.bat')}. "
+    "A black window opens first, then the game. Leave the black window open while you play.",
+], start=5)
+story += [Spacer(1, 6), P("<b>Start the game with this file every time you play on my server.</b> Steam's <b>Play</b> button "
+            "won't load the override. To make a desktop shortcut, right-click the file and choose "
+            "<b>Show more options</b> \u2192 <b>Send to</b> \u2192 <b>Desktop (create shortcut)</b>.", body)]
 
-story += [Spacer(1, 8), tip("Changing how much RAM the game can use",
-    "The batch file lets the game start with 8 GB (<b>-Xms8192m</b>) and use up to 16 GB (<b>-Xmx16384m</b>). "
-    "If your PC has less memory, right-click the batch file, choose <b>Edit</b> (or open it in Notepad), and "
-    "change both values on <b>both</b> long <b>java.exe</b> lines, for example to <b>-Xms4g -Xmx8g</b>. "
-    "Save the file and start the game again. If you ever run the installer again, "
-    "it keeps the values you set here.")]
+story += [Spacer(1, 10), tip("Optional: give the game more memory",
+    f"The default file lets the game use up to 3 GB, set by {path('-Xmx3072m')}. It appears <b>twice</b>, once on each long "
+    f"{path('java.exe')} line. Change <b>both</b> to one of these:<br/>"
+    f"\u2022 PC with 16 GB of memory: {path('-Xms4g -Xmx8g')}<br/>"
+    f"\u2022 PC with 32 GB or more: {path('-Xms8g -Xmx16g')}<br/>"
+    f"{path('-Xms')} is what the game starts with and {path('-Xmx')} is the most it can use. Don't set {path('-Xmx')} above "
+    "about half of your PC's memory. Keep a space before and after each setting, and don't change anything else on those lines.")]
 
-story += [Spacer(1, 8), tip("Check that it worked",
-    "On the main menu, near the game's version number, you should see <b>CLB Client: Loaded</b>. "
-    "If it says <b>Not Loaded</b>, run the installer from Step 1 again, and make sure "
-    "that you started the game with the batch file, not Steam's Play button.")]
+story += [Spacer(1, 8), KeepTogether(tip("Check that it worked",
+    "On the main menu, near the game's version number, you should see <b>CLB Client: Loaded</b>. If you don't:<br/>"
+    "\u2022 Make sure you started the game with your batch file, not Steam's Play button.<br/>"
+    f"\u2022 Make sure {path('CapacityLimitOverride.jar')} and your batch file are both in the game folder.<br/>"
+    "\u2022 Compare your file with the finished example at the end of this guide.<br/>"
+    "If the game stops starting after an update, make a fresh copy of the default batch file and edit it again."))]
+
+story += [Spacer(1, 8), KeepTogether(tip("What about dane's Capacity Limit Bypass on the Workshop?",
+    "Our jar is dane's mod with a fix for newer game versions. <b>Use ours for now:</b> when this guide was written, "
+    "dane's version didn't load on Build 42.23.<br/><br/>"
+    "If dane updates it and I tell you to switch, the steps are the same and you still don't need the DLL. "
+    f"Copy {path('CapacityLimitBypass.jar')} from the Workshop mod into your game folder, and use that name in your "
+    f"batch file: {path('-javaagent:CapacityLimitBypass.jar')}. Only load one of the two jars."))]
 
 # Step 3
 s3 = step(3, "Subscribe to the required mods")
@@ -273,12 +310,12 @@ s5 += bullets([
 story.append(KeepTogether(s5))
 
 # Batch file contents (end of guide)
-s2bat = [Spacer(1, 22), P("Batch file contents", h2), Spacer(1, 6),
-         P(f"The batch file from Step 2. You don't need to change anything, but this is what it looks like. The "
+s2bat = [Spacer(1, 22), P("Finished batch file example", h2), Spacer(1, 6),
+         P(f"Your file from Step 2 should look like this. The "
            f'<font color="#8a5a07"><b>highlighted line</b></font> loads the override, and the '
-           f'<font color="#2e7d32"><b>green values</b></font> are the RAM settings. Long lines wrap here; '
-           f"in the real file each {path('java.exe')} command is a single line.", small), Spacer(1, 4),
-         bat_block("ProjectZomboid64-Override.bat")]
+           f'<font color="#2e7d32"><b>green values</b></font> are the optional memory settings for a 16 GB PC. Long lines '
+           f"wrap here; in the real file each {path('java.exe')} command is a single line.", small), Spacer(1, 4),
+         bat_block(EDITED_BAT)]
 story.append(KeepTogether(s2bat))
 
 out = "New Player Setup Guide.pdf"
